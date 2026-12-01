@@ -404,17 +404,14 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 .vl-back{display:none;position:absolute;right:16px;top:16px;z-index:4;font:500 .82rem Jost,sans-serif;color:#1b1406;background:#f3c66b;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
 .house.pzoom .vl-back{display:block}
 /* ulazna kapija (lijevi rub, kolni ulaz) */
-.vl-gate{position:absolute;left:.4%;top:45%;width:7%;height:24%;transform:skewY(-13deg);transform-origin:0 0;pointer-events:none}
-.vl-gate b{position:absolute;inset:0;overflow:hidden;display:block;border-left:4px solid #9aa3ad;border-right:4px solid #9aa3ad;box-shadow:0 0 18px rgba(0,0,0,.6)}
-.vl-gate b::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#aeb6bf 0 6%,rgba(174,182,191,.15) 6% 7%,transparent 7% 13%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 40%,rgba(0,0,0,.35));transition:transform 2.4s cubic-bezier(.4,0,.2,1)}
-.vl-gate.on b::before{transform:translateY(-104%)}
-.vl-gate u{position:absolute;left:-4px;right:-4px;top:-5px;height:5px;background:#9aa3ad;border-radius:2px}
-.vl-gate i{position:absolute;left:-4px;right:-4px;bottom:-5px;height:5px;background:#9aa3ad;border-radius:2px}
-.vl-gate span{position:absolute;left:112%;top:50%;transform:translateY(-50%) skewY(13deg);font:500 .72rem Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f3c66b;background:rgba(8,15,26,.75);padding:3px 8px;border-radius:999px;opacity:0;transition:opacity .4s;white-space:nowrap}
-.house.gview .vl-gate span{opacity:1}
-.house.gview .vl-gate::after{content:"";position:absolute;inset:-14px -10px;border-radius:14px;border:2px solid rgba(243,198,107,.7);box-shadow:0 0 24px rgba(243,198,107,.35);animation:gpulse 1.6s ease-in-out infinite}
-@keyframes gpulse{50%{box-shadow:0 0 6px rgba(243,198,107,.15);border-color:rgba(243,198,107,.3)}}
-.house.vday .vl-gate b::before{background:repeating-linear-gradient(0deg,#4a5058 0 6%,transparent 6% 13%)}
+.vl-gate{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.vg-f{fill:rgba(40,46,56,.35);stroke:none}.vg-b{stroke:#aeb6bf;stroke-width:3.2;stroke-linecap:round}.vg-r{fill:none;stroke:#c3cad3;stroke-width:5;stroke-linecap:round}.vg-r.t{stroke-width:3;opacity:.7}
+.vg-po{fill:#5c636d;stroke:#8a929c;stroke-width:1.5}.vg-led{fill:#7a5a1c}.vg-led.on{fill:#f3c66b;filter:drop-shadow(0 0 6px #f3c66b)}
+.vg-t{font:600 30px Jost,sans-serif;letter-spacing:3px;text-transform:uppercase;fill:#f3c66b;paint-order:stroke;stroke:rgba(8,15,26,.85);stroke-width:8px;opacity:0;transition:opacity .4s}
+.vg-hl{fill:none;stroke:rgba(243,198,107,.75);stroke-width:4;opacity:0;transition:opacity .4s}
+.house.gview .vg-t{opacity:1}.house.gview .vg-hl{opacity:1;animation:gpulse2 1.6s ease-in-out infinite}
+@keyframes gpulse2{50%{stroke:rgba(243,198,107,.2)}}
+.house.vday .vg-b{stroke:#5a616b}.house.vday .vg-r{stroke:#4a5058}.house.vday .vg-f{fill:rgba(60,66,76,.15)}
 @media (min-width:961px){
  .demo-stage{grid-template-columns:1fr 360px;gap:32px;align-items:center}
  .house-slot .house{height:min(640px,calc(100vh - 150px))}
@@ -998,7 +995,7 @@ function buildVila(){var h='<div class="vila"><div class="vl-st"><img src="vila/
  h+='<img src="vila/bz-on.png" alt="" class="vl-bz on" style="'+pc([800,600,1460,940])+'"><img src="vila/bz-off.png" alt="" class="vl-bz off" style="'+pc([800,600,1460,940])+'">'+
   '<div class="vl-fall" style="left:'+(868/15.36)+'%;top:'+(742/10.24)+'%;width:'+(330/15.36)+'%"><i></i></div><div class="vl-jets">'+[[1236,668],[1286,690],[1336,712]].map(function(q){return '<i style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%"></i>';}).join('')+'</div>'+
   '<button class="vl-h vl-pool" data-vpool style="left:'+(1130/15.36)+'%;top:'+(770/10.24)+'%"><i></i><span>Bazen</span></button>'+
-  '<div class="vl-gate" aria-hidden="true"><b></b><u></u><i></i><span>Kapija</span></div>';
+  '<svg class="vl-gate" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"><ellipse class="vg-hl" cx="507" cy="850" rx="290" ry="120"/><g class="vg-l1"></g><g class="vg-l2"></g><g class="vg-p"></g><text class="vg-t" x="760" y="935">Kapija</text></svg>';
  h+=KAM.map(function(k,i){return '<button class="vl-cam" data-vcam="'+i+'" style="left:'+(k[2][0]/15.36)+'%;top:'+(k[2][1]/10.24)+'%" aria-label="Kamera '+k[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IP.cam+'"/></svg><span>'+k[1]+'</span></button>';}).join('');
 var SPR=[[0,[[1110,440,20],[1250,350,60],[1420,470,120],[1500,600,160],[1330,560,-80],[1200,480,45],[1260,250,100],[1470,900,180],[1500,740,200]]],[1,[[120,380,0],[260,330,90],[60,470,-30],[660,900,30],[820,980,-20],[1000,990,-40],[560,1010,0]]],[2,[[60,900,-60],[160,965,-40],[1380,1000,-90],[1180,990,-100]]],[3,[[1330,430,30],[1490,420,150],[1450,540,90],[300,280,-90]]],[4,[[1130,300],[1380,345],[135,330],[1050,480],[600,560],[60,480],[1470,230]],'d']];
  h+='<div class="vl-spr-all">'+SPR.map(function(z){return z[1].map(function(q,i){return '<span class="vl-spr'+(z[2]==='d'?' drip':'')+'" data-z="'+z[0]+'" style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%;--rot:'+(q[2]||0)+'deg;--d:'+(-(i*.7)%3.2).toFixed(2)+'s"><i></i><b></b><u></u><s></s></span>';}).join('');}).join('')+'</div>'; h+='<div class="vl-spr-all">'+SPR.map(function(z){return z[1].map(function(q){return '<span class="vl-spr'+(z[2]==='d'?' drip':'')+'" data-z="'+z[0]+'" style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%;--rot:'+(q[2]||0)+'deg"><i></i><b></b></span>';}).join('');}).join('')+'</div>';
@@ -1019,9 +1016,22 @@ var SPR=[[0,[[1110,440,20],[1250,350,60],[1420,470,120],[1500,600,160],[1330,560
  });
  vilaUpd();}
 var vfz=false,vfg=false;function fitVila(){if(!VS)return;var w=host.clientWidth,h=host.clientHeight,s=Math.max(w/1536,h/1024)*(w<700?1.12:1.05),W,H,L,T;vfz=sub==='pool';vfg=gview&&!vfz;
- if(vfg){s=Math.max(w/1536,h/1024)*.9;W=1536*s;H=1024*s;L=Math.max(0,(w-W)*.1);T=(h-H)/2;}else if(vfz){s*=w<700?1.9:1.45;W=1536*s;H=1024*s;L=Math.min(0,Math.max(w-W,w/2-1120*s));T=Math.min(0,Math.max(h-H,h/2-760*s));}else{W=1536*s;H=1024*s;L=(w-W)/2+(w<700?-W*.04:0);T=(h-H)/2;}
+ if(vfg){s=Math.min(w/1536,h/1024);W=1536*s;H=1024*s;L=(w-W)/2;T=(h-H)/2;}else if(vfz){s*=w<700?1.9:1.45;W=1536*s;H=1024*s;L=Math.min(0,Math.max(w-W,w/2-1120*s));T=Math.min(0,Math.max(h-H,h/2-760*s));}else{W=1536*s;H=1024*s;L=(w-W)/2+(w<700?-W*.04:0);T=(h-H)/2;}
  VS.style.width=W+'px';VS.style.height=H+'px';VS.style.left=L+'px';VS.style.top=T+'px';}
-function vilaUpd(){if(!VS)return;if((sub==='pool')!==vfz||(gview&&sub!=='pool')!==vfg)fitVila();host.classList.toggle('pzoom',sub==='pool');host.classList.toggle('gview',gview&&sub!=='pool');var ge=VS.querySelector('.vl-gate');if(ge)ge.classList.toggle('on',gate);
+/* dvokrilna kapija na kraju prilaza: svako krilo se otvara na svoju stranu, prema dvorištu */
+var GP1=[292,926],GP2=[722,798],GH=105,gProg=0,gAnim=0,gWant=false;
+function gateDraw(){var ge=VS&&VS.querySelector('.vl-gate');if(!ge)return;
+ var dx=GP2[0]-GP1[0],dy=GP2[1]-GP1[1],L=Math.sqrt(dx*dx+dy*dy)/2,ux=dx/L/2,uy=dy/L/2,vx=-0.78,vy=-0.62,f=0.62,a=gProg*Math.PI/180*88,ca=Math.cos(a),sa=Math.sin(a)*f;
+ function leaf(P,dir){var ex=P[0]+L*(dir*ca*ux+sa*vx),ey=P[1]+L*(dir*ca*uy+sa*vy),h=GH*(P===GP1?1.06:1),he=GH*(1.03),o='',n=9;
+  o+='<polygon points="'+P[0]+','+P[1]+' '+ex+','+ey+' '+ex+','+(ey-he)+' '+P[0]+','+(P[1]-h)+'" class="vg-f"/>';
+  for(var i=1;i<n;i++){var t=i/n,x=P[0]+(ex-P[0])*t,y=P[1]+(ey-P[1])*t,hh=h+(he-h)*t;o+='<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y-hh)+'" class="vg-b"/>';}
+  o+='<polyline points="'+P[0]+','+P[1]+' '+ex+','+ey+'" class="vg-r"/><polyline points="'+P[0]+','+(P[1]-h)+' '+ex+','+(ey-he)+'" class="vg-r"/><polyline points="'+P[0]+','+(P[1]-h*.5)+' '+ex+','+(ey-he*.5)+'" class="vg-r t"/>';return o;}
+ ge.querySelector('.vg-l1').innerHTML=leaf(GP1,1);ge.querySelector('.vg-l2').innerHTML=leaf(GP2,-1);
+ ge.querySelector('.vg-p').innerHTML=[GP1,GP2].map(function(P){return '<rect x="'+(P[0]-7)+'" y="'+(P[1]-GH*1.22)+'" width="14" height="'+(GH*1.22)+'" class="vg-po"/><rect x="'+(P[0]-10)+'" y="'+(P[1]-GH*1.22-6)+'" width="20" height="7" rx="2" class="vg-po"/>';}).join('')+'<circle cx="'+(GP1[0]+14)+'" cy="'+(GP1[1]-GH*1.1)+'" r="5" class="vg-led'+(gWant||gProg>0?' on':'')+'"/>';}
+function gateTo(open){if(open===gWant&&(gAnim||gProg===(open?1:0)))return;gWant=open;cancelAnimationFrame(gAnim);var st=null,from=gProg,dl=open?700:0,dur=2600*Math.abs((open?1:0)-from)||1;
+ function step(t){if(st===null)st=t;var k=Math.min(1,Math.max(0,(t-st-dl)/dur)),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;gProg=from+((open?1:0)-from)*e;gateDraw();if(k<1)gAnim=requestAnimationFrame(step);else gAnim=0;}
+ gAnim=requestAnimationFrame(step);}
+function vilaUpd(){if(!VS)return;if((sub==='pool')!==vfz||(gview&&sub!=='pool')!==vfg)fitVila();host.classList.toggle('pzoom',sub==='pool');host.classList.toggle('gview',gview&&sub!=='pool');var ge=VS.querySelector('.vl-gate');if(ge){if(!ge.firstChild.nextSibling.firstChild)gateDraw();gateTo(gate);}
  Object.keys(VR).forEach(function(k){var r=VR[k],o=0;r.l.forEach(function(id){if(on(id))o=Math.max(o,.5+.5*(pct(id)||100)/100);});
   VS.querySelector('.vl-s[data-k="'+k+'"]').style.opacity=o;
   VS.querySelector('.vl-h[data-vroom="'+k+'"]').classList.toggle('on',o>0);});
@@ -1300,7 +1310,7 @@ function dustNow(){if(window.fielTabDust)window.fielTabDust();}setTimeout(dustNo
   var pts=new THREE.Points(g,m);sc.add(pts);
   var offX=0,goalX=0,cur='',opT=0;
   function tabDust(){var D=window.fielTabletDust&&window.fielTabletDust(N);if(!D)return CC.tablet||compInit('tablet');var c=new Float32Array(N*3);for(var i=0;i<N;i++){var k=VC[D.k[i]]||VC.w;c[i*3]=k.r;c[i*3+1]=k.g;c[i*3+2]=k.b;}CC.tablet={p:D.p,c:c};return CC.tablet;}window.fielTabDust=function(){if(cur==='tablet'){var C=tabDust();ctg.set(C.c);}};
-  function shape(name,x){if(name===cur&&x===goalX)return;cur=name;goalX=x;opT=name==='dust'?.62:.9;if(COMP[name]){var C=name==='tablet'?tabDust():(CC[name]||compInit(name));if(name!=='tablet'){tgt.set(C.p);measure();}ctg.set(C.c);return;}var f=shapes[name];for(var i=0;i<N;i++)tgt.set(f(i),i*3);ctg.set(base);}
+  function shape(name,x){if(name===cur&&x===goalX)return;cur=name;goalX=x;opT=name==='dust'?.43:.9;if(COMP[name]){var C=name==='tablet'?tabDust():(CC[name]||compInit(name));if(name!=='tablet'){tgt.set(C.p);measure();}ctg.set(C.c);return;}var f=shapes[name];for(var i=0;i<N;i++)tgt.set(f(i),i*3);ctg.set(base);}
   var shW=4,shH=3,slot=null,sx=0,sy=0,ss=1;function measure(){var a=1e9,b=-1e9,c=1e9,d=-1e9;for(var i=0;i<N;i+=7){var X=tgt[i*3],Z=tgt[i*3+2],Y=tgt[i*3+1],R=Math.sqrt(X*X+Z*Z);if(-R<a)a=-R;if(R>b)b=R;if(Y<c)c=Y;if(Y>d)d=Y;}shW=b-a;shH=d-c;}
   window.fielShape=shape;
   var secs=[].slice.call(document.querySelectorAll('[data-shape]'));

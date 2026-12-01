@@ -391,7 +391,7 @@ function buildVila(){var h='<div class="vila"><div class="vl-st"><img src="vila/
  h+='<img src="vila/bz-on.png" alt="" class="vl-bz on" style="'+pc([800,600,1460,940])+'"><img src="vila/bz-off.png" alt="" class="vl-bz off" style="'+pc([800,600,1460,940])+'">'+
   '<div class="vl-fall" style="left:'+(868/15.36)+'%;top:'+(742/10.24)+'%;width:'+(330/15.36)+'%"><i></i></div><div class="vl-jets">'+[[1236,668],[1286,690],[1336,712]].map(function(q){return '<i style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%"></i>';}).join('')+'</div>'+
   '<button class="vl-h vl-pool" data-vpool style="left:'+(1130/15.36)+'%;top:'+(770/10.24)+'%"><i></i><span>Bazen</span></button>'+
-  '<div class="vl-gate" aria-hidden="true"><b></b><u></u><i></i><span>Kapija</span></div>';
+  '<svg class="vl-gate" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"><ellipse class="vg-hl" cx="507" cy="850" rx="290" ry="120"/><g class="vg-l1"></g><g class="vg-l2"></g><g class="vg-p"></g><text class="vg-t" x="760" y="935">Kapija</text></svg>';
  h+=KAM.map(function(k,i){return '<button class="vl-cam" data-vcam="'+i+'" style="left:'+(k[2][0]/15.36)+'%;top:'+(k[2][1]/10.24)+'%" aria-label="Kamera '+k[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IP.cam+'"/></svg><span>'+k[1]+'</span></button>';}).join('');
 var SPR=[[0,[[1110,440,20],[1250,350,60],[1420,470,120],[1500,600,160],[1330,560,-80],[1200,480,45],[1260,250,100],[1470,900,180],[1500,740,200]]],[1,[[120,380,0],[260,330,90],[60,470,-30],[660,900,30],[820,980,-20],[1000,990,-40],[560,1010,0]]],[2,[[60,900,-60],[160,965,-40],[1380,1000,-90],[1180,990,-100]]],[3,[[1330,430,30],[1490,420,150],[1450,540,90],[300,280,-90]]],[4,[[1130,300],[1380,345],[135,330],[1050,480],[600,560],[60,480],[1470,230]],'d']];
  h+='<div class="vl-spr-all">'+SPR.map(function(z){return z[1].map(function(q,i){return '<span class="vl-spr'+(z[2]==='d'?' drip':'')+'" data-z="'+z[0]+'" style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%;--rot:'+(q[2]||0)+'deg;--d:'+(-(i*.7)%3.2).toFixed(2)+'s"><i></i><b></b><u></u><s></s></span>';}).join('');}).join('')+'</div>'; h+='<div class="vl-spr-all">'+SPR.map(function(z){return z[1].map(function(q){return '<span class="vl-spr'+(z[2]==='d'?' drip':'')+'" data-z="'+z[0]+'" style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%;--rot:'+(q[2]||0)+'deg"><i></i><b></b></span>';}).join('');}).join('')+'</div>';
@@ -412,9 +412,22 @@ var SPR=[[0,[[1110,440,20],[1250,350,60],[1420,470,120],[1500,600,160],[1330,560
  });
  vilaUpd();}
 var vfz=false,vfg=false;function fitVila(){if(!VS)return;var w=host.clientWidth,h=host.clientHeight,s=Math.max(w/1536,h/1024)*(w<700?1.12:1.05),W,H,L,T;vfz=sub==='pool';vfg=gview&&!vfz;
- if(vfg){s=Math.max(w/1536,h/1024)*.9;W=1536*s;H=1024*s;L=Math.max(0,(w-W)*.1);T=(h-H)/2;}else if(vfz){s*=w<700?1.9:1.45;W=1536*s;H=1024*s;L=Math.min(0,Math.max(w-W,w/2-1120*s));T=Math.min(0,Math.max(h-H,h/2-760*s));}else{W=1536*s;H=1024*s;L=(w-W)/2+(w<700?-W*.04:0);T=(h-H)/2;}
+ if(vfg){s=Math.min(w/1536,h/1024);W=1536*s;H=1024*s;L=(w-W)/2;T=(h-H)/2;}else if(vfz){s*=w<700?1.9:1.45;W=1536*s;H=1024*s;L=Math.min(0,Math.max(w-W,w/2-1120*s));T=Math.min(0,Math.max(h-H,h/2-760*s));}else{W=1536*s;H=1024*s;L=(w-W)/2+(w<700?-W*.04:0);T=(h-H)/2;}
  VS.style.width=W+'px';VS.style.height=H+'px';VS.style.left=L+'px';VS.style.top=T+'px';}
-function vilaUpd(){if(!VS)return;if((sub==='pool')!==vfz||(gview&&sub!=='pool')!==vfg)fitVila();host.classList.toggle('pzoom',sub==='pool');host.classList.toggle('gview',gview&&sub!=='pool');var ge=VS.querySelector('.vl-gate');if(ge)ge.classList.toggle('on',gate);
+/* dvokrilna kapija na kraju prilaza: svako krilo se otvara na svoju stranu, prema dvorištu */
+var GP1=[292,926],GP2=[722,798],GH=105,gProg=0,gAnim=0,gWant=false;
+function gateDraw(){var ge=VS&&VS.querySelector('.vl-gate');if(!ge)return;
+ var dx=GP2[0]-GP1[0],dy=GP2[1]-GP1[1],L=Math.sqrt(dx*dx+dy*dy)/2,ux=dx/L/2,uy=dy/L/2,vx=-0.78,vy=-0.62,f=0.62,a=gProg*Math.PI/180*88,ca=Math.cos(a),sa=Math.sin(a)*f;
+ function leaf(P,dir){var ex=P[0]+L*(dir*ca*ux+sa*vx),ey=P[1]+L*(dir*ca*uy+sa*vy),h=GH*(P===GP1?1.06:1),he=GH*(1.03),o='',n=9;
+  o+='<polygon points="'+P[0]+','+P[1]+' '+ex+','+ey+' '+ex+','+(ey-he)+' '+P[0]+','+(P[1]-h)+'" class="vg-f"/>';
+  for(var i=1;i<n;i++){var t=i/n,x=P[0]+(ex-P[0])*t,y=P[1]+(ey-P[1])*t,hh=h+(he-h)*t;o+='<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y-hh)+'" class="vg-b"/>';}
+  o+='<polyline points="'+P[0]+','+P[1]+' '+ex+','+ey+'" class="vg-r"/><polyline points="'+P[0]+','+(P[1]-h)+' '+ex+','+(ey-he)+'" class="vg-r"/><polyline points="'+P[0]+','+(P[1]-h*.5)+' '+ex+','+(ey-he*.5)+'" class="vg-r t"/>';return o;}
+ ge.querySelector('.vg-l1').innerHTML=leaf(GP1,1);ge.querySelector('.vg-l2').innerHTML=leaf(GP2,-1);
+ ge.querySelector('.vg-p').innerHTML=[GP1,GP2].map(function(P){return '<rect x="'+(P[0]-7)+'" y="'+(P[1]-GH*1.22)+'" width="14" height="'+(GH*1.22)+'" class="vg-po"/><rect x="'+(P[0]-10)+'" y="'+(P[1]-GH*1.22-6)+'" width="20" height="7" rx="2" class="vg-po"/>';}).join('')+'<circle cx="'+(GP1[0]+14)+'" cy="'+(GP1[1]-GH*1.1)+'" r="5" class="vg-led'+(gWant||gProg>0?' on':'')+'"/>';}
+function gateTo(open){if(open===gWant&&(gAnim||gProg===(open?1:0)))return;gWant=open;cancelAnimationFrame(gAnim);var st=null,from=gProg,dl=open?700:0,dur=2600*Math.abs((open?1:0)-from)||1;
+ function step(t){if(st===null)st=t;var k=Math.min(1,Math.max(0,(t-st-dl)/dur)),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;gProg=from+((open?1:0)-from)*e;gateDraw();if(k<1)gAnim=requestAnimationFrame(step);else gAnim=0;}
+ gAnim=requestAnimationFrame(step);}
+function vilaUpd(){if(!VS)return;if((sub==='pool')!==vfz||(gview&&sub!=='pool')!==vfg)fitVila();host.classList.toggle('pzoom',sub==='pool');host.classList.toggle('gview',gview&&sub!=='pool');var ge=VS.querySelector('.vl-gate');if(ge){if(!ge.firstChild.nextSibling.firstChild)gateDraw();gateTo(gate);}
  Object.keys(VR).forEach(function(k){var r=VR[k],o=0;r.l.forEach(function(id){if(on(id))o=Math.max(o,.5+.5*(pct(id)||100)/100);});
   VS.querySelector('.vl-s[data-k="'+k+'"]').style.opacity=o;
   VS.querySelector('.vl-h[data-vroom="'+k+'"]').classList.toggle('on',o>0);});

@@ -78,10 +78,16 @@ GRIJANJE = ('<figure class="dash wide up"><div class="glass"><style>' + open(os.
             open(os.path.join(HERE, "graf.js")).read() + open(os.path.join(HERE, "grijanje.js")).read() + '</script></div>'
             '<figcaption>Isprobajte: kliknite razdoblje u rasporedu, uključite ili isključite sobu, promijenite ciljnu temperaturu</figcaption></figure>')
 
+# interaktivni zaslon rasvjete (Pametna kuća, naslovni dio)
+RASVJETA = ('<figure class="dash hero-dash rd-fig up"><div class="glass"><style>' + open(os.path.join(HERE, "rasvjeta.css")).read() +
+            '</style><div id="rasvjeta-demo" aria-label="Primjer zaslona rasvjete, može se koristiti"></div><script>' +
+            open(os.path.join(HERE, "rasvjeta.js")).read() + '</script></div>'
+            '<figcaption>Isprobajte: palite svjetla, mijenjajte jačinu, boju i scene</figcaption></figure>')
+
 # po stranici: oblik u zaglavlju, zamjene sadržaja
 PAGES = {
     "pametna-kuca": dict(shape="villa", x="2.6",
-        hero_fig=fig("tab-rasvjeta.jpg", "Zidni zaslon s rasvjetom po prostorijama i scenama", "Zidni zaslon · rasvjeta po prostorijama", "dash hero-dash"),
+        hero_fig=RASVJETA,
         phone=phone("mob-zaluzine.jpg", "Aplikacija na mobitelu: žaluzine i zavjesa", "Mobitel · žaluzine i zavjesa"),
         gallery=True, shapes=["lamp", "blind", "heat"]),
     "video-nadzor-i-portafoni": dict(shape="cam", x="2.4", hero_fig="", shapes=["cam", "door", "eye"]),
@@ -155,7 +161,7 @@ CSS = """
 .dash{margin:0;display:grid;gap:10px}.dash .glass{border-radius:22px;padding:10px;background:linear-gradient(160deg,rgba(217,173,82,.25),rgba(17,29,48,.7));border:1px solid rgba(217,173,82,.3);box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 0 80px -30px rgba(217,173,82,.55);transition:transform .4s}
 .dash img{display:block;width:100%;height:auto;border-radius:14px}
 .dash figcaption,.dphone figcaption,.plan figcaption{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
-.hero-dash .glass{transform:perspective(1400px) rotateY(-9deg) rotateX(3deg)}.hero-dash:hover .glass{transform:perspective(1400px) rotateY(-3deg)}
+.hero-dash .glass{transform:perspective(1400px) rotateY(-9deg) rotateX(3deg)}.hero-dash:hover .glass{transform:perspective(1400px) rotateY(-3deg)}.rd-fig .glass,.rd-fig:hover .glass{transform:none}
 .dash.wide{margin:40px auto 0;max-width:1600px;padding:0 20px}
 .dphone{margin:0;display:grid;gap:10px;justify-items:center}.pframe{width:min(300px,80vw);border-radius:42px;padding:10px;background:#05070d;border:1px solid rgba(190,205,228,.2);box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 0 70px -25px rgba(217,173,82,.5)}
 .pframe img{display:block;width:100%;border-radius:32px}
