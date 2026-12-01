@@ -297,7 +297,7 @@ TV.home=function(){var d=new Date(),w=watts(),ow=openWins(),lp=pct('light.dnevni
  '<div class="tc inf"><button class="ir" data-tact="robo"><span class="ci">'+I('home')+'</span><span>Usisavač<small>'+(robo?'Usisava prizemlje':'Na punjaču')+'</small></span></button><button class="ir" data-tpop="navodnjavanje"><span class="ci">'+I('drop')+'</span><span>Navodnjavanje<small>'+(water>=0?'Radi: '+WZ[water]:'Sljedeće u 06:00')+'</small></span></button></div>'+
  '<div class="tc bts"><button data-tact="gate" class="'+(gate?'on':'')+'">'+I('key')+'<span>Otvori kapiju</span></button><button data-tact="hold" class="'+(hold?'on':'')+'">'+I('door')+'<span>Drži otvoreno</span></button><button data-tscene="noc" class="'+(scene==='noc'?'on':'')+'">'+I('moon')+'<span>Laku noć</span></button></div>'+
  '</div>';};
-var RADIO=[['HR 1','HRT'],['HR 2','HRT'],['Otvoreni','Radio'],['Extra FM','Radio'],['Antena Zagreb','Radio'],['Narodni','Radio']];
+var RADIO=[['HR 1','HRT'],['HR 2','HRT'],['Otvoreni','Radio'],['HR 3','HRT'],['Antena Zagreb','Radio'],['Narodni','Radio']];
 TV.glazba=function(){var t=rad?[rad,'Radio · '+ZONES[zone][0]]:[TR[tr][0],TR[tr][1]];
  return pophead('Glazba','music','<span class="tp-search">'+I('dots')+'Pretraži glazbu i radio</span>')+
  '<div class="tp-zn">'+ZONES.map(function(z,i){return '<button data-zone="'+i+'" class="'+(zone===i?'on':'')+'">'+I('music')+'<span>'+z[0]+'<small>'+(zone===i&&play?'Svira':i===0?'Miruje':'Spremno')+'</small></span></button>';}).join('')+'</div>'+
