@@ -75,7 +75,7 @@ except Exception as e:  # noqa
 # po stranici: oblik u zaglavlju, zamjene sadržaja
 PAGES = {
     "pametna-kuca": dict(shape="villa", x="2.6",
-        hero_fig=fig("tab-kuca3d.jpg", "Zidni zaslon s 3D tlocrtom kuće, vremenom, alarmom i stanjem kuće", "Zidni zaslon · početna s 3D tlocrtom", "dash hero-dash"),
+        hero_fig=fig("tab-rasvjeta.jpg", "Zidni zaslon s rasvjetom po prostorijama i scenama", "Zidni zaslon · rasvjeta po prostorijama", "dash hero-dash"),
         phone=phone("mob-zaluzine.jpg", "Aplikacija na mobitelu: žaluzine i zavjesa", "Mobitel · žaluzine i zavjesa"),
         gallery=True, shapes=["lamp", "blind", "heat"]),
     "video-nadzor-i-portafoni": dict(shape="cam", x="2.4", hero_fig="", shapes=["cam", "door", "eye"]),
@@ -115,7 +115,7 @@ CSS = """
 .sub ol.day time{font:500 .95rem "IBM Plex Mono",monospace;color:#f3c66b}.sub ol.day p{color:var(--text)}
 .sub ul{color:var(--text)}.sub li{margin:2px 0}
 .check{background:rgba(243,198,107,.14);border:1px dashed rgba(243,198,107,.6);color:#f3d38a;border-radius:6px;padding:1px 6px;font-size:.85em}
-.warranty{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,rgba(217,173,82,.16),rgba(17,29,48,.6));border:1px solid rgba(217,173,82,.35);border-radius:24px;padding:36px 40px!important;max-width:1140px}
+.warranty{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,rgba(217,173,82,.16),rgba(17,29,48,.6));border:1px solid rgba(217,173,82,.35);border-radius:24px;padding:36px 40px!important;max-width:1600px}
 .warranty strong{font:300 clamp(2.4rem,6vw,4rem)/1 Jost,sans-serif;color:#f3c66b;display:grid}.warranty strong small{font:500 .8rem "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
 .warranty p{color:var(--text);font-size:1.05rem}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s}
@@ -150,10 +150,10 @@ CSS = """
 .dash img{display:block;width:100%;height:auto;border-radius:14px}
 .dash figcaption,.dphone figcaption,.plan figcaption{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
 .hero-dash .glass{transform:perspective(1400px) rotateY(-9deg) rotateX(3deg)}.hero-dash:hover .glass{transform:perspective(1400px) rotateY(-3deg)}
-.dash.wide{margin:40px auto 0;max-width:1140px;padding:0 20px}
+.dash.wide{margin:40px auto 0;max-width:1600px;padding:0 20px}
 .dphone{margin:0;display:grid;gap:10px;justify-items:center}.pframe{width:min(300px,80vw);border-radius:42px;padding:10px;background:#05070d;border:1px solid rgba(190,205,228,.2);box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 0 70px -25px rgba(217,173,82,.5)}
 .pframe img{display:block;width:100%;border-radius:32px}
-.gal{padding-bottom:40px!important}.gal-ctl{display:flex;align-items:center;gap:8px;max-width:1180px;margin:0 auto;padding:0 20px}.gal-ar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(17,29,48,.8);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}.gal-ar:hover{border-color:#f3c66b}.gal-hint{color:var(--muted);font-size:.9rem;margin-left:8px}.gal .slide .glass{cursor:zoom-in}.gal-lb{position:fixed;inset:0;z-index:90;background:rgba(5,9,16,.94);display:grid;place-items:center;padding:24px;gap:10px;grid-template-rows:1fr auto}.gal-lb[hidden]{display:none}.gal-lb img{max-width:min(1400px,96vw);max-height:84vh;border-radius:14px;box-shadow:0 40px 100px -30px #000}.gal-lb figcaption{color:var(--muted);font:500 .8rem 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.gal-x{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(17,29,48,.8);color:var(--ink);font-size:1.6rem;cursor:pointer}.gal-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc((100vw - 1180px)/2)) 30px;scrollbar-width:thin}
+.gal{padding-bottom:40px!important}.gal-ctl{display:flex;align-items:center;gap:8px;max-width:1640px;margin:0 auto;padding:0 max(20px,3vw)}.gal-ar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(17,29,48,.8);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}.gal-ar:hover{border-color:#f3c66b}.gal-hint{color:var(--muted);font-size:.9rem;margin-left:8px}.gal .slide .glass{cursor:zoom-in}.gal-lb{position:fixed;inset:0;z-index:90;background:rgba(5,9,16,.94);display:grid;place-items:center;padding:24px;gap:10px;grid-template-rows:1fr auto}.gal-lb[hidden]{display:none}.gal-lb img{max-width:min(1400px,96vw);max-height:84vh;border-radius:14px;box-shadow:0 40px 100px -30px #000}.gal-lb figcaption{color:var(--muted);font:500 .8rem 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.gal-x{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(17,29,48,.8);color:var(--ink);font-size:1.6rem;cursor:pointer}.gal-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc((100vw - 1180px)/2)) 30px;scrollbar-width:thin}
 .gal-row .slide{flex:0 0 min(720px,86vw);scroll-snap-align:center}
 .dplan{margin:0}.dplan svg{width:100%;height:auto;background:rgba(14,24,40,.6);border:1px solid var(--line);border-radius:20px;padding:10px}
 .legal .wrap{max-width:820px}.legal h2{font-size:1.4rem;margin:28px 0 8px}.legal p,.legal li{color:var(--muted)}

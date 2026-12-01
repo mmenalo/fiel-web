@@ -11,7 +11,7 @@ h1,h2,h3{font-family:Jost,system-ui,sans-serif;color:var(--ink);margin:0;font-we
 h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02}h2{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.1}h3{font-weight:500;font-size:1.12rem;letter-spacing:0}
 em{font-style:italic;font-weight:500;color:var(--gold2)} .light em{color:#b5862a}
 p{margin:0}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1640px;margin:0 auto;padding:0 max(20px,3vw,env(safe-area-inset-left,0px))}
 .top{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:74px}.top .logo{height:42px;width:auto}
 .top nav{display:flex;gap:26px;margin-left:auto;font:400 .95rem Jost,sans-serif;align-items:center}.top nav a{text-decoration:none;color:var(--muted)}
@@ -419,8 +419,8 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
  .demo-stage{grid-template-columns:1fr 360px;gap:32px;align-items:center}
  .house-slot .house{height:min(640px,calc(100vh - 150px))}
  .demo-stage .ph{height:min(640px,calc(100vh - 150px));min-height:520px;width:340px}
- .demo-stage.tabmode{grid-template-columns:1fr 1.5fr}
- .demo-stage.tabmode .house-slot .house{height:auto;aspect-ratio:1536/1024}
+ .demo-stage.tabmode{grid-template-columns:1fr 1fr;align-items:start}
+ .demo-stage.tabmode .house-slot .house{height:auto;aspect-ratio:1000/540;margin-top:var(--tabtop,60px)}
  .demo-stage.tabmode .devices{width:100%}
 }
 @media (max-width:960px) and (min-width:701px){.demo-stage.tabmode .house{height:min(50vw,360px)}}
@@ -454,7 +454,7 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 .house.vday .vl-spr u{background:linear-gradient(90deg,rgba(255,255,255,.95) 0,rgba(225,245,255,.8) 40%,rgba(170,220,255,.35) 75%,transparent);filter:blur(.4px) drop-shadow(0 0 1px rgba(40,110,170,.6))}
 .house.vday .vl-spr i{background:radial-gradient(closest-side,rgba(5,50,35,.6),rgba(5,50,35,.28) 55%,transparent)}
 /* veći demo: kuća i zidni zaslon izlaze iz stupca */
-@media (min-width:1240px){.demo-stage.tabmode{width:min(96vw,1560px);margin-left:calc(50% - min(48vw,780px));grid-template-columns:1fr 1.45fr;gap:36px}}
+@media (min-width:1240px){.demo-stage.tabmode{width:min(96vw,1640px);margin-left:calc(50% - min(48vw,820px));grid-template-columns:1fr 1fr;gap:36px}}
 
 #fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .fx main,.fx footer,.fx .top{position:relative;z-index:1}.fx .top{position:sticky;z-index:20}
@@ -494,7 +494,7 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
 <p class="lead">Projektiramo i ugrađujemo pametne instalacije, video nadzor i portafone za stambene zgrade, kuće i poslovne prostore. Sustav radi u vašem objektu, i kad internet ne radi.</p>
 <div class="row"><a class="btn gold" href="kontakt.html#upit">Dogovorite besplatan dolazak</a><a class="btn" href="#demo-sekcija">Isprobajte cijeli demo ↓</a></div>
 <div class="facts"><div><b>2 god.</b><small>jamstvo</small></div><div><b>0 €</b><small>pretplate</small></div><div><b>1 ekipa</b><small>ugradnja i održavanje</small></div></div>
-</div><div class="hero-house"><div class="house"><div class="house-load">UČITAVAM 3D MODEL</div><span class="house-hint">Prizemlje i Kat gore desno: pogled u sobe, klik pali svjetlo</span></div><div class="hero-scenes" role="group" aria-label="Scene"><span>Isprobajte:</span><button data-hscene="vecer">Večer</button><button data-hscene="film">Film</button><button data-hscene="van">Odlazak</button><a href="#demo-sekcija">Cijeli demo ↓</a></div></div></div></div>
+</div><div class="hero-house"><div class="house"><div class="house-load">UČITAVAM</div><span class="house-hint">Prizemlje i Kat gore desno: pogled u sobe, klik pali svjetlo</span></div><div class="hero-scenes" role="group" aria-label="Scene"><span>Isprobajte:</span><button data-hscene="vecer">Večer</button><button data-hscene="film">Film</button><button data-hscene="van">Odlazak</button><a href="#demo-sekcija">Cijeli demo ↓</a></div></div></div></div>
 <section class="demo-sec" id="demo-sekcija" data-shape="dust"><div class="wrap">
 <div class="head"><div><span class="label">Isprobajte</span><h2 style="margin-top:14px">Upravljajte kućom s mobitela</h2></div>
 <p>Aplikacija na mobitelu i zidni zaslon kakve dobiju naši klijenti, povezani s kućom iznad. Upalite svjetlo, spustite rolete ili odaberite scenu i pogledajte što se događa na kući. Demo radi samo u vašem pregledniku.</p></div>
@@ -883,7 +883,7 @@ TV.glazba=function(){var t=rad?[rad,'Radio · '+ZONES[zone][0]]:[TR[tr][0],TR[tr
  '<div class="vl"><small>Glasnoća</small><button data-tvol="-10">−</button><span class="bar"><i style="width:'+vol+'%"></i></span><button data-tvol="10">+</button><small>'+vol+' %</small></div></div>'+
  '<div class="tp-card"><div class="tp-tabs">'+['Radio','Moja glazba','Popisi'].map(function(n,i){return '<button data-mtab="'+i+'" class="'+(mtab===i?'on':'')+'">'+n+'</button>';}).join('')+'</div><small class="t2">BRZI ODABIR</small><div class="rg">'+
  (mtab===0?RADIO.map(function(r){return '<button data-trad="'+r[0]+'" class="'+(rad===r[0]&&play?'on':'')+'"><b>'+r[0]+'</b><small>'+r[1]+'</small></button>';}):TR.map(function(r,i){return '<button data-ttr="'+i+'" class="'+(!rad&&tr===i&&play?'on':'')+'"><b>'+r[0]+'</b><small>'+r[1]+'</small></button>';})).join('')+'</div></div></div>';};
-var TNAV=[['home','Početna','home'],['glazba','Glazba','music'],['rasvjeta','Rasvjeta','bulb'],['navodnjavanje','Navodnjavanje','drop'],['grijanje','Grijanje','therm'],['klima','Klima','therm'],['zaluzine','Žaluzine','blind'],['tv','TV daljinski','tv'],['kuca','Kuća 3D','grid']];
+var TNAV=[['home','Početna','home'],['glazba','Glazba','music'],['rasvjeta','Rasvjeta','bulb'],['navodnjavanje','Navodnjavanje','drop'],['grijanje','Grijanje','therm'],['klima','Klima','therm'],['zaluzine','Žaluzine','blind'],['tv','TV daljinski','tv']];
 var tLast={n:'',b:'',p:''},tPrev='';
 function setH(el,k,h){if(tLast[k]!==h){tLast[k]=h;el.innerHTML=h;}}
 function renderTab(){if(!TB)return;
@@ -975,7 +975,7 @@ var SPR=[[0,[[1110,440,20],[1250,350,60],[1420,470,120],[1500,600,160],[1330,560
  Object.keys(VR).forEach(function(k){var r=VR[k];h+='<button class="vl-h" data-vroom="'+k+'" style="left:'+((r.s[0]+r.s[2])/2/15.36)+'%;top:'+((r.s[1]+r.s[3])/2/10.24)+'%"><i></i><span>'+r.n+'</span></button>';});
  h+='</div><span class="vl-tag">Vizualizacija</span></div>';
  host.insertAdjacentHTML('afterbegin',h);
- host.insertAdjacentHTML('beforeend','<div class="vl-ctl"><button data-vmode="foto" class="on">Kuća</button><button data-vmode="3d">3D tlocrt</button><button data-vsun class="vsun">Dnevni prikaz</button><button data-vrt class="vrt on">Vrtna rasvjeta</button></div><button class="vl-back" data-vback>↩ Cijela kuća</button>');
+ host.insertAdjacentHTML('beforeend','<div class="vl-ctl"><button data-vsun class="vsun">Dnevni prikaz</button><button data-vrt class="vrt on">Vrtna rasvjeta</button></div><button class="vl-back" data-vback>↩ Cijela kuća</button>');
  VS=host.querySelector('.vl-st');fitVila();addEventListener('resize',fitVila);
  host.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.vback!=null){unzoom();render();return;}if(sub==='pool'&&b.dataset.vpool==null){unzoom();}
   if(b.dataset.vroom){var r=VR[b.dataset.vroom],v=!r.l.some(on);r.l.forEach(function(id){light(id,v);});scene='';push();return;}

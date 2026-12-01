@@ -344,8 +344,8 @@
  .demo-stage{grid-template-columns:1fr 360px;gap:32px;align-items:center}
  .house-slot .house{height:min(640px,calc(100vh - 150px))}
  .demo-stage .ph{height:min(640px,calc(100vh - 150px));min-height:520px;width:340px}
- .demo-stage.tabmode{grid-template-columns:1fr 1.5fr}
- .demo-stage.tabmode .house-slot .house{height:auto;aspect-ratio:1536/1024}
+ .demo-stage.tabmode{grid-template-columns:1fr 1fr;align-items:start}
+ .demo-stage.tabmode .house-slot .house{height:auto;aspect-ratio:1000/540;margin-top:var(--tabtop,60px)}
  .demo-stage.tabmode .devices{width:100%}
 }
 @media (max-width:960px) and (min-width:701px){.demo-stage.tabmode .house{height:min(50vw,360px)}}
@@ -379,4 +379,4 @@
 .house.vday .vl-spr u{background:linear-gradient(90deg,rgba(255,255,255,.95) 0,rgba(225,245,255,.8) 40%,rgba(170,220,255,.35) 75%,transparent);filter:blur(.4px) drop-shadow(0 0 1px rgba(40,110,170,.6))}
 .house.vday .vl-spr i{background:radial-gradient(closest-side,rgba(5,50,35,.6),rgba(5,50,35,.28) 55%,transparent)}
 /* veći demo: kuća i zidni zaslon izlaze iz stupca */
-@media (min-width:1240px){.demo-stage.tabmode{width:min(96vw,1560px);margin-left:calc(50% - min(48vw,780px));grid-template-columns:1fr 1.45fr;gap:36px}}
+@media (min-width:1240px){.demo-stage.tabmode{width:min(96vw,1640px);margin-left:calc(50% - min(48vw,820px));grid-template-columns:1fr 1fr;gap:36px}}

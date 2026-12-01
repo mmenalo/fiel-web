@@ -388,7 +388,7 @@ h1,h2,h3{font-family:Jost,system-ui,sans-serif;color:var(--ink);margin:0;font-we
 h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02}h2{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.1}h3{font-weight:500;font-size:1.12rem;letter-spacing:0}
 em{font-style:italic;font-weight:500;color:var(--gold2)} .light em{color:#b5862a}
 p{margin:0}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1640px;margin:0 auto;padding:0 max(20px,3vw,env(safe-area-inset-left,0px))}
 .top{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:74px}.top .logo{height:42px;width:auto}
 .top nav{display:flex;gap:26px;margin-left:auto;font:400 .95rem Jost,sans-serif;align-items:center}.top nav a{text-decoration:none;color:var(--muted)}
@@ -557,7 +557,7 @@ def page(theme, name, ghost=False, particles=False, dark_band=False):
 
 def page3():
     html = page("dark", "Varijanta 3: Puni efekt", ghost=True)
-    html = html.replace(APP, '<div class="hero-house"><div class="house"><div class="house-load">UČITAVAM 3D MODEL</div><span class="house-hint">Prizemlje i Kat gore desno: pogled u sobe, klik pali svjetlo</span></div><div class="hero-scenes" role="group" aria-label="Scene"><span>Isprobajte:</span><button data-hscene="vecer">Večer</button><button data-hscene="film">Film</button><button data-hscene="van">Odlazak</button><a href="#demo-sekcija">Cijeli demo ↓</a></div></div>')
+    html = html.replace(APP, '<div class="hero-house"><div class="house"><div class="house-load">UČITAVAM</div><span class="house-hint">Prizemlje i Kat gore desno: pogled u sobe, klik pali svjetlo</span></div><div class="hero-scenes" role="group" aria-label="Scene"><span>Isprobajte:</span><button data-hscene="vecer">Večer</button><button data-hscene="film">Film</button><button data-hscene="van">Odlazak</button><a href="#demo-sekcija">Cijeli demo ↓</a></div></div>')
     html = html.replace('.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;', '.hero .wrap{display:grid;grid-template-columns:.78fr 1.22fr;')
     html = html.replace(LOGO_DARK, '<img class="logo logo-img" src="fiel-logo.svg" alt="Fiel Node d.o.o." width="1222" height="600">', 1)
     html = html.replace('</style>', THEME_CSS+'</style>', 1).replace('</head>', THEME_JS+'</head>', 1)
