@@ -75,7 +75,7 @@ except Exception as e:  # noqa
 # interaktivni primjer rasporeda grijanja (Kako radimo)
 GRIJANJE = ('<figure class="dash wide up"><div class="glass"><style>' + open(os.path.join(HERE, "grijanje.css")).read() +
             '</style><div id="grijanje-demo" aria-label="Primjer rasporeda grijanja, može se mijenjati"></div><script>' +
-            open(os.path.join(HERE, "grijanje.js")).read() + '</script></div>'
+            open(os.path.join(HERE, "graf.js")).read() + open(os.path.join(HERE, "grijanje.js")).read() + '</script></div>'
             '<figcaption>Isprobajte: kliknite razdoblje u rasporedu, uključite ili isključite sobu, promijenite ciljnu temperaturu</figcaption></figure>')
 
 # po stranici: oblik u zaglavlju, zamjene sadržaja

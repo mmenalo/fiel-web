@@ -457,6 +457,15 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 /* veći demo: kuća i zidni zaslon izlaze iz stupca */
 @media (min-width:1240px){.demo-stage.tabmode{width:min(96vw,1640px);margin-left:calc(50% - min(48vw,820px));grid-template-columns:1fr 1fr;gap:36px}}
 
+/* graf temperature na zidnom zaslonu */
+.hgn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;text-decoration:underline dotted rgba(238,240,255,.35);text-underline-offset:3px}.hgn:hover{color:#f3c66b}
+.hgraph .hgh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.hgraph .hgh span{flex:1;font-size:.72rem;color:rgba(238,240,255,.6)}
+.hgraph .hgh button{background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:4px 10px;color:#fff;font-size:.68rem;cursor:pointer}
+.fg-svg{display:block;width:100%;height:auto}.fg-svg text{font:400 10px "IBM Plex Mono",monospace;fill:rgba(238,240,255,.5)}
+.fg-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:.66rem;color:rgba(238,240,255,.6)}.fg-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.fg-leg i.d{background:repeating-linear-gradient(90deg,#8b7cf6 0 4px,transparent 4px 7px)}
+#tablet .hgn{background:none;border:0;padding:0;height:auto;width:auto;color:inherit;font:inherit;box-shadow:none;border-radius:0}
+#tablet .fg-svg{width:100%;height:auto;fill:initial;stroke:none;stroke-width:0}
+
 #fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .fx main,.fx footer,.fx .top{position:relative;z-index:1}.fx .top{position:sticky;z-index:20}
 .fx section,.fx .hero{background:transparent}.fx .band{background:rgba(14,24,40,.55)}
@@ -562,9 +571,9 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
       <article><span class="n">1</span><div class="body"><h2>Konzultacije na lokaciji</h2><p>Dođemo pogledati objekt ili projekt. Razgovaramo o tome kako živite ili radite u prostoru, što vam smeta i što biste htjeli da radi samo. Konzultacije su besplatne i ne obvezuju vas.</p><p><strong>Na konzultacijama dobivate:</strong> procjenu što je moguće u vašem prostoru, prijedlog opreme i okvirni rok.</p></div></article>
       <article><span class="n">2</span><div class="body"><h2>Projekt i ponuda</h2><p>Izradimo projekt sustava: što se ugrađuje, gdje i kako se povezuje. Uz projekt dobivate točnu ponudu s popisom opreme i radova. Ako radite s arhitektom ili projektantom, uskladimo se s njim.</p></div></article>
       <article><span class="n">3</span><div class="body"><h2>Ugradnja i podešavanje</h2><p>Ugradimo opremu, povežemo je i podešavamo sustav prema dogovorenim pravilima. Prije predaje sve ispitamo zajedno s vama.</p></div></article>
-      <article><span class="n">4</span><div class="body"><h2>Predaja: sustav je vaš</h2><p>Pokažemo vam kako se sustav koristi. Uz to dobivate:</p><ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px;color:var(--muted)"><li>kratke upute za ukućane,</li><li>dokumentaciju: popis ugrađene opreme i shemu spajanja,</li><li>administratorski pristup koji ostaje vama,</li><li>sigurnosnu kopiju svih postavki.</li></ul><p>S tim sustav može održavati bilo tko, i mi i drugi instalater. Mi ostajemo dostupni za pitanja, izmjene i održavanje. <span class="check">Provjeriti: predaješ li administratorski pristup i kopiju postavki</span></p></div></article>
+      <article><span class="n">4</span><div class="body"><h2>Predaja: sustav je vaš</h2><p>Pokažemo vam kako se sustav koristi. Uz to dobivate:</p><ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px;color:var(--muted)"><li>kratke upute za ukućane,</li><li>dokumentaciju: popis ugrađene opreme i shemu spajanja,</li><li>administratorski pristup koji ostaje vama,</li><li>sigurnosnu kopiju svih postavki.</li></ul><p>S tim sustav može održavati bilo tko, i mi i drugi instalater. Mi ostajemo dostupni za pitanja, izmjene i održavanje.</p></div></article>
     </div>
-  </div><figure class="dash wide up"><div class="glass"><style>#grijanje-demo{--g-bg:#11132a;--g-card:rgba(255,255,255,.055);--g-line:rgba(255,255,255,.1);--g-t:#eef0ff;--g-m:rgba(238,240,255,.6);--g-acc:#8b7cf6;border-radius:16px;padding:18px;background:radial-gradient(120% 90% at 0 0,#262a5a 0,#11132a 55%,#0b0d1d 100%);color:var(--g-t);font:400 14px/1.35 "Source Sans 3",system-ui,sans-serif;text-align:left}
+  </div><figure class="dash wide up"><div class="glass"><style>#grijanje-demo{position:relative;--g-bg:#11132a;--g-card:rgba(255,255,255,.055);--g-line:rgba(255,255,255,.1);--g-t:#eef0ff;--g-m:rgba(238,240,255,.6);--g-acc:#8b7cf6;border-radius:16px;padding:18px;background:radial-gradient(120% 90% at 0 0,#262a5a 0,#11132a 55%,#0b0d1d 100%);color:var(--g-t);font:400 14px/1.35 "Source Sans 3",system-ui,sans-serif;text-align:left}
 #grijanje-demo button{font:inherit;color:inherit;cursor:pointer}
 .gd-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.gd-top b{font:500 1.35rem Jost,sans-serif}.gd-top span{color:var(--g-m)}
 .gd-ok{display:flex;justify-content:space-between;gap:10px;width:100%;padding:10px 14px;border-radius:12px;border:1px solid rgba(74,222,128,.4);background:rgba(34,197,94,.12);text-align:left;margin-bottom:12px}
@@ -591,8 +600,36 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
 .gd-tt b{font-weight:600;white-space:nowrap}.gd-tt.off b{color:var(--g-m)}.gd-pm{display:flex;gap:4px}
 .gd-all{width:100%;padding:11px;border-radius:12px;border:1px solid var(--g-line);background:rgba(255,255,255,.08);font-weight:600!important}
 .gd-all:hover{background:rgba(255,255,255,.15)}.gd-all.on{background:var(--g-acc);border-color:var(--g-acc)}
+.gd-name{background:none;border:0;padding:0;font-weight:600!important;text-align:left;text-decoration:underline dotted rgba(238,240,255,.4);text-underline-offset:3px}.gd-name:hover{color:#f3c66b!important}
+.gd-gr{position:absolute;inset:0;z-index:5;display:grid;place-items:start center;padding:18px;border-radius:inherit;background:rgba(8,9,22,.72);backdrop-filter:blur(6px)}
+.gd-grc{position:sticky;top:96px;margin-top:40px;width:min(720px,100%);background:#171a38;border:1px solid var(--g-line);border-radius:16px;padding:16px 18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.gd-gx{background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:5px 12px;font-size:.78rem!important}
+.gd-grn{display:flex;align-items:baseline;gap:10px;margin:2px 0 8px}.gd-grn b{font:500 1.6rem Jost,sans-serif}.gd-grn span{color:var(--g-m);font-size:.8rem}
+.fg-svg{display:block;width:100%;height:auto}.fg-svg text{font:400 10px "IBM Plex Mono",monospace;fill:rgba(238,240,255,.5)}
+.fg-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:.74rem;color:var(--g-m)}.fg-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.fg-leg i.d{background:repeating-linear-gradient(90deg,#8b7cf6 0 4px,transparent 4px 7px)}
 @media (max-width:760px){#grijanje-demo{padding:12px}.gd-main{grid-template-columns:1fr}.gd-ok{flex-direction:column}.gd-x{margin-left:0}}
-</style><div id="grijanje-demo" aria-label="Primjer rasporeda grijanja, može se mijenjati"></div><script>/* Interaktivni primjer rasporeda grijanja (samo u pregledniku, ništa se ne sprema) */
+</style><div id="grijanje-demo" aria-label="Primjer rasporeda grijanja, može se mijenjati"></div><script>/* Graf temperature prostorije za zadnja 24 h (izmišljeni, uvjerljivi podaci).
+   S = raspored [[od,do,temp],...], cur = trenutna izmjerena, seed = broj za šum, on = grijanje uključeno */
+function fielGraf(S,cur,seed,on){
+ var now=new Date(),nh=now.getHours()+now.getMinutes()/60,N=96,W=600,H=190,pl=34,pr=10,pt=10,pb=24;
+ function tAt(h){h=((h%24)+24)%24;for(var i=0;i<S.length;i++)if(h>=S[i][0]&&h<S[i][1])return S[i][2];return S[S.length-1][2];}
+ function rnd(i){var x=Math.sin(i*12.9898+seed*78.233)*43758.5453;return x-Math.floor(x);}
+ var tg=[],ms=[],m=tAt(nh-24)-0.4;
+ for(var i=0;i<=N;i++){var h=nh-24+i/4,t=tAt(h);tg.push(t);
+  m+=(t-m)*(t>m?0.16:0.07)+(rnd(i)-.5)*0.08;ms.push(m);}
+ var off=cur-ms[N];for(i=0;i<=N;i++)ms[i]+=off*i/N;
+ var all=tg.concat(ms),lo=Math.floor(Math.min.apply(0,all)*2)/2-0.5,hi=Math.ceil(Math.max.apply(0,all)*2)/2+0.5;
+ var X=function(i){return pl+(W-pl-pr)*i/N;},Y=function(v){return pt+(H-pt-pb)*(hi-v)/(hi-lo);};
+ var g='',st=(hi-lo)>4?1:0.5;for(var v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(pl-6)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+String(v).replace('.',',')+'°</text>';
+ for(i=0;i<=N;i+=24){var hr=Math.round(((nh-24+i/4)%24+24)%24*4)/4;g+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle">'+(i===N?'sada':('0'+Math.floor(hr)).slice(-2)+':'+('0'+Math.round((hr%1)*60)).slice(-2))+'</text>';}
+ var pt2='',pm='';for(i=0;i<=N;i++){pt2+=(i?'H':'M')+X(i).toFixed(1)+(i?'':','+Y(tg[0]).toFixed(1));if(i<N&&tg[i+1]!==tg[i])pt2+='V'+Y(tg[i+1]).toFixed(1);pm+=(i?'L':'M')+X(i).toFixed(1)+','+Y(ms[i]).toFixed(1);}
+ var area=pm+'L'+X(N)+','+(H-pb)+'L'+X(0)+','+(H-pb)+'Z';
+ var mn=Math.min.apply(0,ms),mx=Math.max.apply(0,ms);
+ return '<svg viewBox="0 0 '+W+' '+H+'" class="fg-svg" role="img" aria-label="Temperatura zadnja 24 sata"><defs><linearGradient id="fgA'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".35"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient></defs>'+g+
+  '<path d="'+area+'" fill="url(#fgA'+seed+')"/><path d="'+pt2+'" fill="none" stroke="#8b7cf6" stroke-width="2" stroke-dasharray="5 4"/><path d="'+pm+'" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round"/><circle cx="'+X(N)+'" cy="'+Y(ms[N])+'" r="4" fill="#f59e0b"/></svg>'+
+  '<div class="fg-leg"><span><i style="background:#f59e0b"></i>Izmjereno</span><span><i class="d"></i>Cilj po rasporedu</span><span>Najniže '+mn.toFixed(1).replace('.',',')+' °C · najviše '+mx.toFixed(1).replace('.',',')+' °C</span></div>';
+}
+/* Interaktivni primjer rasporeda grijanja (samo u pregledniku, ništa se ne sprema) */
 (function(){
 var el=document.getElementById('grijanje-demo');if(!el)return;
 var R=[
@@ -603,7 +640,7 @@ var R=[
  {n:'Dječja soba',c:21.0,on:true,s:[[0,7,20.5],[7,14,19.5],[14,21,21.5],[21,24,20.5]]},
  {n:'Ured',c:20.4,on:true,s:[[0,8,18],[8,17,21.5],[17,24,18]]}
 ];
-var all=true,sel=null,winOpen=false;
+var all=true,sel=null,winOpen=false,graph=null;
 function f(v){return (Math.round(v*10)/10).toFixed(1).replace('.0','').replace('.',',');}
 function hh(h){return ('0'+h).slice(-2)+':00';}
 function col(t){var x=Math.max(0,Math.min(1,(t-17)/8)),c=[[59,130,246],[52,168,140],[107,170,80],[214,170,60],[245,110,60]],i=Math.min(3,Math.floor(x*4)),u=x*4-i,a=c[i],b=c[i+1];return 'rgb('+a.map(function(v,j){return Math.round(v+(b[j]-v)*u);}).join(',')+')';}
@@ -620,17 +657,20 @@ function render(){var h=now();
    '<div class="gd-g"><small>Do</small><button data-t="b:-1"'+(si===L-1?' disabled':'')+'>−</button><b>'+hh(s[1])+'</b><button data-t="b:1"'+(si===L-1?' disabled':'')+'>+</button></div>'+
    '<div class="gd-g"><small>Temperatura</small><button data-t="c:-0.5">−</button><b>'+f(s[2])+' °C</b><button data-t="c:0.5">+</button></div>'+
    '<div class="gd-g gd-x"><button class="txt" data-t="split"'+((s[1]-s[0])<2?' disabled':'')+'>Podijeli</button><button class="txt" data-t="del"'+(L<2?' disabled':'')+'>Ukloni</button><button class="txt" data-t="x">Gotovo</button></div></div>';}
-  return '<div class="gd-row'+(on?'':' off')+'"><div class="gd-rh"><b>'+r.n+'</b><span>'+(on?'Sljedeća promjena '+nxt(r):(winOpen?'Prozor otvoren':'Isključeno'))+'</span><button class="gd-sw'+(r.on?' on':'')+'" data-room="'+ri+'" role="switch" aria-checked="'+r.on+'" aria-label="Grijanje '+r.n+'"><i></i></button></div>'+
+  return '<div class="gd-row'+(on?'':' off')+'"><div class="gd-rh"><button class="gd-name" data-graph="'+ri+'" title="Prikaži graf temperature">'+r.n+'</button><span>'+(on?'Sljedeća promjena '+nxt(r):(winOpen?'Prozor otvoren':'Isključeno'))+'</span><button class="gd-sw'+(r.on?' on':'')+'" data-room="'+ri+'" role="switch" aria-checked="'+r.on+'" aria-label="Grijanje '+r.n+'"><i></i></button></div>'+
    '<div class="gd-bar">'+bar+'<u style="left:'+(h/24*100)+'%"></u></div>'+ed+'</div>';}).join('');
- var temps=R.map(function(r,ri){var on=act(r);return '<div class="gd-tt'+(on?'':' off')+'"><span>'+r.n+'<small>'+(on?(r.c<tgt(r)-0.2?'grije · ':'')+'cilj '+f(tgt(r))+' °C':'isključeno')+'</small></span><b>'+f(r.c)+' °C</b><div class="gd-pm"><button data-sp="'+ri+':-0.5" aria-label="Snizi cilj">−</button><button data-sp="'+ri+':0.5" aria-label="Povisi cilj">+</button></div></div>';}).join('');
+ var temps=R.map(function(r,ri){var on=act(r);return '<div class="gd-tt'+(on?'':' off')+'"><span><button class="gd-name" data-graph="'+ri+'" title="Prikaži graf temperature">'+r.n+'</button><small>'+(on?(r.c<tgt(r)-0.2?'grije · ':'')+'cilj '+f(tgt(r))+' °C':'isključeno')+'</small></span><b>'+f(r.c)+' °C</b><div class="gd-pm"><button data-sp="'+ri+':-0.5" aria-label="Snizi cilj">−</button><button data-sp="'+ri+':0.5" aria-label="Povisi cilj">+</button></div></div>';}).join('');
  el.innerHTML='<div class="gd-top"><b>Grijanje</b><span>Vani 5,6 °C</span></div>'+
   '<button class="gd-ok'+(winOpen?' bad':'')+'" data-win>'+(winOpen?'Otvoren prozor u dnevnom boravku: grijanje stoji dok se ne zatvori':'Svi prozori i vrata zatvoreni')+'<small>'+(winOpen?'Kliknite da zatvorite':'Kliknite da otvorite prozor')+'</small></button>'+
   '<div class="gd-main"><div class="gd-card"><div class="gd-h">Raspored grijanja</div><div class="gd-hrs"><i>00</i><i>06</i><i>12</i><i>18</i><i>24</i></div>'+rows+
   '<small class="gd-hint">'+(sel?'Pomaknite početak i kraj razdoblja, promijenite temperaturu ili podijelite razdoblje na dva.':'Kliknite razdoblje u rasporedu da ga promijenite.')+'</small></div>'+
   '<div class="gd-col"><div class="gd-card"><div class="gd-h">Trenutne temperature</div>'+temps+'</div>'+
-  '<div class="gd-card"><div class="gd-h">Cijela kuća<small>'+(all?'Grijanje uključeno':'Grijanje isključeno')+'</small></div><button class="gd-all'+(all?'':' on')+'" data-all>'+(all?'Isključi grijanje':'Uključi grijanje')+'</button></div></div></div>';}
+  '<div class="gd-card"><div class="gd-h">Cijela kuća<small>'+(all?'Grijanje uključeno':'Grijanje isključeno')+'</small></div><button class="gd-all'+(all?'':' on')+'" data-all>'+(all?'Isključi grijanje':'Uključi grijanje')+'</button></div></div></div>'+
+  (graph!=null?(function(r){return '<div class="gd-gr" role="dialog" aria-label="Graf temperature"><div class="gd-grc"><div class="gd-h">'+r.n+' · zadnja 24 h<button class="gd-gx" data-gx>✕ Zatvori</button></div><div class="gd-grn"><b>'+f(r.c)+' °C</b><span>sada · cilj '+f(tgt(r))+' °C</span></div>'+fielGraf(r.s,r.c,graph+1,act(r))+'</div></div>';})(R[graph]):'');}
 el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var d=b.dataset;
- if(d.seg){sel=sel===d.seg?null:d.seg;}
+ if(d.gx!=null){graph=null;}
+ else if(d.graph!=null){graph=+d.graph;}
+ else if(d.seg){sel=sel===d.seg?null:d.seg;}
  else if(d.room!=null){R[+d.room].on=!R[+d.room].on;}
  else if(d.all!=null){all=!all;}
  else if(d.win!=null){winOpen=!winOpen;}
@@ -644,6 +684,7 @@ el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||
    else if(k[0]==='a'&&p){var na=s[0]+v;if(na>p[0]&&na<s[1]){s[0]=na;p[1]=na;}}
    else if(k[0]==='b'&&n){var nb=s[1]+v;if(nb>s[0]&&nb<n[1]){s[1]=nb;n[0]=nb;}}}}
  render();});
+el.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('gd-gr')){graph=null;render();}});
 setInterval(function(){R.forEach(function(r){var g=act(r)?tgt(r):17.5;r.c+=(g-r.c)*0.06;});render();},2500);
 render();})();
 </script></div><figcaption>Isprobajte: kliknite razdoblje u rasporedu, uključite ili isključite sobu, promijenite ciljnu temperaturu</figcaption></figure>
@@ -660,12 +701,12 @@ render();})();
   <div class="wrap narrow">
     <div class="head"><h2>Česta pitanja</h2></div>
     <div class="faq">
-      <details><summary>Može li se pametna kuća ugraditi u stan ili kuću u kojoj već živim?</summary><div><p>Može. Većinu funkcija dodajemo uz postojeću instalaciju i bežične module, uz manje zahvate. Na konzultacijama kažemo što je moguće bez štemanja.</p></div></details>
+      <details><summary>Može li se pametna kuća ugraditi u stan ili kuću u kojoj već živim?</summary><div><p>Može. Ovisno o postojećoj električnoj instalaciji, većina uređaja može se ugraditi naknadno. Na besplatnom dolasku pregledamo instalaciju i kažemo što je moguće.</p></div></details>
       <details><summary>Koliko košta i o čemu ovisi cijena?</summary><div><p>Javnih cijena nemamo jer svaki objekt je drugačiji. Cijena najviše ovisi o:</p><ul style="margin:0;padding-left:20px;display:grid;gap:4px"><li>broju prostorija i krugova rasvjete,</li><li>broju roleta i zona grijanja,</li><li>tome želite li zidni zaslon ili samo mobitel,</li><li>broju kamera i ulaza za portafon,</li><li>stanju postojeće instalacije i razvodnog ormara.</li></ul><p>Nakon besplatnog dolaska dobivate točnu ponudu s popisom opreme i radova.</p></div></details>
-      <details><summary>Tko izvodi elektroinstalaterske radove?</summary><div><p>Pametnu opremu, od upravljačkih modula i senzora do rasvjete, roleta, grijanja i sigurnosnih sustava, ugrađuje naš tim. <span class="check">Provjeriti: klasične elektroinstalacije u novogradnji (vi ili elektroizvođač investitora)</span></p></div></details>
-      <details><summary>Što dobivam pri predaji?</summary><div><p>Ispitan sustav, kratke upute za korištenje, dokumentaciju sustava (popis opreme i shemu spajanja) i pristupne podatke koji ostaju vama. <span class="check">provjeriti</span></p></div></details>
-      <details><summary>Može li sustav kasnije održavati netko drugi?</summary><div><p>Može. Dokumentacija, administratorski pristup i kopija postavki ostaju vama, pa niste vezani uz nas. <span class="check">provjeriti</span></p></div></details>
-      <details><summary>Preuzimate li sustave koje je ugradio netko drugi?</summary><div><p>Da. Pogledamo što je ugrađeno i kako je postavljeno, pa vam kažemo što se može zadržati, a što bi trebalo promijeniti. <span class="check">Provjeriti: preuzimaš li tuđe sustave</span></p></div></details>
+      <details><summary>Tko izvodi elektroinstalaterske radove?</summary><div><p>Pametnu opremu, od upravljačkih modula i senzora do rasvjete, roleta, grijanja i sigurnosnih sustava, ugrađuje naš tim.</p></div></details>
+      <details><summary>Što dobivam pri predaji?</summary><div><p>Ispitan sustav, kratke upute za korištenje, dokumentaciju sustava (popis opreme i shemu spajanja) i pristupne podatke koji ostaju vama.</p></div></details>
+      <details><summary>Može li sustav kasnije održavati netko drugi?</summary><div><p>Može. Dokumentacija, administratorski pristup i kopija postavki ostaju vama, pa niste vezani uz nas.</p></div></details>
+      <details><summary>Preuzimate li sustave koje je ugradio netko drugi?</summary><div><p>Da. Pogledamo što je ugrađeno i kako je postavljeno, pa vam kažemo što se može zadržati, a što bi trebalo promijeniti.</p></div></details>
       <details><summary>Mogu li vidjeti kako sustav radi prije odluke?</summary><div><p>Možete. Na prvom sastanku pokažemo sustav uživo na tabletu, a možemo i kratkim videopozivom. <a href="kontakt.html#prikaz" style="color:#f3c66b">Dogovorite prikaz</a>. <span class="check">provjeriti</span></p></div></details>
       <details><summary>Tko održava sustav nakon jamstva?</summary><div><p>Mi, kroz redovito održavanje i tehničku podršku, po dogovoru. <span class="check">Provjeriti: cijena po dolasku ili godišnje</span></p></div></details>
       <details><summary>Što ako nestane interneta?</summary><div><p>Rasvjeta, rolete, grijanje, alarm i brave rade i dalje, jer sustav radi u vašem objektu. Bez interneta ne možete upravljati s udaljene lokacije i ne dobivate obavijesti na mobitel.</p></div></details>

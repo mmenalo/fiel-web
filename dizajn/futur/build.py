@@ -454,7 +454,7 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 
 
 DEMO_CSS = open(os.path.join(HERE, "demo.css")).read()
-DEMO_JS = open(os.path.join(HERE, "demo.js")).read()
+DEMO_JS = open(os.path.join(HERE, "graf.js")).read() + open(os.path.join(HERE, "demo.js")).read()
 _cfg = json.load(open(os.path.join(OUT, "kuca3d", "kuca3d-config.json")))
 _cfg.update({"transparent": True, "show_labels": True, "show_bar": True, "show_info": False, "zoom": 1.0, "lawn": True})
 NAVB = [("home", "home", "Početna"), ("rooms", "grid", "Prostorije"), ("light", "bulb", "Rasvjeta"), ("music", "music", "Glazba"), ("more", "dots", "Više")]

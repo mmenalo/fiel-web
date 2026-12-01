@@ -457,6 +457,15 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 /* veći demo: kuća i zidni zaslon izlaze iz stupca */
 @media (min-width:1240px){.demo-stage.tabmode{width:min(96vw,1640px);margin-left:calc(50% - min(48vw,820px));grid-template-columns:1fr 1fr;gap:36px}}
 
+/* graf temperature na zidnom zaslonu */
+.hgn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;text-decoration:underline dotted rgba(238,240,255,.35);text-underline-offset:3px}.hgn:hover{color:#f3c66b}
+.hgraph .hgh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.hgraph .hgh span{flex:1;font-size:.72rem;color:rgba(238,240,255,.6)}
+.hgraph .hgh button{background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:4px 10px;color:#fff;font-size:.68rem;cursor:pointer}
+.fg-svg{display:block;width:100%;height:auto}.fg-svg text{font:400 10px "IBM Plex Mono",monospace;fill:rgba(238,240,255,.5)}
+.fg-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:.66rem;color:rgba(238,240,255,.6)}.fg-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.fg-leg i.d{background:repeating-linear-gradient(90deg,#8b7cf6 0 4px,transparent 4px 7px)}
+#tablet .hgn{background:none;border:0;padding:0;height:auto;width:auto;color:inherit;font:inherit;box-shadow:none;border-radius:0}
+#tablet .fg-svg{width:100%;height:auto;fill:initial;stroke:none;stroke-width:0}
+
 #fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .fx main,.fx footer,.fx .top{position:relative;z-index:1}.fx .top{position:sticky;z-index:20}
 .fx section,.fx .hero{background:transparent}.fx .band{background:rgba(14,24,40,.55)}
@@ -576,7 +585,7 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
       <div class="info one" id="prikaz">
         <div><span class="label">Prikaz sustava</span><strong>Pogledajte kako radi prije odluke</strong><p>Na prvom sastanku pokažemo sustav uživo na tabletu. Ako vam je lakše, može i kratki videopoziv. U obrascu odaberite „Prikaz sustava”. <span class="check">provjeriti</span></p></div>
         <div><span class="label">Već ste naš klijent?</span><strong>Kvar, izmjena ili novi uređaj</strong><p>Nazovite <a href="tel:+38598802490">+385 98 802 490</a>. Javlja vam se netko tko poznaje vaš sustav.</p></div>
-        <div><span class="label">Sustav vam je ugradio netko drugi?</span><strong>Možemo ga preuzeti</strong><p>Pogledamo što je ugrađeno i kažemo što se može zadržati. <span class="check">Provjeriti: preuzimaš li tuđe sustave</span></p></div>
+        <div><span class="label">Sustav vam je ugradio netko drugi?</span><strong>Možemo ga preuzeti</strong><p>Pogledamo što je ugrađeno i kažemo što se može zadržati.</p></div>
       </div>
     </div>
     <form class="form up" id="upit" novalidate>
