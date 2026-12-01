@@ -209,7 +209,7 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 .sr .bar{position:relative;display:flex;height:16px;border-radius:5px;overflow:hidden}.sr .bar i{font-style:normal;font-size:.6rem;color:#111;display:grid;place-items:center;font-weight:600;border-right:1px solid rgba(0,0,0,.2)}
 .sr .bar u{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}.sr.off .bar{opacity:.3}
 .sr .bar i{cursor:pointer;transition:filter .15s}.sr .bar i:hover{filter:brightness(1.15)}.sr .bar i.sel{box-shadow:inset 0 0 0 2px #fff;z-index:1}
-.hed{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.08);font-size:.72rem}.hed span{color:rgba(238,240,255,.6);flex:1}.hed b{min-width:52px;text-align:center}.hed button{width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1rem;cursor:pointer}.hed button:hover{background:rgba(255,255,255,.26)}.hed button.x{background:transparent;font-size:.75rem;opacity:.6}
+.hed{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.08);font-size:.72rem}.hed span{color:rgba(238,240,255,.6);flex:none}.hed span:empty{flex:1}.hed b{min-width:52px;text-align:center}.hed button{width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1rem;cursor:pointer}.hed button:hover{background:rgba(255,255,255,.26)}.hed button.x{background:transparent;font-size:.75rem;opacity:.6}
 .sched .hint{display:block;margin-top:8px;font-size:.62rem;color:rgba(238,240,255,.5)}
 .tt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;padding:3px 0;border-top:1px solid rgba(255,255,255,.06)}.tt:first-of-type{border-top:0}
 .tt span{display:flex;gap:6px;align-items:center;flex:1}.tt em{font-style:normal;color:rgba(238,240,255,.6);font-size:.72rem}
@@ -564,7 +564,89 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
       <article><span class="n">3</span><div class="body"><h2>Ugradnja i podešavanje</h2><p>Ugradimo opremu, povežemo je i podešavamo sustav prema dogovorenim pravilima. Prije predaje sve ispitamo zajedno s vama.</p></div></article>
       <article><span class="n">4</span><div class="body"><h2>Predaja: sustav je vaš</h2><p>Pokažemo vam kako se sustav koristi. Uz to dobivate:</p><ul style="margin:8px 0 0;padding-left:20px;display:grid;gap:4px;color:var(--muted)"><li>kratke upute za ukućane,</li><li>dokumentaciju: popis ugrađene opreme i shemu spajanja,</li><li>administratorski pristup koji ostaje vama,</li><li>sigurnosnu kopiju svih postavki.</li></ul><p>S tim sustav može održavati bilo tko, i mi i drugi instalater. Mi ostajemo dostupni za pitanja, izmjene i održavanje. <span class="check">Provjeriti: predaješ li administratorski pristup i kopiju postavki</span></p></div></article>
     </div>
-  </div><figure class="dash wide up"><div class="glass"><img src="dash/tab-grijanje.jpg" alt="Zaslon rasporeda grijanja" loading="lazy"></div><figcaption>Primjer: raspored grijanja koji podesimo pri predaji</figcaption></figure>
+  </div><figure class="dash wide up"><div class="glass"><style>#grijanje-demo{--g-bg:#11132a;--g-card:rgba(255,255,255,.055);--g-line:rgba(255,255,255,.1);--g-t:#eef0ff;--g-m:rgba(238,240,255,.6);--g-acc:#8b7cf6;border-radius:16px;padding:18px;background:radial-gradient(120% 90% at 0 0,#262a5a 0,#11132a 55%,#0b0d1d 100%);color:var(--g-t);font:400 14px/1.35 "Source Sans 3",system-ui,sans-serif;text-align:left}
+#grijanje-demo button{font:inherit;color:inherit;cursor:pointer}
+.gd-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.gd-top b{font:500 1.35rem Jost,sans-serif}.gd-top span{color:var(--g-m)}
+.gd-ok{display:flex;justify-content:space-between;gap:10px;width:100%;padding:10px 14px;border-radius:12px;border:1px solid rgba(74,222,128,.4);background:rgba(34,197,94,.12);text-align:left;margin-bottom:12px}
+.gd-ok small{color:var(--g-m);white-space:nowrap}.gd-ok.bad{border-color:rgba(248,113,113,.5);background:rgba(239,68,68,.14)}
+.gd-main{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;align-items:start}.gd-col{display:grid;gap:12px}
+.gd-card{background:var(--g-card);border:1px solid var(--g-line);border-radius:14px;padding:12px 14px}
+.gd-h{display:flex;justify-content:space-between;align-items:baseline;font:500 1rem Jost,sans-serif;margin-bottom:8px;gap:10px}.gd-h small{font:400 .8rem "Source Sans 3",sans-serif;color:var(--g-acc)}
+.gd-hrs{display:flex;justify-content:space-between;margin-bottom:4px;font:400 .68rem "IBM Plex Mono",monospace;color:var(--g-m)}.gd-hrs i{font-style:normal}
+.gd-row{padding:8px 0;border-top:1px solid var(--g-line)}.gd-row.off .gd-bar{filter:grayscale(1) brightness(.6)}
+.gd-rh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.gd-rh b{font-weight:600}.gd-rh span{flex:1;text-align:right;font-size:.76rem;color:var(--g-m)}
+.gd-sw{width:42px;height:24px;border-radius:99px;border:0;background:rgba(255,255,255,.18);position:relative;flex:none;transition:background .2s}
+.gd-sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}.gd-sw.on{background:var(--g-acc)}.gd-sw.on i{left:21px}
+.gd-bar{position:relative;display:flex;height:32px;border-radius:8px;overflow:hidden;gap:1px}
+.gd-seg{border:0;min-width:0;padding:0;color:#10131f!important;font-weight:600!important;font-size:.8rem!important;opacity:.85;transition:opacity .15s,box-shadow .15s}
+.gd-seg:hover{opacity:1}.gd-seg.sel{opacity:1;box-shadow:inset 0 0 0 2px #fff}
+.gd-bar u{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #fff;pointer-events:none}
+.gd-ed{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.08)}
+.gd-g{display:flex;align-items:center;gap:6px}.gd-g small{color:var(--g-m);font-size:.72rem}.gd-g b{min-width:54px;text-align:center;font-size:.85rem}
+.gd-g button,.gd-pm button{width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.14);font-size:1rem}
+.gd-g button:hover,.gd-pm button:hover{background:rgba(255,255,255,.28)}.gd-g button:disabled{opacity:.3;cursor:default}
+.gd-g button.txt{width:auto;border-radius:99px;padding:0 12px;font-size:.78rem}.gd-x{margin-left:auto}
+.gd-hint{display:block;margin-top:8px;font-size:.74rem;color:var(--g-m)}
+.gd-tt{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--g-line)}.gd-tt span{flex:1;display:grid}.gd-tt small{font-size:.72rem;color:var(--g-m)}
+.gd-tt b{font-weight:600;white-space:nowrap}.gd-tt.off b{color:var(--g-m)}.gd-pm{display:flex;gap:4px}
+.gd-all{width:100%;padding:11px;border-radius:12px;border:1px solid var(--g-line);background:rgba(255,255,255,.08);font-weight:600!important}
+.gd-all:hover{background:rgba(255,255,255,.15)}.gd-all.on{background:var(--g-acc);border-color:var(--g-acc)}
+@media (max-width:760px){#grijanje-demo{padding:12px}.gd-main{grid-template-columns:1fr}.gd-ok{flex-direction:column}.gd-x{margin-left:0}}
+</style><div id="grijanje-demo" aria-label="Primjer rasporeda grijanja, može se mijenjati"></div><script>/* Interaktivni primjer rasporeda grijanja (samo u pregledniku, ništa se ne sprema) */
+(function(){
+var el=document.getElementById('grijanje-demo');if(!el)return;
+var R=[
+ {n:'Dnevni boravak',c:21.6,on:true,s:[[0,6,20],[6,22,21.5],[22,24,20]]},
+ {n:'Kuhinja',c:21.2,on:true,s:[[0,6,19.5],[6,21,21],[21,24,19.5]]},
+ {n:'Kupaonica',c:22.4,on:true,s:[[0,5,21],[5,8,23.5],[8,19,21],[19,22,23.5],[22,24,21]]},
+ {n:'Spavaća soba',c:20.1,on:true,s:[[0,6,19],[6,8,20.5],[8,21,19],[21,24,20]]},
+ {n:'Dječja soba',c:21.0,on:true,s:[[0,7,20.5],[7,14,19.5],[14,21,21.5],[21,24,20.5]]},
+ {n:'Ured',c:20.4,on:true,s:[[0,8,18],[8,17,21.5],[17,24,18]]}
+];
+var all=true,sel=null,winOpen=false;
+function f(v){return (Math.round(v*10)/10).toFixed(1).replace('.0','').replace('.',',');}
+function hh(h){return ('0'+h).slice(-2)+':00';}
+function col(t){var x=Math.max(0,Math.min(1,(t-17)/8)),c=[[59,130,246],[52,168,140],[107,170,80],[214,170,60],[245,110,60]],i=Math.min(3,Math.floor(x*4)),u=x*4-i,a=c[i],b=c[i+1];return 'rgb('+a.map(function(v,j){return Math.round(v+(b[j]-v)*u);}).join(',')+')';}
+function now(){var d=new Date();return d.getHours()+d.getMinutes()/60;}
+function segAt(r,h){for(var i=0;i<r.s.length;i++)if(h>=r.s[i][0]&&h<r.s[i][1])return i;return r.s.length-1;}
+function tgt(r){return r.s[segAt(r,now())][2];}
+function act(r){return all&&r.on&&!winOpen;}
+function nxt(r){var i=segAt(r,now());return i+1<r.s.length?hh(r.s[i+1][0]):hh(0);}
+function render(){var h=now();
+ var rows=R.map(function(r,ri){var on=act(r);
+  var bar=r.s.map(function(s,si){var id=ri+':'+si;return '<button class="gd-seg'+(sel===id?' sel':'')+'" data-seg="'+id+'" style="flex:'+(s[1]-s[0])+';background:'+col(s[2])+'" title="'+hh(s[0])+' – '+hh(s[1])+'">'+((s[1]-s[0])>=2?f(s[2])+'°':'')+'</button>';}).join('');
+  var ed='';if(sel&&+sel.split(':')[0]===ri){var si=+sel.split(':')[1],s=r.s[si],L=r.s.length;
+   ed='<div class="gd-ed"><div class="gd-g"><small>Od</small><button data-t="a:-1"'+(si===0?' disabled':'')+'>−</button><b>'+hh(s[0])+'</b><button data-t="a:1"'+(si===0?' disabled':'')+'>+</button></div>'+
+   '<div class="gd-g"><small>Do</small><button data-t="b:-1"'+(si===L-1?' disabled':'')+'>−</button><b>'+hh(s[1])+'</b><button data-t="b:1"'+(si===L-1?' disabled':'')+'>+</button></div>'+
+   '<div class="gd-g"><small>Temperatura</small><button data-t="c:-0.5">−</button><b>'+f(s[2])+' °C</b><button data-t="c:0.5">+</button></div>'+
+   '<div class="gd-g gd-x"><button class="txt" data-t="split"'+((s[1]-s[0])<2?' disabled':'')+'>Podijeli</button><button class="txt" data-t="del"'+(L<2?' disabled':'')+'>Ukloni</button><button class="txt" data-t="x">Gotovo</button></div></div>';}
+  return '<div class="gd-row'+(on?'':' off')+'"><div class="gd-rh"><b>'+r.n+'</b><span>'+(on?'Sljedeća promjena '+nxt(r):(winOpen?'Prozor otvoren':'Isključeno'))+'</span><button class="gd-sw'+(r.on?' on':'')+'" data-room="'+ri+'" role="switch" aria-checked="'+r.on+'" aria-label="Grijanje '+r.n+'"><i></i></button></div>'+
+   '<div class="gd-bar">'+bar+'<u style="left:'+(h/24*100)+'%"></u></div>'+ed+'</div>';}).join('');
+ var temps=R.map(function(r,ri){var on=act(r);return '<div class="gd-tt'+(on?'':' off')+'"><span>'+r.n+'<small>'+(on?(r.c<tgt(r)-0.2?'grije · ':'')+'cilj '+f(tgt(r))+' °C':'isključeno')+'</small></span><b>'+f(r.c)+' °C</b><div class="gd-pm"><button data-sp="'+ri+':-0.5" aria-label="Snizi cilj">−</button><button data-sp="'+ri+':0.5" aria-label="Povisi cilj">+</button></div></div>';}).join('');
+ el.innerHTML='<div class="gd-top"><b>Grijanje</b><span>Vani 5,6 °C</span></div>'+
+  '<button class="gd-ok'+(winOpen?' bad':'')+'" data-win>'+(winOpen?'Otvoren prozor u dnevnom boravku: grijanje stoji dok se ne zatvori':'Svi prozori i vrata zatvoreni')+'<small>'+(winOpen?'Kliknite da zatvorite':'Kliknite da otvorite prozor')+'</small></button>'+
+  '<div class="gd-main"><div class="gd-card"><div class="gd-h">Raspored grijanja</div><div class="gd-hrs"><i>00</i><i>06</i><i>12</i><i>18</i><i>24</i></div>'+rows+
+  '<small class="gd-hint">'+(sel?'Pomaknite početak i kraj razdoblja, promijenite temperaturu ili podijelite razdoblje na dva.':'Kliknite razdoblje u rasporedu da ga promijenite.')+'</small></div>'+
+  '<div class="gd-col"><div class="gd-card"><div class="gd-h">Trenutne temperature</div>'+temps+'</div>'+
+  '<div class="gd-card"><div class="gd-h">Cijela kuća<small>'+(all?'Grijanje uključeno':'Grijanje isključeno')+'</small></div><button class="gd-all'+(all?'':' on')+'" data-all>'+(all?'Isključi grijanje':'Uključi grijanje')+'</button></div></div></div>';}
+el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var d=b.dataset;
+ if(d.seg){sel=sel===d.seg?null:d.seg;}
+ else if(d.room!=null){R[+d.room].on=!R[+d.room].on;}
+ else if(d.all!=null){all=!all;}
+ else if(d.win!=null){winOpen=!winOpen;}
+ else if(d.sp){var q=d.sp.split(':'),r=R[+q[0]],s=r.s[segAt(r,now())];s[2]=Math.max(16,Math.min(28,s[2]+ +q[1]));}
+ else if(d.t&&sel){var ri=+sel.split(':')[0],si=+sel.split(':')[1],r=R[ri],s=r.s[si],p=r.s[si-1],n=r.s[si+1];
+  if(d.t==='x')sel=null;
+  else if(d.t==='split'){var m=Math.round((s[0]+s[1])/2);r.s.splice(si+1,0,[m,s[1],s[2]]);s[1]=m;sel=ri+':'+(si+1);}
+  else if(d.t==='del'){if(p){p[1]=s[1];}else{n[0]=s[0];}r.s.splice(si,1);sel=null;}
+  else{var k=d.t.split(':'),v=+k[1];
+   if(k[0]==='c')s[2]=Math.max(16,Math.min(28,s[2]+v));
+   else if(k[0]==='a'&&p){var na=s[0]+v;if(na>p[0]&&na<s[1]){s[0]=na;p[1]=na;}}
+   else if(k[0]==='b'&&n){var nb=s[1]+v;if(nb>s[0]&&nb<n[1]){s[1]=nb;n[0]=nb;}}}}
+ render();});
+setInterval(function(){R.forEach(function(r){var g=act(r)?tgt(r):17.5;r.c+=(g-r.c)*0.06;});render();},2500);
+render();})();
+</script></div><figcaption>Isprobajte: kliknite razdoblje u rasporedu, uključite ili isključite sobu, promijenite ciljnu temperaturu</figcaption></figure>
 </section>
 
 <section class="tight"  data-shape="dust" data-x="0" data-mshape="dust">

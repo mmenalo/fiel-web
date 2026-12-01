@@ -72,6 +72,12 @@ try:
 except Exception as e:  # noqa
     PLAN_DARK = ""
 
+# interaktivni primjer rasporeda grijanja (Kako radimo)
+GRIJANJE = ('<figure class="dash wide up"><div class="glass"><style>' + open(os.path.join(HERE, "grijanje.css")).read() +
+            '</style><div id="grijanje-demo" aria-label="Primjer rasporeda grijanja, može se mijenjati"></div><script>' +
+            open(os.path.join(HERE, "grijanje.js")).read() + '</script></div>'
+            '<figcaption>Isprobajte: kliknite razdoblje u rasporedu, uključite ili isključite sobu, promijenite ciljnu temperaturu</figcaption></figure>')
+
 # po stranici: oblik u zaglavlju, zamjene sadržaja
 PAGES = {
     "pametna-kuca": dict(shape="villa", x="2.6",
@@ -81,7 +87,7 @@ PAGES = {
     "video-nadzor-i-portafoni": dict(shape="cam", x="2.4", hero_fig="", shapes=["cam", "door", "eye"]),
     "za-investitore": dict(shape="zgrada", x="2.6", hero_fig="", shapes=["dust", "zgrada", "dust"]),
     "kako-radimo": dict(shape="tablet0", x="0", hero_fig="", shapes=["lamp", "dust"],
-        extra=fig("tab-grijanje.jpg", "Zaslon rasporeda grijanja", "Primjer: raspored grijanja koji podesimo pri predaji", "dash wide")),
+        extra=GRIJANJE),
     "o-nama": dict(shape="door", x="2.6", hero_fig="", shapes=["dust", "villa"]),
     "alarmni-sustav": dict(shape="door", x="2.6", hero_fig="", shapes=["door", "dust", "eye", "dust", "dust", "dust"]),
     "mrezna-oprema": dict(shape="zgrada", x="2.6", hero_fig="", shapes=["dust", "zgrada", "dust", "dust", "dust", "dust"]),
