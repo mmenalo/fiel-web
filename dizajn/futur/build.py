@@ -391,7 +391,7 @@ p{margin:0}a{color:inherit}
 .wrap{max-width:1640px;margin:0 auto;padding:0 max(20px,3vw,env(safe-area-inset-left,0px))}
 .top{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:74px}.top .logo{height:42px;width:auto}
-.top nav{display:flex;gap:26px;margin-left:auto;font:400 .95rem Jost,sans-serif;align-items:center}.top nav a{text-decoration:none;color:var(--muted)}
+.top nav{display:flex;gap:clamp(12px,1.4vw,24px);margin-left:auto;font:400 .93rem Jost,sans-serif;align-items:center;white-space:nowrap}.top nav a[aria-current]{color:#f3c66b}.top nav a{text-decoration:none;color:var(--muted)}
 .dd{position:relative}.dd-b{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:6px}.dd-b i{font-style:normal;font-size:.75em;transition:transform .2s}.dd.open .dd-b i{transform:rotate(180deg)}.dd.cur .dd-b,.top nav a[aria-current]{color:#f3c66b}
 .dd-m{position:absolute;top:calc(100% + 18px);left:50%;transform:translate(-50%,6px);min-width:340px;display:grid;gap:4px;padding:10px;border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 88%,#fff 12%),var(--bg));border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:30;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 .dd-m::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
@@ -445,9 +445,10 @@ footer .big{font:500 clamp(3.5rem,12vw,8rem)/0.8 Jost,sans-serif;letter-spacing:
 .light .hero.dark-band em{color:#f3c66b}
 .light .top{background:color-mix(in srgb,#fbfbfa 85%,transparent)}
 .light .card{border-radius:4px}.light .btn,.light .cta{border-radius:3px}.light .scenes button{border-radius:8px}
-@media (max-width:960px){.menu-b{display:flex}.top .cta{margin-left:0}.top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 18px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);max-height:calc(100vh - 74px);overflow:auto}
+@media (max-width:1180px){.menu-b{display:flex}.top .cta{margin-left:0}.top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 18px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);max-height:calc(100vh - 74px);overflow:auto}
 .top.menu-open nav{display:flex;z-index:30;background:var(--bg)}.top nav>a{padding:14px 4px;border-top:1px solid var(--line);font-size:1.05rem}.dd{order:-1}.dd-b{display:none}.top nav .dd .dd-m,.top nav .dd.open .dd-m,.top nav .dd:hover .dd-m,.top nav .dd:focus-within .dd-m{position:static;transform:none;opacity:1;visibility:visible;min-width:0;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;transition:none}.top .dd-m a{padding:12px 4px;border-top:1px solid var(--line);border-radius:0}.dd-m a:first-child{border-top:0}
-.cta{margin-left:auto}.hero .wrap,.contact .wrap{grid-template-columns:1fr;gap:40px}.grid4{grid-template-columns:1fr 1fr}.hero{padding:40px 0 64px}section{padding:64px 0}}
+.cta{margin-left:auto}}
+@media (max-width:960px){.hero .wrap,.contact .wrap{grid-template-columns:1fr;gap:40px}.grid4{grid-template-columns:1fr 1fr}.hero{padding:40px 0 64px}section{padding:64px 0}}
 @media (max-width:560px){.fx .hero{padding-bottom:24px}.fx section.demo-sec{padding-top:40px}.grid4{grid-template-columns:1fr}.facts{grid-template-columns:repeat(3,1fr);gap:12px}.facts b{font-size:1.1rem}.scenes{grid-template-columns:repeat(3,1fr)}.btn{width:100%}.top .logo{height:36px}.cta{padding:9px 10px 9px 16px;font-size:.88rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal span{opacity:1}}
 """
@@ -496,14 +497,15 @@ SOL = [("pametna-kuca", "Pametna kuća", "Rasvjeta, rolete, grijanje i scene. Ra
 NAV2 = [("za-investitore", "Za investitore"), ("kako-radimo", "Kako radimo"), ("privatnost", "Privatnost"), ("blog", "Blog"), ("o-nama", "O nama")]
 
 
+NAVS = {"pametna-kuca": "Pametna kuća", "video-nadzor-i-portafoni": "Video nadzor", "alarmni-sustav": "Alarm Ajax", "mrezna-oprema": "Mreža"}
+
+
 def nav_html(slug="", href=lambda s: f"{s}.html"):
     cur = lambda s: ' aria-current="page"' if s == slug else ''
-    items = "".join(f'<a href="{href(s)}"{cur(s)}><b>{n}</b><span>{d}</span></a>' for s, n, d in SOL)
-    insol = any(s == slug for s, _, _ in SOL)
-    dd = (f'<div class="dd{" cur" if insol else ""}"><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Rješenja <i>▾</i></button>'
-          f'<div class="dd-m" role="menu">{items}</div></div>')
+    home = '<a href="varijanta-3.html"' + (' aria-current="page"' if slug == "" else '') + '>Početna</a>'
+    sol = "".join(f'<a href="{href(s)}"{cur(s)} title="{n}">{NAVS.get(s, n)}</a>' for s, n, d in SOL)
     rest = "".join(f'<a href="{href(s)}"{cur(s)}>{n}</a>' for s, n in NAV2)
-    return f'<button class="menu-b" type="button" aria-label="Izbornik" aria-expanded="false"><i></i><i></i><i></i></button><nav>{dd}{rest}</nav>'
+    return f'<button class="menu-b" type="button" aria-label="Izbornik" aria-expanded="false"><i></i><i></i><i></i></button><nav>{home}{sol}{rest}</nav>'
 
 
 NAV_JS = """<script>(function(){var h=document.querySelector('.top');if(!h)return;var dd=h.querySelector('.dd'),b=h.querySelector('.dd-b'),mb=h.querySelector('.menu-b');
