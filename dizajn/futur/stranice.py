@@ -52,9 +52,9 @@ CONTACT = """<section class="upit" id="kontakt" data-shape="villa" data-x="2.9" 
         <label for="k-ime">Ime i prezime<input id="k-ime" name="ime" autocomplete="name" required></label>
         <label for="k-kontakt">Telefon ili e-mail<input id="k-kontakt" name="kontakt" required></label>
       </div>
-      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
+      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option value="" selected disabled>Odaberite vrstu objekta</option><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
       <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. rasvjeta i rolete u stanu od 90 m² i video portafon."></textarea></label>
-      <button class="btn gold" type="submit">Pošalji upit</button>
+      <button class="btn gold" type="submit">Pošaljite upit</button>
       <p class="sent" hidden>Ovo je pregled stranice, upit nije poslan. Na pravoj stranici upit stiže na vaš e-mail.</p>
     </form>
   </div>
@@ -258,6 +258,12 @@ def build_page(fn):
     if slug == "kako-radimo":
         P = dict(P, shape="lamp", x="2.6")
     main = convert(slug, body, P)
+    PH = {"alarmni-sustav": "Npr. želim alarm za prizemnu kuću u Zagrebu.",
+          "mrezna-oprema": "Npr. Wi-Fi je slab na katu i u uredu.",
+          "video-nadzor-i-portafoni": "Npr. četiri kamere oko kuće i IP portafon na ulazu.",
+          "pametna-kuca": "Npr. rasvjeta, rolete i grijanje u kući od 180 m².",
+          "kontakt": "Npr. što želite ugraditi i u kakav objekt."}
+    main = main.replace("Npr. rasvjeta i rolete u stanu od 90 m² i video portafon.", PH.get(slug, "Npr. što želite ugraditi i u kakav objekt."))
     if slug == "pravila-privatnosti":
         main = main.replace("<section", '<section class="legal"', 1) if 'class="legal"' not in main else main
     head = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", HEAD, count=1, flags=re.S)

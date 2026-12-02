@@ -285,7 +285,7 @@ TV.home=function(){var d=new Date(),w=watts(),ow=openWins(),lp=pct('light.dnevni
  '<button class="chip'+(ow.length?' warn':'')+'">'+I('door')+'<span><b>'+(ow.length?ow.length+' otv.':'OK')+'</b><small>Prozori</small></span></button>'+
  '<button class="chip" data-tpop="rasvjeta">'+I('bulb')+'<span><b>'+nOn()+'</b><small>Svjetla</small></span></button></div>'+
  '<div class="thg">'+
- '<div class="tc alarm'+(alarm!=='off'?' armed':'')+'"><div class="ah">'+I('shield')+'<span>ALARM<small>'+alarmTxt()+'</small></span></div><div class="seg"><button data-talarm="off" class="'+(alarm==='off'?'on':'')+'">'+I('shield')+'OFF</button><button data-talarm="on" class="'+(alarm!=='off'?'on':'')+'">'+I('lock')+'ON</button></div></div>'+
+ '<div class="tc alarm'+(alarm!=='off'?' armed':'')+'"><div class="ah">'+I('shield')+'<span>ALARM<small>'+alarmTxt()+'</small></span></div><div class="seg"><button data-talarm="off" class="'+(alarm==='off'?'on':'')+'">'+I('shield')+'Isključi</button><button data-talarm="on" class="'+(alarm!=='off'?'on':'')+'">'+I('lock')+'Uključi</button></div></div>'+
  tcam(0)+tcam(1)+
  '<div class="tc wx"><div class="wh">'+I(sun==='above_horizon'?'sun':'cloud')+'<span>Djelomično oblačno<small>Prognoza · Zagreb</small></span><b>4,8 °C<small>4,8 / 3,8 °C</small></b></div><div class="fc">'+FC.map(function(f){return '<span><small>'+f[0]+'</small>'+I(f[1])+'<b>'+f[2]+'°</b><small>'+f[3]+'°</small></span>';}).join('')+'</div></div>'+
  '<div class="tc clk"><b>'+tclock()+'</b><span>'+d.toLocaleDateString('hr-HR',{weekday:'long'})+'</span><small>'+d.toLocaleDateString('hr-HR',{day:'numeric',month:'long',year:'numeric'})+'</small></div>'+

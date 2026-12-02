@@ -609,8 +609,7 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
     <div class="lined scen">
       <div><h3>Kuća</h3><ul>
         <li><b>Kad</b> kurir pozvoni dok niste kod kuće, javite mu se s mobitela i otključate ulaz ili garažu.</li>
-        <li><b>Kad</b> kamera noću primijeti osobu uz ogradu, pali se rasvjeta dvorišta, a vi dobivate obavijest sa slikom.</li>
-        <li><b>Kad</b> uključite alarm, kamere počnu slati obavijesti, a kad ga isključite, prestanu.</li></ul></div>
+        <li><b>Kad</b> kamera noću primijeti osobu uz ogradu, pali se rasvjeta dvorišta, a vi dobivate obavijest sa slikom.</li></ul></div>
       <div><h3>Zgrada i firma</h3><ul>
         <li><b>Kad</b> netko pozvoni na ulazu zgrade, poziv dobiva samo taj stan, na zaslonu i na mobitelu.</li>
         <li><b>Kad</b> netko uđe u poslovni prostor izvan radnog vremena, dobivate obavijest i snimku.</li>
@@ -621,7 +620,7 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
 <section class="tight" data-shape="door" data-x="-2.6" data-mshape="dust">
   <div class="wrap warranty">
     <strong style="font-size:clamp(2rem,5vw,3rem)">+ pametna kuća</strong>
-    <p>Ako imate i pametnu kuću, slika s kamera je na istom zaslonu kao rasvjeta i alarm, a kad se alarm uključi, kamere šalju obavijesti. Portafon radi zasebno, sa svojim unutarnjim zaslonom i aplikacijom na mobitelu.</p>
+    <p>Ako imate i pametnu kuću, slika s kamera je na istom zaslonu kao rasvjeta i alarm, a možemo podesiti da kamere šalju obavijesti dok je uključen vlastiti alarm pametne kuće. Portafon radi zasebno, sa svojim unutarnjim zaslonom i aplikacijom na mobitelu.</p>
   </div>
 </section>
 
@@ -638,9 +637,9 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
         <label for="k-ime">Ime i prezime<input id="k-ime" name="ime" autocomplete="name" required></label>
         <label for="k-kontakt">Telefon ili e-mail<input id="k-kontakt" name="kontakt" required></label>
       </div>
-      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
-      <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. rasvjeta i rolete u stanu od 90 m² i video portafon."></textarea></label>
-      <button class="btn gold" type="submit">Pošalji upit</button>
+      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option value="" selected disabled>Odaberite vrstu objekta</option><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
+      <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. četiri kamere oko kuće i IP portafon na ulazu."></textarea></label>
+      <button class="btn gold" type="submit">Pošaljite upit</button>
       <p class="sent" hidden>Ovo je pregled stranice, upit nije poslan. Na pravoj stranici upit stiže na vaš e-mail.</p>
     </form>
   </div>

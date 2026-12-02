@@ -651,7 +651,7 @@ render();})();
     <div class="lined scen">
       <div><h3>Rasvjeta</h3><ul>
         <li><b>Kad</b> noću uđete u hodnik ili kupaonicu, svjetlo se pali prigušeno, da vas ne zaslijepi.</li>
-        <li><b>Kad</b> zadnja osoba izađe iz kuće, sva svjetla se gase.</li>
+        <li><b>Kad</b> na izlazu pritisnete tipku Odlazak, svjetla se gase i uključuje se alarm.</li>
         <li><b>Kad</b> pokrenete film, svjetla u dnevnom boravku se priguše, a rolete spuste.</li></ul></div>
       <div><h3>Grijanje i rolete</h3><ul>
         <li><b>Kad</b> otvorite prozor, grijanje u toj sobi se gasi dok ga ne zatvorite.</li>
@@ -689,7 +689,7 @@ render();})();
 
 <section data-shape="lamp" data-x="-2.6" data-mshape="dust">
   <div class="wrap split">
-    <div style="display:grid;gap:28px;align-content:start"><div class="head" style="margin:0"><span class="label">Zašto lokalni sustav</span><h2>Lokalno, bez pretplate, bez zaključavanja uz proizvođača</h2></div><figure class="dphone up"><div class="pframe"><img src="dash/mob-zaluzine.jpg" alt="Aplikacija na mobitelu: žaluzine i zavjesa" loading="lazy"></div><figcaption>Mobitel · žaluzine i zavjesa</figcaption></figure></div>
+    <div style="display:grid;gap:28px;align-content:start"><div class="head" style="margin:0"><span class="label">Zašto lokalni sustav</span><h2>Lokalno, bez pretplate i bez vezanosti uz jednog proizvođača</h2></div><figure class="dphone up"><div class="pframe"><img src="dash/mob-zaluzine.jpg" alt="Aplikacija na mobitelu: žaluzine i zavjesa" loading="lazy"></div><figcaption>Mobitel · žaluzine i zavjesa</figcaption></figure></div>
     <div style="display:grid;gap:18px">
       <p>Ugrađujemo otvoreni sustav koji radi na malom računalu u vašem objektu, a ne na serveru proizvođača. Zato:</p>
       <ul style="margin:0;padding-left:20px;display:grid;gap:6px">
@@ -698,14 +698,14 @@ render();})();
         <li>možete koristiti opremu različitih proizvođača;</li>
         <li>podaci i snimke spremaju se u objektu.</li>
       </ul>
-      <p>Internet treba samo za upravljanje s puta i obavijesti na mobitel. Pristup izvana (s mobitela s puta) radimo preko zaštićene veze. <span class="check">Provjeriti: kako je riješen pristup izvana</span></p>
+      <p>Rasvjeta, rolete, grijanje i vlastiti alarm rade u objektu i bez interneta. Za upravljanje izvan kuće i obavijesti na mobitel potrebna je internetska veza. Pristup izvana (s mobitela s puta) radimo preko zaštićene veze. <span class="check">Provjeriti: kako je riješen pristup izvana</span></p>
     </div>
   </div>
 </section>
 
 <section class="tight" data-shape="blind" data-x="-2.6" data-mshape="dust">
   <div class="wrap">
-    <div class="head"><span class="label">Što ako...</span><h2>Pitanja koja vrijedi postaviti prije ugradnje</h2><p>Pametna kuća traje dvadeset godina, a proizvođači i aplikacije se mijenjaju brže. Zato je važno što se događa kad nešto prestane postojati.</p></div>
+    <div class="head"><span class="label">Što ako...</span><h2>Pitanja koja vrijedi postaviti prije ugradnje</h2><p>Pri odabiru sustava važno je znati kako ćete ga kasnije održavati i proširiti, i što se događa kad proizvođač ukine uređaj ili aplikaciju.</p></div>
     <div class="lined">
       <div><h3>...proizvođač ugasi aplikaciju ili ukine uređaj?</h3><p>Sustav ne ovisi o aplikaciji ni serveru proizvođača. Zamijeni se samo taj uređaj, a ostatak kuće radi dalje.</p></div>
       <div><h3>...nestane interneta?</h3><p>Rasvjeta, rolete, grijanje, alarm i brave rade i dalje. Bez interneta ne radi samo upravljanje s puta i obavijesti na mobitel.</p></div>
@@ -738,9 +738,9 @@ render();})();
         <label for="k-ime">Ime i prezime<input id="k-ime" name="ime" autocomplete="name" required></label>
         <label for="k-kontakt">Telefon ili e-mail<input id="k-kontakt" name="kontakt" required></label>
       </div>
-      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
-      <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. rasvjeta i rolete u stanu od 90 m² i video portafon."></textarea></label>
-      <button class="btn gold" type="submit">Pošalji upit</button>
+      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option value="" selected disabled>Odaberite vrstu objekta</option><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
+      <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. rasvjeta, rolete i grijanje u kući od 180 m²."></textarea></label>
+      <button class="btn gold" type="submit">Pošaljite upit</button>
       <p class="sent" hidden>Ovo je pregled stranice, upit nije poslan. Na pravoj stranici upit stiže na vaš e-mail.</p>
     </form>
   </div>

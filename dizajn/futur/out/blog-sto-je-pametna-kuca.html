@@ -571,7 +571,7 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
     <div class="lined up">
       <div><h3>1. Upravljačka jedinica</h3><p>Malo računalo u razvodnom ormaru. U njemu su sva pravila i povijest. Radi bez interneta i bez servera proizvođača.</p></div>
       <div><h3>2. Moduli za uređaje</h3><p>Releji i regulatori koji pale svjetla, pokreću rolete i otvaraju ventile grijanja. U novogradnji su u ormaru, na kabelima. U postojećoj kući idu iza prekidača, bežično.</p></div>
-      <div><h3>3. Senzori</h3><p>Javljaju što se događa: otvoren prozor, pokret u hodniku, temperatura u sobi, voda ispod perilice, svjetlina vani. Bez senzora kuća ne može ništa raditi sama.</p></div>
+      <div><h3>3. Senzori</h3><p>Javljaju što se događa: otvoren prozor, pokret u hodniku, temperatura u sobi, voda ispod perilice, svjetlina vani. Senzori omogućuju reakciju na pokret, temperaturu ili otvoren prozor, a rasporede možete zadati i prema vremenu.</p></div>
       <div><h3>4. Tipkala i zidni zaslon</h3><p>Obični prekidači ostaju, samo sada mogu više: kratki pritisak pali svjetlo, dugi pokreće scenu. Zidni zaslon pokazuje cijelu kuću na jednom mjestu.</p></div>
       <div><h3>5. Aplikacija na mobitelu</h3><p>Ista kuća u džepu. Doma preko Wi-Fi mreže, s puta preko zaštićene veze.</p></div>
     </div>
@@ -624,9 +624,9 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
         <label for="k-ime">Ime i prezime<input id="k-ime" name="ime" autocomplete="name" required></label>
         <label for="k-kontakt">Telefon ili e-mail<input id="k-kontakt" name="kontakt" required></label>
       </div>
-      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
-      <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. rasvjeta i rolete u stanu od 90 m² i video portafon."></textarea></label>
-      <button class="btn gold" type="submit">Pošalji upit</button>
+      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option value="" selected disabled>Odaberite vrstu objekta</option><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
+      <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. što želite ugraditi i u kakav objekt."></textarea></label>
+      <button class="btn gold" type="submit">Pošaljite upit</button>
       <p class="sent" hidden>Ovo je pregled stranice, upit nije poslan. Na pravoj stranici upit stiže na vaš e-mail.</p>
     </form>
   </div>

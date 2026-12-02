@@ -532,7 +532,7 @@ def page(theme, name, ghost=False, particles=False, dark_band=False):
 <section><div class="wrap"><span class="label">Zašto lokalno</span>
 <p class="manifest {'reveal' if particles else ''}" style="margin-top:18px">Pametna kuća ne smije stati kad padne internet ili kad proizvođač promijeni uvjete. Zato sve radi na uređaju u vašem objektu.</p>
 <div class="grid4">
-<div class="card"><div class="icon">{ICONS['net']}</div><h3>Radi bez interneta</h3><p>Rasvjeta, grijanje, alarm i brave rade i kad veza padne. Internet treba samo za upravljanje izvan kuće.</p></div>
+<div class="card"><div class="icon">{ICONS['net']}</div><h3>Radi bez interneta</h3><p>Rasvjeta, rolete, grijanje i vlastiti alarm rade u objektu i bez interneta. Za upravljanje izvan kuće i obavijesti na mobitel potrebna je internetska veza.</p></div>
 <div class="card"><div class="icon">{ICONS['sub']}</div><h3>Bez pretplate</h3><p>Za rad sustava ne plaćate ništa mjesečno.</p></div>
 <div class="card"><div class="icon">{ICONS['free']}</div><h3>Bez vezanosti</h3><p>Ako proizvođač ukine uređaj ili aplikaciju, mijenja se samo taj uređaj, a ne cijeli sustav.</p></div>
 <div class="card"><div class="icon">{ICONS['home']}</div><h3>Podaci kod vas</h3><p>Snimke kamera i podaci spremaju se u objektu.</p></div>

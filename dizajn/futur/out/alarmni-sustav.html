@@ -590,7 +590,6 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
         <li><b>Kad</b> detektor javi dim, sirena se pali i kad alarm nije uključen, a obavijest stiže svim ukućanima.</li>
         <li><b>Kad</b> detektor javi vodu ispod perilice, dobivate obavijest, a s Ajax ventilom voda se i zatvara. <span class="check">Provjeriti: ugrađuješ li Ajax WaterStop</span></li></ul></div>
       <div><h3>Svaki dan</h3><ul>
-        <li><b>Kad</b> izađete, a alarm nije uključen, stiže podsjetnik na mobitel.</li>
         <li><b>Kad</b> djeca dođu iz škole i isključe alarm svojim kodom, dobivate obavijest da su stigla.</li>
         <li><b>Kad</b> idete spavati, uključite noćni način: paze samo detektori na vratima i prozorima, a po kući se slobodno krećete.</li></ul></div>
     </div>
@@ -645,9 +644,9 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
         <label for="k-ime">Ime i prezime<input id="k-ime" name="ime" autocomplete="name" required></label>
         <label for="k-kontakt">Telefon ili e-mail<input id="k-kontakt" name="kontakt" required></label>
       </div>
-      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
-      <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. rasvjeta i rolete u stanu od 90 m² i video portafon."></textarea></label>
-      <button class="btn gold" type="submit">Pošalji upit</button>
+      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option value="" selected disabled>Odaberite vrstu objekta</option><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
+      <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. želim alarm za prizemnu kuću u Zagrebu."></textarea></label>
+      <button class="btn gold" type="submit">Pošaljite upit</button>
       <p class="sent" hidden>Ovo je pregled stranice, upit nije poslan. Na pravoj stranici upit stiže na vaš e-mail.</p>
     </form>
   </div>
