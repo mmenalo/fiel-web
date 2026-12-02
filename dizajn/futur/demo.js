@@ -391,7 +391,7 @@ function buildVila(){var h='<div class="vila"><div class="vl-st"><img src="vila/
  h+='<img src="vila/bz-on.png" alt="" class="vl-bz on" style="'+pc([800,600,1460,940])+'"><img src="vila/bz-off.png" alt="" class="vl-bz off" style="'+pc([800,600,1460,940])+'">'+
   '<div class="vl-fall" style="left:'+(868/15.36)+'%;top:'+(742/10.24)+'%;width:'+(330/15.36)+'%"><i></i></div><div class="vl-jets">'+[[1236,668],[1286,690],[1336,712]].map(function(q){return '<i style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%"></i>';}).join('')+'</div>'+
   '<button class="vl-h vl-pool" data-vpool style="left:'+(1130/15.36)+'%;top:'+(770/10.24)+'%"><i></i><span>Bazen</span></button>'+
-  '<svg class="vl-gate" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"><ellipse class="vg-hl" cx="507" cy="850" rx="290" ry="120"/><g class="vg-l1"></g><g class="vg-l2"></g><g class="vg-p"></g><text class="vg-t" x="760" y="935">Kapija</text></svg>';
+  '<svg class="vl-gate" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"><g class="vg-ext"></g><ellipse class="vg-hl" cx="725" cy="1060" rx="300" ry="115"/><g class="vg-l1"></g><g class="vg-l2"></g><g class="vg-p"></g><text class="vg-t" x="980" y="1110">Kapija</text></svg>';
  h+=KAM.map(function(k,i){return '<button class="vl-cam" data-vcam="'+i+'" style="left:'+(k[2][0]/15.36)+'%;top:'+(k[2][1]/10.24)+'%" aria-label="Kamera '+k[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IP.cam+'"/></svg><span>'+k[1]+'</span></button>';}).join('');
 var SPR=[[0,[[1110,440,20],[1250,350,60],[1420,470,120],[1500,600,160],[1330,560,-80],[1200,480,45],[1260,250,100],[1470,900,180],[1500,740,200]]],[1,[[120,380,0],[260,330,90],[60,470,-30],[660,900,30],[820,980,-20],[1000,990,-40],[560,1010,0]]],[2,[[60,900,-60],[160,965,-40],[1380,1000,-90],[1180,990,-100]]],[3,[[1330,430,30],[1490,420,150],[1450,540,90],[300,280,-90]]],[4,[[1130,300],[1380,345],[135,330],[1050,480],[600,560],[60,480],[1470,230]],'d']];
  h+='<div class="vl-spr-all">'+SPR.map(function(z){return z[1].map(function(q,i){return '<span class="vl-spr'+(z[2]==='d'?' drip':'')+'" data-z="'+z[0]+'" style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%;--rot:'+(q[2]||0)+'deg;--d:'+(-(i*.7)%3.2).toFixed(2)+'s"><i></i><b></b><u></u><s></s></span>';}).join('');}).join('')+'</div>'; h+='<div class="vl-spr-all">'+SPR.map(function(z){return z[1].map(function(q){return '<span class="vl-spr'+(z[2]==='d'?' drip':'')+'" data-z="'+z[0]+'" style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%;--rot:'+(q[2]||0)+'deg"><i></i><b></b></span>';}).join('');}).join('')+'</div>';
@@ -412,11 +412,23 @@ var SPR=[[0,[[1110,440,20],[1250,350,60],[1420,470,120],[1500,600,160],[1330,560
  });
  vilaUpd();}
 var vfz=false,vfg=false;function fitVila(){if(!VS)return;var w=host.clientWidth,h=host.clientHeight,s=Math.max(w/1536,h/1024)*(w<700?1.12:1.05),W,H,L,T;vfz=sub==='pool';vfg=gview&&!vfz;
- if(vfg){s=Math.min(w/1536,h/1024);W=1536*s;H=1024*s;L=(w-W)/2;T=(h-H)/2;}else if(vfz){s*=w<700?1.9:1.45;W=1536*s;H=1024*s;L=Math.min(0,Math.max(w-W,w/2-1120*s));T=Math.min(0,Math.max(h-H,h/2-760*s));}else{W=1536*s;H=1024*s;L=(w-W)/2+(w<700?-W*.04:0);T=(h-H)/2;}
+ if(vfg){s=Math.min(w/1536,h/1300);W=1536*s;H=1024*s;L=(w-W)/2;T=Math.max(0,(h-1300*s)/2);}else if(vfz){s*=w<700?1.9:1.45;W=1536*s;H=1024*s;L=Math.min(0,Math.max(w-W,w/2-1120*s));T=Math.min(0,Math.max(h-H,h/2-760*s));}else{W=1536*s;H=1024*s;L=(w-W)/2+(w<700?-W*.04:0);T=(h-H)/2;}
  VS.style.width=W+'px';VS.style.height=H+'px';VS.style.left=L+'px';VS.style.top=T+'px';}
 /* dvokrilna kapija na kraju prilaza: svako krilo se otvara na svoju stranu, prema dvorištu */
-var GP1=[292,926],GP2=[722,798],GH=105,gProg=0,gAnim=0,gWant=false;
-function gateDraw(){var ge=VS&&VS.querySelector('.vl-gate');if(!ge)return;
+var GP1=[510,1160],GP2=[940,1032],GH=118,gProg=0,gAnim=0,gWant=false;
+function gateExt(ge){var x=ge.querySelector('.vg-ext');if(!x||x.firstChild)return;
+ /* produžetak prilaza, travnjak, ograda i glavna cesta ispod slike (vidi se samo u udaljenom prikazu) */
+ var ux=0.958,uy=-0.287,F=function(P,t){return (P[0]+ux*t)+','+(P[1]+uy*t);},R1=[GP1[0]+60,GP1[1]+70],R2=[GP2[0]+60,GP2[1]+70];
+ x.innerHTML='<defs><linearGradient id="vgFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16301a" stop-opacity="0"/><stop offset="1" stop-color="#16301a"/></linearGradient></defs>'+
+ '<rect x="-700" y="1010" width="2936" height="420" fill="#16301a"/><rect x="-700" y="960" width="2936" height="52" fill="url(#vgFade)"/>'+
+ '<polygon points="290,926 722,798 '+GP2[0]+','+GP2[1]+' '+GP1[0]+','+GP1[1]+'" fill="#26292e"/>'+
+ '<polygon points="'+F(R1,-1400)+' '+F(R1,1600)+' '+F([R1[0]+50,R1[1]+175],1600)+' '+F([R1[0]+50,R1[1]+175],-1400)+'" fill="#202328"/>'+
+ '<polyline points="'+F([R1[0]+25,R1[1]+88],-1400)+' '+F([R1[0]+25,R1[1]+88],1600)+'" stroke="#d9d4c3" stroke-width="3" stroke-dasharray="26 22" fill="none" opacity=".55"/>'+
+ '<polygon points="'+GP1[0]+','+GP1[1]+' '+GP2[0]+','+GP2[1]+' '+(GP2[0]+60)+','+(GP2[1]+70)+' '+(GP1[0]+60)+','+(GP1[1]+70)+'" fill="#26292e"/>'+
+ '<polyline points="'+F(GP1,-700)+' '+GP1[0]+','+GP1[1]+'" class="vg-fe"/><polyline points="'+GP2[0]+','+GP2[1]+' '+F(GP2,900)+'" class="vg-fe"/>'+
+ '<polyline points="'+F([GP1[0],GP1[1]-70],-700)+' '+GP1[0]+','+(GP1[1]-70)+'" class="vg-fe t"/><polyline points="'+GP2[0]+','+(GP2[1]-70)+' '+F([GP2[0],GP2[1]-70],900)+'" class="vg-fe t"/>'+
+ '<text class="vg-rd" x="'+(R2[0]+330)+'" y="'+(R2[1]-30)+'" transform="rotate(-16.7 '+(R2[0]+330)+' '+(R2[1]-30)+')">GLAVNA CESTA</text>';}
+function gateDraw(){var ge=VS&&VS.querySelector('.vl-gate');if(!ge)return;gateExt(ge);
  var dx=GP2[0]-GP1[0],dy=GP2[1]-GP1[1],L=Math.sqrt(dx*dx+dy*dy)/2,ux=dx/L/2,uy=dy/L/2,vx=-0.78,vy=-0.62,f=0.62,a=gProg*Math.PI/180*88,ca=Math.cos(a),sa=Math.sin(a)*f;
  function leaf(P,dir){var ex=P[0]+L*(dir*ca*ux+sa*vx),ey=P[1]+L*(dir*ca*uy+sa*vy),h=GH*(P===GP1?1.06:1),he=GH*(1.03),o='',n=9;
   o+='<polygon points="'+P[0]+','+P[1]+' '+ex+','+ey+' '+ex+','+(ey-he)+' '+P[0]+','+(P[1]-h)+'" class="vg-f"/>';
@@ -465,6 +477,8 @@ addEventListener('scroll',placeHouse,{passive:true});addEventListener('resize',p
 [].forEach.call(document.querySelectorAll('[data-hscene]'),function(b){b.addEventListener('click',function(){applyScene(b.dataset.hscene);[].forEach.call(document.querySelectorAll('[data-hscene]'),function(x){x.classList.toggle('on',x===b);});});});
 /* uređaji: mobitel / zidni zaslon */
 [].forEach.call(document.querySelectorAll('[data-dev]'),function(b){b.addEventListener('click',function(){var k=b.dataset.dev;[].forEach.call(document.querySelectorAll('[data-dev]'),function(x){x.setAttribute('aria-selected',x===b);});[].forEach.call(document.querySelectorAll('[data-devpane]'),function(p){p.hidden=p.dataset.devpane!==k;});var st=document.getElementById('demo');if(st)st.classList.toggle('tabmode',k==='tab');if(sub==='pool'){unzoom();render();}setTimeout(function(){if(typeof fitVila==='function')fitVila();if(card&&card._resize){card._config.height=host.clientHeight;card._resize();}},50);if(k==='tab'&&typeof fitTab==='function'){fitTab();if(window.fielTabDust)window.fielTabDust();}});});
+/* na uskom ekranu zadano mobitel (zidni zaslon je presitan) */
+if(innerWidth<700){var phb=document.querySelector('[data-dev="ph"]');if(phb)phb.click();}
 (function(){var sec=document.getElementById('demo-sekcija');if(!sec)return;function off(){sec.classList.add('dirao');sec.removeEventListener('click',off,true);}sec.addEventListener('click',off,true);})();
 init();render();
 function dustNow(){if(window.fielTabDust)window.fielTabDust();}setTimeout(dustNow,60);setTimeout(dustNow,600);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(dustNow);

@@ -25,7 +25,7 @@ NAV = [
 LOGO = logo("#1f3550", "#7c8da6", "#c79a3a", title="Fiel Node d.o.o. – početna")
 
 PLAN = """<figure class="plan">
-  <svg viewBox="0 0 520 380" role="img" aria-label="Tlocrt stana: rasvjeta, rolete, termostat, portafon, brava i senzor vode spojeni su na upravljački uređaj u stanu">
+  <svg viewBox="0 0 520 380" role="img" aria-label="Primjer pametne instalacije u jednom stanu: rasvjeta, rolete, termostat, senzor vrata, brava i senzor vode spojeni su na upravljački uređaj u stanu">
     <g fill="none" stroke="#1f3550" stroke-width="3"><path d="M20 20H500V360H20Z"/><path d="M260 20V150M260 210V360M20 200H200M310 200H500"/></g>
     <g fill="none" stroke="#9aa8b9" stroke-width="1.2" stroke-dasharray="4 5"><path d="M240 260L100 110M240 260L420 100M240 260L410 290M240 260L90 300M240 260L150 360M240 260L360 20"/></g>
     <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#64717f"><text x="34" y="44">DNEVNI BORAVAK</text><text x="276" y="44">SPAVAĆA</text><text x="34" y="226">ULAZ</text><text x="324" y="226">KUPAONICA</text></g>
@@ -34,13 +34,13 @@ PLAN = """<figure class="plan">
       <circle cx="420" cy="100" r="7" fill="#c79a3a"/><text x="340" y="86">termostat</text>
       <circle cx="360" cy="20" r="7" fill="#c79a3a"/><text x="372" y="40">roleta</text>
       <circle cx="410" cy="290" r="7" fill="#c79a3a"/><text x="352" y="322">senzor vode</text>
-      <circle cx="90" cy="300" r="7" fill="#c79a3a"/><text x="104" y="290">portafon</text>
+      <circle cx="90" cy="300" r="7" fill="#c79a3a"/><text x="104" y="290">senzor vrata</text>
       <circle cx="150" cy="360" r="7" fill="#c79a3a"/><text x="164" y="350">brava</text>
       <rect x="222" y="242" width="36" height="36" fill="#fff" stroke="#c79a3a" stroke-width="2.5"/><circle cx="240" cy="260" r="5" fill="#1f3550"/>
       <text x="268" y="256" font-weight="500">upravljački uređaj</text><text x="268" y="272" fill="#64717f">u stanu, ne u oblaku</text>
     </g>
   </svg>
-  <figcaption>SHEMA · sve se spaja na uređaj u vašem objektu</figcaption>
+  <figcaption>PRIMJER · pametna instalacija u jednom stanu</figcaption>
 </figure>"""
 TABLET = """<figure class="demo">
   <div class="demo-stage">
