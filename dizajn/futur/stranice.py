@@ -92,8 +92,7 @@ PAGES = {
         gallery=True, shapes=["lamp", "blind", "heat"]),
     "video-nadzor-i-portafoni": dict(shape="cam", x="2.4", hero_fig="", shapes=["cam", "door", "eye"]),
     "za-investitore": dict(shape="zgrada", x="2.6", hero_fig="", shapes=["dust", "zgrada", "dust"]),
-    "kako-radimo": dict(shape="tablet0", x="0", hero_fig="", shapes=["lamp", "dust"],
-        extra=GRIJANJE),
+    "kako-radimo": dict(shape="tablet0", x="0", hero_fig="", shapes=["lamp", "dust"]),
     "o-nama": dict(shape="door", x="2.6", hero_fig="", shapes=["dust", "villa"]),
     "alarmni-sustav": dict(shape="door", x="2.6", hero_fig="", shapes=["door", "dust", "eye", "dust", "dust", "dust"]),
     "mrezna-oprema": dict(shape="zgrada", x="2.6", hero_fig="", shapes=["dust", "zgrada", "dust", "dust", "dust", "dust"]),
@@ -126,6 +125,7 @@ CSS = """
 .sub ol.day li::before{content:"";position:absolute;left:-5px;top:22px;width:9px;height:9px;border-radius:50%;background:#f3c66b;box-shadow:0 0 12px #f3c66b}
 .sub ol.day time{font:500 .95rem "IBM Plex Mono",monospace;color:#f3c66b}.sub ol.day p{color:var(--text)}
 .sub ul{color:var(--text)}.sub li{margin:2px 0}
+.more-ex{margin-top:14px}.more-ex>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;border:1px solid rgba(217,173,82,.45);color:#f3c66b;font:500 .98rem Jost,sans-serif}.more-ex>summary::-webkit-details-marker{display:none}.more-ex>summary::after{content:"+";font-size:1.2rem;line-height:1}.more-ex[open]>summary::after{content:"−"}.more-ex>.lined{margin-top:14px}
 .check{background:rgba(243,198,107,.14);border:1px dashed rgba(243,198,107,.6);color:#f3d38a;border-radius:6px;padding:1px 6px;font-size:.85em}
 .warranty{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,rgba(217,173,82,.16),rgba(17,29,48,.6));border:1px solid rgba(217,173,82,.35);border-radius:24px;padding:36px 40px!important;max-width:1600px}
 .warranty strong{font:300 clamp(2.4rem,6vw,4rem)/1 Jost,sans-serif;color:#f3c66b;display:grid}.warranty strong small{font:500 .8rem "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
@@ -223,7 +223,7 @@ def convert(slug, body, P):
     rest = body[m.end():] if m else body
     # zamjene
     rest = rest.replace("%%CONTACT%%", CONTACT).replace("%%PLAN%%", PLAN_DARK).replace("%%PHONE_HOME%%", P.get("phone", ""))
-    rest = rest.replace("%%ILL_PRESJEK%%", "")
+    rest = rest.replace("%%ILL_PRESJEK%%", "").replace("%%GRIJANJE%%", GRIJANJE)
     rest = re.sub(r'<figure class="photo">.*?</figure>', '', rest, flags=re.S)
     rest = rest.replace('class="btn btn-solid"', 'class="btn gold"').replace('<section class="contact" id="kontakt">', '<section class="upit" id="kontakt" data-shape="villa" data-x="2.9" data-mshape="dust">')
     rest = rest.replace('class="wrap contact-grid"', 'class="wrap upit-grid"')

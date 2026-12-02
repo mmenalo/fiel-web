@@ -6,7 +6,7 @@
   <div class="inner">
     <span class="label">Kontakt</span>
     <h1>Javite nam se</h1>
-    <p>Najbrže je nazvati. Ako vam je lakše pisati, pošaljite upit i javit ćemo vam se. <span class="check">Provjeriti: rok odgovora</span></p>
+    <p>Nazovite ili pošaljite upit. <span class="check">Provjeriti: rok odgovora</span></p>
   </div>
   </div>
 </div>
@@ -29,12 +29,12 @@
         </ol>
       </div>
       <div class="info one" id="prikaz">
-        <div><span class="label">Prikaz sustava</span><strong>Pogledajte kako radi prije odluke</strong><p>Na prvom sastanku pokažemo sustav uživo na tabletu. Ako vam je lakše, može i kratki videopoziv. U obrascu odaberite „Prikaz sustava”.</p></div>
+        <div><span class="label">Prikaz sustava</span><strong>Pogledajte kako radi prije odluke</strong><p>Na prvom sastanku pokažemo sustav uživo na tabletu. Ako vam je lakše, može i kratki videopoziv. </p><a class="btn gold" href="#prikaz-upit" data-prikaz style="margin-top:10px;display:inline-flex">Dogovorite prikaz</a></div>
         <div><span class="label">Već ste naš klijent?</span><strong>Kvar, izmjena ili novi uređaj</strong><p>Nazovite <a href="tel:+38598802490">+385 98 802 490</a>. Javlja vam se netko tko poznaje vaš sustav.</p></div>
         <div><span class="label">Sustav vam je ugradio netko drugi?</span><strong>Možemo ga preuzeti</strong><p>Pogledamo što je ugrađeno i kažemo što se može zadržati.</p></div>
       </div>
     </div>
-    <form class="form" novalidate>
+    <form class="form" id="upit-obrazac" novalidate>
       <h2 style="font-size:1.4rem">Pošaljite upit</h2>
       <div class="row">
         <label for="c-ime">Ime i prezime<input id="c-ime" name="ime" autocomplete="name" required></label>
@@ -50,5 +50,7 @@
       <button class="btn btn-solid" type="submit">Pošaljite upit</button>
       <p class="sent" hidden>Ovo je pregled stranice, upit nije poslan. Na pravoj stranici ovdje piše: „Hvala, upit je poslan. Javit ćemo vam se da dogovorimo konzultacije.”</p>
     </form>
+    <script>(function(){function go(){var r=document.getElementById('c-razlog'),f=document.getElementById('upit-obrazac'),i=document.getElementById('c-ime');if(!r||!f)return;r.value='Prikaz sustava';f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){i&&i.focus({preventScroll:true});},450);}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-prikaz]');if(a){e.preventDefault();go();}});if(location.hash==='#prikaz-upit')addEventListener('load',go);})();</script>
   </div>
 </section>

@@ -388,3 +388,13 @@
 .fg-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:.66rem;color:rgba(238,240,255,.6)}.fg-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.fg-leg i.d{background:repeating-linear-gradient(90deg,#8b7cf6 0 4px,transparent 4px 7px)}
 #tablet .hgn{background:none;border:0;padding:0;height:auto;width:auto;color:inherit;font:inherit;box-shadow:none;border-radius:0}
 #tablet .fg-svg{width:100%;height:auto;fill:initial;stroke:none;stroke-width:0}
+
+/* uputa za prvi dodir na kući */
+.vl-tip{position:absolute;transform:translate(-50%,calc(-100% - 22px));z-index:4;pointer-events:none;white-space:nowrap;font:600 .82rem Jost,sans-serif;color:#1b1406;background:#f3c66b;padding:7px 12px;border-radius:999px;box-shadow:0 8px 24px -6px rgba(0,0,0,.7);animation:vltip 1.8s ease-in-out infinite}
+.vl-tip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#f3c66b}
+@keyframes vltip{50%{transform:translate(-50%,calc(-100% - 28px))}}
+@media (max-width:700px){.vl-tip{font-size:.72rem;padding:5px 10px}}
+
+.hero-quick{display:none}
+@media (max-width:700px){.hero-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.hero-quick button{font:500 .95rem Jost,sans-serif;color:var(--ink);background:rgba(17,29,48,.8);border:1px solid rgba(217,173,82,.45);border-radius:14px;padding:14px 6px;min-height:56px;cursor:pointer;line-height:1.15}.hero-quick button.on{background:var(--gold);color:#0b1220;border-color:var(--gold)}}
+@media (max-width:700px){.hero-scenes button{white-space:nowrap;font-size:.86rem;padding:9px 4px}}
