@@ -12,10 +12,10 @@ h1,h2,h3{font-family:Jost,system-ui,sans-serif;color:var(--ink);margin:0;font-we
 h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02}h2{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.1}h3{font-weight:500;font-size:1.12rem;letter-spacing:0}
 em{font-style:italic;font-weight:500;color:var(--gold2)} .light em{color:#b5862a}
 p{margin:0}a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1640px;margin:0 auto;padding:0 max(20px,3vw,env(safe-area-inset-left,0px))}
 .top{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:74px}.top .logo{height:42px;width:auto}
-.top nav{display:flex;gap:26px;margin-left:auto;font:400 .95rem Jost,sans-serif;align-items:center}.top nav a{text-decoration:none;color:var(--muted)}
+.top nav{display:flex;gap:clamp(12px,1.4vw,24px);margin-left:auto;font:400 .93rem Jost,sans-serif;align-items:center;white-space:nowrap}.top nav a[aria-current]{color:#f3c66b}.top nav a{text-decoration:none;color:var(--muted)}
 .dd{position:relative}.dd-b{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:6px}.dd-b i{font-style:normal;font-size:.75em;transition:transform .2s}.dd.open .dd-b i{transform:rotate(180deg)}.dd.cur .dd-b,.top nav a[aria-current]{color:#f3c66b}
 .dd-m{position:absolute;top:calc(100% + 18px);left:50%;transform:translate(-50%,6px);min-width:340px;display:grid;gap:4px;padding:10px;border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 88%,#fff 12%),var(--bg));border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:30;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 .dd-m::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
@@ -32,7 +32,7 @@ p{margin:0}a{color:inherit}
 .hero p.lead{color:var(--text);font-size:1.15rem;max-width:32em;margin-top:22px}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .facts{display:grid;grid-template-columns:repeat(3,auto);gap:28px;margin-top:44px;justify-content:start}
-.facts b{display:block;font:400 1.35rem Jost,sans-serif;color:var(--ink)}.facts small{color:var(--muted);font-size:.85rem}
+.facts b{display:block;font:400 1.35rem Jost,sans-serif;color:var(--ink)}.facts small{display:block;line-height:1.3;margin-top:4px;color:var(--muted);font-size:.85rem}
 .ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 clamp(9rem,28vw,24rem) Jost,sans-serif;letter-spacing:.06em;color:var(--ink);opacity:.035;pointer-events:none;white-space:nowrap;z-index:1}
 #cestice{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .label{font:500 .74rem "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
@@ -64,17 +64,18 @@ section{padding:96px 0;position:relative}
 .contact .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
 .phone{font:300 clamp(2rem,5vw,3.4rem) Jost,sans-serif;color:var(--ink);text-decoration:none;display:block;margin-top:18px}
 footer{padding:56px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;position:relative;overflow:hidden}
-footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.05em;color:var(--ink);opacity:.05;margin-top:30px;white-space:nowrap}
+footer .big{font:500 clamp(3.5rem,12vw,8rem)/0.8 Jost,sans-serif;letter-spacing:.05em;color:var(--ink);opacity:.05;margin-top:30px;white-space:nowrap}
 .light .hero.dark-band{background:#080f1a;--text:#e9eef5;--muted:rgba(233,238,245,.62);--ink:#f4f6fa;--line2:rgba(190,205,228,.22);color:#e9eef5}
 .light .hero.dark-band em{color:#f3c66b}
 .light .top{background:color-mix(in srgb,#fbfbfa 85%,transparent)}
 .light .card{border-radius:4px}.light .btn,.light .cta{border-radius:3px}.light .scenes button{border-radius:8px}
-@media (max-width:960px){.menu-b{display:flex}.top .cta{margin-left:0}.top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 18px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);max-height:calc(100vh - 74px);overflow:auto}
+@media (max-width:1180px){.menu-b{display:flex}.top .cta{margin-left:0}.top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 18px;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);max-height:calc(100vh - 74px);overflow:auto}
 .top.menu-open nav{display:flex;z-index:30;background:var(--bg)}.top nav>a{padding:14px 4px;border-top:1px solid var(--line);font-size:1.05rem}.dd{order:-1}.dd-b{display:none}.top nav .dd .dd-m,.top nav .dd.open .dd-m,.top nav .dd:hover .dd-m,.top nav .dd:focus-within .dd-m{position:static;transform:none;opacity:1;visibility:visible;min-width:0;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;transition:none}.top .dd-m a{padding:12px 4px;border-top:1px solid var(--line);border-radius:0}.dd-m a:first-child{border-top:0}
-.cta{margin-left:auto}.hero .wrap,.contact .wrap{grid-template-columns:1fr;gap:40px}.grid4{grid-template-columns:1fr 1fr}.hero{padding:40px 0 64px}section{padding:64px 0}}
-@media (max-width:560px){.grid4{grid-template-columns:1fr}.facts{grid-template-columns:repeat(3,1fr);gap:12px}.facts b{font-size:1.1rem}.scenes{grid-template-columns:repeat(3,1fr)}.btn{width:100%}.top .logo{height:36px}.cta{padding:9px 10px 9px 16px;font-size:.88rem}}
+.cta{margin-left:auto}}
+@media (max-width:960px){.hero .wrap,.contact .wrap{grid-template-columns:1fr;gap:40px}.grid4{grid-template-columns:1fr 1fr}.hero{padding:40px 0 64px}section{padding:64px 0}}
+@media (max-width:560px){.fx .hero{padding-bottom:24px}.fx section.demo-sec{padding-top:40px}.grid4{grid-template-columns:1fr}.facts{grid-template-columns:repeat(3,1fr);gap:12px}.facts b{font-size:1.1rem}.scenes{grid-template-columns:repeat(3,1fr)}.btn{width:100%}.top .logo{height:36px}.cta{padding:9px 10px 9px 16px;font-size:.88rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal span{opacity:1}}
-[data-tema=svijetla] .dark{--bg:#f6f4ef;--bg2:#ebe7df;--card:#fff;--text:#2a3442;--muted:#5a6573;--line:rgba(20,35,55,.12);--line2:rgba(20,35,55,.22);--ink:#0f1b2b}[data-tema=svijetla] body{background:#f6f4ef}[data-tema=svijetla] .fx #fx,[data-tema=svijetla] .fx #cestice{filter:invert(1) hue-rotate(180deg);opacity:.9}[data-tema=mjesano] .fx section.lt{--bg:#f6f4ef;--bg2:#ebe7df;--card:#fff;--text:#2a3442;--muted:#5a6573;--line:rgba(20,35,55,.12);--line2:rgba(20,35,55,.22);--ink:#0f1b2b;background:var(--bg);color:var(--text);position:relative;z-index:2}[data-tema=svijetla] .fx .top,[data-tema=svijetla] .fx .top.scrolled{background:#fffdf9;box-shadow:0 8px 26px -16px rgba(15,27,43,.35);border-bottom:1px solid rgba(20,35,55,.08)}[data-tema=svijetla] .fx h1 em{background:linear-gradient(90deg,#a87a22,#d0a046,#8c6418,#a87a22);-webkit-background-clip:text;background-clip:text;color:transparent}[data-tema=mjesano] .fx .lt h1 em{background:linear-gradient(90deg,#a87a22,#d0a046,#8c6418,#a87a22);-webkit-background-clip:text;background-clip:text;color:transparent}[data-tema=svijetla] .fx h2 em,[data-tema=svijetla] .fx .sub h2 em,[data-tema=svijetla] .fx .manifest em{color:#a87a22}[data-tema=mjesano] .fx .lt h2 em,[data-tema=mjesano] .fx .lt h2 em,[data-tema=mjesano] .fx .lt .manifest em{color:#a87a22}[data-tema=svijetla] .fx .card,[data-tema=svijetla] .fx .sol-list [data-s],[data-tema=svijetla] .fx .sub .lined>div,[data-tema=svijetla] .fx .steps li,[data-tema=svijetla] .fx .roles>div,[data-tema=svijetla] .fx .process article,[data-tema=svijetla] .fx .faq details,[data-tema=svijetla] .fx .info>div,[data-tema=svijetla] .fx .form{background:#fff;border-color:rgba(20,35,55,.1);box-shadow:0 20px 44px -30px rgba(15,27,43,.4)}[data-tema=mjesano] .fx .lt .card,[data-tema=mjesano] .fx .lt .sol-list [data-s],[data-tema=mjesano] .fx .lt .lined>div,[data-tema=mjesano] .fx .lt .steps li,[data-tema=mjesano] .fx .lt .roles>div,[data-tema=mjesano] .fx .lt .process article,[data-tema=mjesano] .fx .lt .faq details,[data-tema=mjesano] .fx .lt .info>div,[data-tema=mjesano] .fx .lt .form{background:#fff;border-color:rgba(20,35,55,.1);box-shadow:0 20px 44px -30px rgba(15,27,43,.4)}[data-tema=svijetla] .fx .sol-list [data-s].act,[data-tema=svijetla] .fx .roles>div:first-child{background:linear-gradient(160deg,rgba(217,173,82,.22),#fff);border-color:rgba(181,134,42,.55)}[data-tema=mjesano] .fx .lt .sol-list [data-s].act,[data-tema=mjesano] .fx .lt .roles>div:first-child{background:linear-gradient(160deg,rgba(217,173,82,.22),#fff);border-color:rgba(181,134,42,.55)}[data-tema=svijetla] .fx .warranty{background:linear-gradient(135deg,rgba(217,173,82,.2),#fff);border-color:rgba(181,134,42,.4)}[data-tema=mjesano] .fx .lt .warranty{background:linear-gradient(135deg,rgba(217,173,82,.2),#fff);border-color:rgba(181,134,42,.4)}[data-tema=svijetla] .fx .band,[data-tema=svijetla] .fx .sub .tinted{background:rgba(226,221,211,.55)}[data-tema=mjesano] .fx .lt .band,[data-tema=mjesano] .fx .lt .tinted{background:rgba(226,221,211,.55)}[data-tema=svijetla] .fx .form input,[data-tema=svijetla] .fx .form select,[data-tema=svijetla] .fx .form textarea{background:#f6f4ef;color:#1d2735;border-color:rgba(20,35,55,.16)}[data-tema=mjesano] .fx .lt .form input,[data-tema=mjesano] .fx .lt .form select,[data-tema=mjesano] .fx .lt .form textarea{background:#f6f4ef;color:#1d2735;border-color:rgba(20,35,55,.16)}[data-tema=svijetla] .fx .check{color:#6e500f;background:rgba(243,198,107,.25)}[data-tema=mjesano] .fx .lt .check{color:#6e500f;background:rgba(243,198,107,.25)}[data-tema=svijetla] .fx .glow-beam{background:radial-gradient(closest-side,rgba(217,173,82,.2),transparent)}[data-tema=mjesano] .fx .lt .glow-beam{background:radial-gradient(closest-side,rgba(217,173,82,.2),transparent)}[data-tema=svijetla] .fx .dplan svg{background:#fff}[data-tema=mjesano] .fx .lt .dplan svg{background:#fff}[data-tema=svijetla] .fx .process .n,[data-tema=svijetla] .fx .steps li::before,[data-tema=svijetla] .fx .warranty strong,[data-tema=svijetla] .fx .sub ol.day time,[data-tema=svijetla] .fx .faq summary::after,[data-tema=svijetla] .fx .form .consent a{color:#a87a22}[data-tema=mjesano] .fx .lt .process .n,[data-tema=mjesano] .fx .lt .steps li::before,[data-tema=mjesano] .fx .lt .warranty strong,[data-tema=mjesano] .fx .lt ol.day time,[data-tema=mjesano] .fx .lt .faq summary::after,[data-tema=mjesano] .fx .lt .form .consent a{color:#a87a22}[data-tema=svijetla] .fx .sent{color:#1b8a52}[data-tema=mjesano] .fx .lt .sent{color:#1b8a52}[data-tema=svijetla] .fx .dash figcaption,[data-tema=svijetla] .fx .dphone figcaption,[data-tema=svijetla] .fx .plan figcaption{color:#5d6876}[data-tema=mjesano] .fx .lt .dash figcaption,[data-tema=mjesano] .fx .lt .dphone figcaption,[data-tema=mjesano] .fx .lt .plan figcaption{color:#5d6876}.tema-sw{position:fixed;left:14px;bottom:14px;z-index:70;display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(8,15,26,.88);border:1px solid rgba(190,205,228,.25);box-shadow:0 10px 30px -10px rgba(0,0,0,.6);font:500 .74rem Jost,sans-serif;backdrop-filter:blur(8px)}.tema-sw span{color:rgba(233,238,245,.6);padding:6px 6px 6px 8px}.tema-sw button{font:inherit;color:#e9eef5;background:none;border:0;padding:6px 10px;border-radius:99px;cursor:pointer}.tema-sw button.on{background:#d9ad52;color:#0b1220}@media (max-width:560px){.tema-sw{left:8px;bottom:8px;font-size:.7rem}.tema-sw span{display:none}}[data-tema=svijetla] .fx .dplan svg text,[data-tema=mjesano] .fx .lt .dplan svg text{fill:#4a5666}[data-tema=svijetla] .fx .dplan svg line,[data-tema=svijetla] .fx .dplan svg path,[data-tema=mjesano] .fx .lt .dplan svg line,[data-tema=mjesano] .fx .lt .dplan svg path{stroke:#7d8a9b}html,body{overflow-x:clip}.pgh{overflow-x:clip}.mslot{display:none}@media (max-width:700px){.mslot{display:block;height:min(78vw,330px);margin:8px 0 4px}.sol .wrap{gap:10px}.sol-list{grid-template-columns:1fr 1fr!important;gap:8px}.sol-list button{padding:12px 14px!important}.sol-list button span{display:none!important}.band-slot{height:min(66vw,280px)}}.fx .top,.fx .top.scrolled{z-index:50;background:#070d17;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px -12px rgba(0,0,0,.8)}.fx .contact .wrap{grid-template-columns:minmax(0,600px);align-items:start;gap:28px}.fx .contact .row{margin-top:4px}.fx .contact{min-height:420px}.top .logo-img{height:68px;width:auto;display:block}.top .wrap{height:86px}@media (max-width:560px){.top .logo-img{height:50px}.top .wrap{height:70px}}.demo-sec .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+[data-tema=svijetla] .dark{--bg:#f6f4ef;--bg2:#ebe7df;--card:#fff;--text:#2a3442;--muted:#5a6573;--line:rgba(20,35,55,.12);--line2:rgba(20,35,55,.22);--ink:#0f1b2b}[data-tema=svijetla] body{background:#f6f4ef}[data-tema=svijetla] .fx #fx,[data-tema=svijetla] .fx #cestice{filter:invert(1) hue-rotate(180deg);opacity:.9}[data-tema=mjesano] .fx section.lt{--bg:#f6f4ef;--bg2:#ebe7df;--card:#fff;--text:#2a3442;--muted:#5a6573;--line:rgba(20,35,55,.12);--line2:rgba(20,35,55,.22);--ink:#0f1b2b;background:var(--bg);color:var(--text);position:relative;z-index:2}[data-tema=svijetla] .fx .top,[data-tema=svijetla] .fx .top.scrolled{background:#fffdf9;box-shadow:0 8px 26px -16px rgba(15,27,43,.35);border-bottom:1px solid rgba(20,35,55,.08)}[data-tema=svijetla] .fx h1 em{background:linear-gradient(90deg,#a87a22,#d0a046,#8c6418,#a87a22);-webkit-background-clip:text;background-clip:text;color:transparent}[data-tema=mjesano] .fx .lt h1 em{background:linear-gradient(90deg,#a87a22,#d0a046,#8c6418,#a87a22);-webkit-background-clip:text;background-clip:text;color:transparent}[data-tema=svijetla] .fx h2 em,[data-tema=svijetla] .fx .sub h2 em,[data-tema=svijetla] .fx .manifest em{color:#a87a22}[data-tema=mjesano] .fx .lt h2 em,[data-tema=mjesano] .fx .lt h2 em,[data-tema=mjesano] .fx .lt .manifest em{color:#a87a22}[data-tema=svijetla] .fx .card,[data-tema=svijetla] .fx .sol-list [data-s],[data-tema=svijetla] .fx .sub .lined>div,[data-tema=svijetla] .fx .steps li,[data-tema=svijetla] .fx .roles>div,[data-tema=svijetla] .fx .process article,[data-tema=svijetla] .fx .faq details,[data-tema=svijetla] .fx .info>div,[data-tema=svijetla] .fx .form{background:#fff;border-color:rgba(20,35,55,.1);box-shadow:0 20px 44px -30px rgba(15,27,43,.4)}[data-tema=mjesano] .fx .lt .card,[data-tema=mjesano] .fx .lt .sol-list [data-s],[data-tema=mjesano] .fx .lt .lined>div,[data-tema=mjesano] .fx .lt .steps li,[data-tema=mjesano] .fx .lt .roles>div,[data-tema=mjesano] .fx .lt .process article,[data-tema=mjesano] .fx .lt .faq details,[data-tema=mjesano] .fx .lt .info>div,[data-tema=mjesano] .fx .lt .form{background:#fff;border-color:rgba(20,35,55,.1);box-shadow:0 20px 44px -30px rgba(15,27,43,.4)}[data-tema=svijetla] .fx .sol-list [data-s].act,[data-tema=svijetla] .fx .roles>div:first-child{background:linear-gradient(160deg,rgba(217,173,82,.22),#fff);border-color:rgba(181,134,42,.55)}[data-tema=mjesano] .fx .lt .sol-list [data-s].act,[data-tema=mjesano] .fx .lt .roles>div:first-child{background:linear-gradient(160deg,rgba(217,173,82,.22),#fff);border-color:rgba(181,134,42,.55)}[data-tema=svijetla] .fx .warranty{background:linear-gradient(135deg,rgba(217,173,82,.2),#fff);border-color:rgba(181,134,42,.4)}[data-tema=mjesano] .fx .lt .warranty{background:linear-gradient(135deg,rgba(217,173,82,.2),#fff);border-color:rgba(181,134,42,.4)}[data-tema=svijetla] .fx .band,[data-tema=svijetla] .fx .sub .tinted{background:rgba(226,221,211,.55)}[data-tema=mjesano] .fx .lt .band,[data-tema=mjesano] .fx .lt .tinted{background:rgba(226,221,211,.55)}[data-tema=svijetla] .fx .form input,[data-tema=svijetla] .fx .form select,[data-tema=svijetla] .fx .form textarea{background:#f6f4ef;color:#1d2735;border-color:rgba(20,35,55,.16)}[data-tema=mjesano] .fx .lt .form input,[data-tema=mjesano] .fx .lt .form select,[data-tema=mjesano] .fx .lt .form textarea{background:#f6f4ef;color:#1d2735;border-color:rgba(20,35,55,.16)}[data-tema=svijetla] .fx .check{color:#6e500f;background:rgba(243,198,107,.25)}[data-tema=mjesano] .fx .lt .check{color:#6e500f;background:rgba(243,198,107,.25)}[data-tema=svijetla] .fx .glow-beam{background:radial-gradient(closest-side,rgba(217,173,82,.2),transparent)}[data-tema=mjesano] .fx .lt .glow-beam{background:radial-gradient(closest-side,rgba(217,173,82,.2),transparent)}[data-tema=svijetla] .fx .dplan svg{background:#fff}[data-tema=mjesano] .fx .lt .dplan svg{background:#fff}[data-tema=svijetla] .fx .process .n,[data-tema=svijetla] .fx .steps li::before,[data-tema=svijetla] .fx .warranty strong,[data-tema=svijetla] .fx .sub ol.day time,[data-tema=svijetla] .fx .faq summary::after,[data-tema=svijetla] .fx .form .consent a{color:#a87a22}[data-tema=mjesano] .fx .lt .process .n,[data-tema=mjesano] .fx .lt .steps li::before,[data-tema=mjesano] .fx .lt .warranty strong,[data-tema=mjesano] .fx .lt ol.day time,[data-tema=mjesano] .fx .lt .faq summary::after,[data-tema=mjesano] .fx .lt .form .consent a{color:#a87a22}[data-tema=svijetla] .fx .sent{color:#1b8a52}[data-tema=mjesano] .fx .lt .sent{color:#1b8a52}[data-tema=svijetla] .fx .dash figcaption,[data-tema=svijetla] .fx .dphone figcaption,[data-tema=svijetla] .fx .plan figcaption{color:#5d6876}[data-tema=mjesano] .fx .lt .dash figcaption,[data-tema=mjesano] .fx .lt .dphone figcaption,[data-tema=mjesano] .fx .lt .plan figcaption{color:#5d6876}.tema-sw{position:fixed;left:14px;bottom:14px;z-index:70;display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(8,15,26,.88);border:1px solid rgba(190,205,228,.25);box-shadow:0 10px 30px -10px rgba(0,0,0,.6);font:500 .74rem Jost,sans-serif;backdrop-filter:blur(8px)}.tema-sw span{color:rgba(233,238,245,.6);padding:6px 6px 6px 8px}.tema-sw button{font:inherit;color:#e9eef5;background:none;border:0;padding:6px 10px;border-radius:99px;cursor:pointer}.tema-sw button.on{background:#d9ad52;color:#0b1220}@media (max-width:560px){.tema-sw{left:8px;bottom:8px;font-size:.7rem}.tema-sw span{display:none}}[data-tema=svijetla] .fx .dplan svg text,[data-tema=mjesano] .fx .lt .dplan svg text{fill:#4a5666}[data-tema=svijetla] .fx .dplan svg line,[data-tema=svijetla] .fx .dplan svg path,[data-tema=mjesano] .fx .lt .dplan svg line,[data-tema=mjesano] .fx .lt .dplan svg path{stroke:#7d8a9b}html,body{overflow-x:clip}.pgh{overflow-x:clip}.mslot{display:none}.incl{color:var(--muted);font-size:.95rem;margin-top:14px;max-width:30em}@media (max-width:700px){.mslot{display:block;height:min(36vw,150px);margin:4px 0}.sol .wrap{gap:10px}.sol-list{grid-template-columns:1fr!important;gap:8px}.sol-list [data-s]{padding:14px 16px!important}.sol-list .sol-more{opacity:1}.band-slot{height:min(32vw,140px)}}.fx .top,.fx .top.scrolled{z-index:50;background:#070d17;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px -12px rgba(0,0,0,.8)}.fx .contact .wrap{grid-template-columns:minmax(0,600px);align-items:start;gap:28px}.fx .contact .row{margin-top:4px}.fx .contact{min-height:420px}.top .logo-img{height:68px;width:auto;display:block}.top .wrap{height:86px}@media (max-width:560px){.top .logo-img{height:50px}.top .wrap{height:70px}}.demo-sec .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
 .demo-sec .head p{color:var(--muted);max-width:30em}
 .demo-stage{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:center;margin-top:40px}
 .house{position:relative;height:640px;border-radius:28px;background:linear-gradient(180deg,#050a14 0%,#0b1630 38%,#0f2238 60%,#0a1410 100%);overflow:hidden;box-shadow:0 0 0 1px rgba(190,205,228,.12),0 40px 90px -40px rgba(0,0,0,.9)}
@@ -209,7 +210,7 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 .sr .bar{position:relative;display:flex;height:16px;border-radius:5px;overflow:hidden}.sr .bar i{font-style:normal;font-size:.6rem;color:#111;display:grid;place-items:center;font-weight:600;border-right:1px solid rgba(0,0,0,.2)}
 .sr .bar u{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}.sr.off .bar{opacity:.3}
 .sr .bar i{cursor:pointer;transition:filter .15s}.sr .bar i:hover{filter:brightness(1.15)}.sr .bar i.sel{box-shadow:inset 0 0 0 2px #fff;z-index:1}
-.hed{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.08);font-size:.72rem}.hed span{color:rgba(238,240,255,.6);flex:1}.hed b{min-width:52px;text-align:center}.hed button{width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1rem;cursor:pointer}.hed button:hover{background:rgba(255,255,255,.26)}.hed button.x{background:transparent;font-size:.75rem;opacity:.6}
+.hed{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.08);font-size:.72rem}.hed span{color:rgba(238,240,255,.6);flex:none}.hed span:empty{flex:1}.hed b{min-width:52px;text-align:center}.hed button{width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1rem;cursor:pointer}.hed button:hover{background:rgba(255,255,255,.26)}.hed button.x{background:transparent;font-size:.75rem;opacity:.6}
 .sched .hint{display:block;margin-top:8px;font-size:.62rem;color:rgba(238,240,255,.5)}
 .tt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;padding:3px 0;border-top:1px solid rgba(255,255,255,.06)}.tt:first-of-type{border-top:0}
 .tt span{display:flex;gap:6px;align-items:center;flex:1}.tt em{font-style:normal;color:rgba(238,240,255,.6);font-size:.72rem}
@@ -405,23 +406,22 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 .vl-back{display:none;position:absolute;right:16px;top:16px;z-index:4;font:500 .82rem Jost,sans-serif;color:#1b1406;background:#f3c66b;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
 .house.pzoom .vl-back{display:block}
 /* ulazna kapija (lijevi rub, kolni ulaz) */
-.vl-gate{position:absolute;left:.4%;top:45%;width:7%;height:24%;transform:skewY(-13deg);transform-origin:0 0;pointer-events:none}
-.vl-gate b{position:absolute;inset:0;overflow:hidden;display:block;border-left:4px solid #9aa3ad;border-right:4px solid #9aa3ad;box-shadow:0 0 18px rgba(0,0,0,.6)}
-.vl-gate b::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#aeb6bf 0 6%,rgba(174,182,191,.15) 6% 7%,transparent 7% 13%),linear-gradient(90deg,rgba(0,0,0,.35),transparent 40%,rgba(0,0,0,.35));transition:transform 2.4s cubic-bezier(.4,0,.2,1)}
-.vl-gate.on b::before{transform:translateY(-104%)}
-.vl-gate u{position:absolute;left:-4px;right:-4px;top:-5px;height:5px;background:#9aa3ad;border-radius:2px}
-.vl-gate i{position:absolute;left:-4px;right:-4px;bottom:-5px;height:5px;background:#9aa3ad;border-radius:2px}
-.vl-gate span{position:absolute;left:112%;top:50%;transform:translateY(-50%) skewY(13deg);font:500 .72rem Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f3c66b;background:rgba(8,15,26,.75);padding:3px 8px;border-radius:999px;opacity:0;transition:opacity .4s;white-space:nowrap}
-.house.gview .vl-gate span{opacity:1}
-.house.gview .vl-gate::after{content:"";position:absolute;inset:-14px -10px;border-radius:14px;border:2px solid rgba(243,198,107,.7);box-shadow:0 0 24px rgba(243,198,107,.35);animation:gpulse 1.6s ease-in-out infinite}
-@keyframes gpulse{50%{box-shadow:0 0 6px rgba(243,198,107,.15);border-color:rgba(243,198,107,.3)}}
-.house.vday .vl-gate b::before{background:repeating-linear-gradient(0deg,#4a5058 0 6%,transparent 6% 13%)}
+.vl-gate{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.vg-f{fill:rgba(40,46,56,.35);stroke:none}.vg-b{stroke:#aeb6bf;stroke-width:3.2;stroke-linecap:round}.vg-r{fill:none;stroke:#c3cad3;stroke-width:5;stroke-linecap:round}.vg-r.t{stroke-width:3;opacity:.7}
+.vg-po{fill:#5c636d;stroke:#8a929c;stroke-width:1.5}.vg-led{fill:#7a5a1c}.vg-led.on{fill:#f3c66b;filter:drop-shadow(0 0 6px #f3c66b)}
+.vg-t{font:600 30px Jost,sans-serif;letter-spacing:3px;text-transform:uppercase;fill:#f3c66b;paint-order:stroke;stroke:rgba(8,15,26,.85);stroke-width:8px;opacity:0;transition:opacity .4s}
+.vg-fe{fill:none;stroke:#8a7a62;stroke-width:5;stroke-linecap:round}.vg-fe.t{stroke-width:3;opacity:.8}
+.vg-rd{font:600 26px Jost,sans-serif;letter-spacing:6px;fill:rgba(233,238,245,.45)}
+.vg-hl{fill:none;stroke:rgba(243,198,107,.75);stroke-width:4;opacity:0;transition:opacity .4s}
+.house.gview .vg-t{opacity:1}.house.gview .vg-hl{opacity:1;animation:gpulse2 1.6s ease-in-out infinite}
+@keyframes gpulse2{50%{stroke:rgba(243,198,107,.2)}}
+.house.vday .vg-b{stroke:#5a616b}.house.vday .vg-r{stroke:#4a5058}.house.vday .vg-f{fill:rgba(60,66,76,.15)}
 @media (min-width:961px){
  .demo-stage{grid-template-columns:1fr 360px;gap:32px;align-items:center}
  .house-slot .house{height:min(640px,calc(100vh - 150px))}
  .demo-stage .ph{height:min(640px,calc(100vh - 150px));min-height:520px;width:340px}
- .demo-stage.tabmode{grid-template-columns:1fr 1.5fr}
- .demo-stage.tabmode .house-slot .house{height:auto;aspect-ratio:1536/1024}
+ .demo-stage.tabmode{grid-template-columns:1fr 1fr;align-items:start}
+ .demo-stage.tabmode .house-slot .house{height:auto;aspect-ratio:1000/540;margin-top:var(--tabtop,60px)}
  .demo-stage.tabmode .devices{width:100%}
 }
 @media (max-width:960px) and (min-width:701px){.demo-stage.tabmode .house{height:min(50vw,360px)}}
@@ -455,7 +455,26 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 .house.vday .vl-spr u{background:linear-gradient(90deg,rgba(255,255,255,.95) 0,rgba(225,245,255,.8) 40%,rgba(170,220,255,.35) 75%,transparent);filter:blur(.4px) drop-shadow(0 0 1px rgba(40,110,170,.6))}
 .house.vday .vl-spr i{background:radial-gradient(closest-side,rgba(5,50,35,.6),rgba(5,50,35,.28) 55%,transparent)}
 /* veći demo: kuća i zidni zaslon izlaze iz stupca */
-@media (min-width:1240px){.demo-stage.tabmode{width:min(96vw,1560px);margin-left:calc(50% - min(48vw,780px));grid-template-columns:1fr 1.45fr;gap:36px}}
+@media (min-width:1240px){.demo-stage.tabmode{width:min(96vw,1640px);margin-left:calc(50% - min(48vw,820px));grid-template-columns:1fr 1fr;gap:36px}}
+
+/* graf temperature na zidnom zaslonu */
+.hgn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;text-decoration:underline dotted rgba(238,240,255,.35);text-underline-offset:3px}.hgn:hover{color:#f3c66b}
+.hgraph .hgh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.hgraph .hgh span{flex:1;font-size:.72rem;color:rgba(238,240,255,.6)}
+.hgraph .hgh button{background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:4px 10px;color:#fff;font-size:.68rem;cursor:pointer}
+.fg-svg{display:block;width:100%;height:auto}.fg-svg text{font:400 10px "IBM Plex Mono",monospace;fill:rgba(238,240,255,.5)}
+.fg-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:.66rem;color:rgba(238,240,255,.6)}.fg-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.fg-leg i.d{background:repeating-linear-gradient(90deg,#8b7cf6 0 4px,transparent 4px 7px)}
+#tablet .hgn{background:none;border:0;padding:0;height:auto;width:auto;color:inherit;font:inherit;box-shadow:none;border-radius:0}
+#tablet .fg-svg{width:100%;height:auto;fill:initial;stroke:none;stroke-width:0}
+
+/* uputa za prvi dodir na kući */
+.vl-tip{position:absolute;transform:translate(-50%,calc(-100% - 22px));z-index:4;pointer-events:none;white-space:nowrap;font:600 .82rem Jost,sans-serif;color:#1b1406;background:#f3c66b;padding:7px 12px;border-radius:999px;box-shadow:0 8px 24px -6px rgba(0,0,0,.7);animation:vltip 1.8s ease-in-out infinite}
+.vl-tip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#f3c66b}
+@keyframes vltip{50%{transform:translate(-50%,calc(-100% - 28px))}}
+@media (max-width:700px){.vl-tip{font-size:.72rem;padding:5px 10px}}
+
+.hero-quick{display:none}
+@media (max-width:700px){.hero-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.hero-quick button{font:500 .95rem Jost,sans-serif;color:var(--ink);background:rgba(17,29,48,.8);border:1px solid rgba(217,173,82,.45);border-radius:14px;padding:14px 6px;min-height:56px;cursor:pointer;line-height:1.15}.hero-quick button.on{background:var(--gold);color:#0b1220;border-color:var(--gold)}}
+@media (max-width:700px){.hero-scenes button{white-space:nowrap;font-size:.86rem;padding:9px 4px}}
 
 #fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .fx main,.fx footer,.fx .top{position:relative;z-index:1}.fx .top{position:sticky;z-index:20}
@@ -468,9 +487,9 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 @keyframes sheen{to{background-position:-300% 0}}
 .sol .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
 .sol-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.sol-list [data-s]{cursor:pointer;text-align:left;font:inherit;color:inherit;background:rgba(17,29,48,.6);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:8px;transition:background .3s,border-color .3s,transform .3s}
+.sol-list [data-s]{text-decoration:none;cursor:pointer;text-align:left;font:inherit;color:inherit;background:rgba(17,29,48,.6);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:8px;transition:background .3s,border-color .3s,transform .3s}
 .sol-list [data-s].act{background:linear-gradient(160deg,rgba(217,173,82,.22),rgba(17,29,48,.7));border-color:rgba(217,173,82,.6);transform:translateY(-3px)}
-.sol-list b{font:500 1.1rem Jost,sans-serif;color:var(--ink)}.sol-more{font:500 .85rem Jost,sans-serif;color:var(--gold);text-decoration:none;justify-self:start;opacity:0;transition:opacity .3s}.sol-list [data-s].act .sol-more,.sol-list [data-s]:focus-within .sol-more{opacity:1}@media (max-width:700px){.sol-more{opacity:1}}.sol-list span{color:var(--muted);font-size:.95rem}
+.sol-list b{font:500 1.1rem Jost,sans-serif;color:var(--ink)}.sol-more{font-style:normal;font:500 .85rem Jost,sans-serif;color:var(--gold);text-decoration:none;justify-self:start;opacity:0;transition:opacity .3s}.sol-list [data-s].act .sol-more,.sol-list [data-s]:focus-within .sol-more{opacity:1}@media (max-width:700px){.sol-more{opacity:1}}.sol-list span{color:var(--muted);font-size:.95rem}
 .clock{font:500 .8rem "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.08em}
 .glow-beam{position:absolute;width:900px;height:900px;left:-300px;top:-400px;background:radial-gradient(closest-side,rgba(66,92,122,.45),transparent);filter:blur(40px);pointer-events:none;z-index:0}
 @media (max-width:960px){.sol .wrap{grid-template-columns:1fr}.sol-list{grid-template-columns:1fr}}
@@ -497,8 +516,9 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 .sub ol.day li::before{content:"";position:absolute;left:-5px;top:22px;width:9px;height:9px;border-radius:50%;background:#f3c66b;box-shadow:0 0 12px #f3c66b}
 .sub ol.day time{font:500 .95rem "IBM Plex Mono",monospace;color:#f3c66b}.sub ol.day p{color:var(--text)}
 .sub ul{color:var(--text)}.sub li{margin:2px 0}
+.more-ex{margin-top:14px}.more-ex>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;border:1px solid rgba(217,173,82,.45);color:#f3c66b;font:500 .98rem Jost,sans-serif}.more-ex>summary::-webkit-details-marker{display:none}.more-ex>summary::after{content:"+";font-size:1.2rem;line-height:1}.more-ex[open]>summary::after{content:"−"}.more-ex>.lined{margin-top:14px}
 .check{background:rgba(243,198,107,.14);border:1px dashed rgba(243,198,107,.6);color:#f3d38a;border-radius:6px;padding:1px 6px;font-size:.85em}
-.warranty{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,rgba(217,173,82,.16),rgba(17,29,48,.6));border:1px solid rgba(217,173,82,.35);border-radius:24px;padding:36px 40px!important;max-width:1140px}
+.warranty{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,rgba(217,173,82,.16),rgba(17,29,48,.6));border:1px solid rgba(217,173,82,.35);border-radius:24px;padding:36px 40px!important;max-width:1600px}
 .warranty strong{font:300 clamp(2.4rem,6vw,4rem)/1 Jost,sans-serif;color:#f3c66b;display:grid}.warranty strong small{font:500 .8rem "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
 .warranty p{color:var(--text);font-size:1.05rem}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s}
@@ -532,11 +552,11 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 .dash{margin:0;display:grid;gap:10px}.dash .glass{border-radius:22px;padding:10px;background:linear-gradient(160deg,rgba(217,173,82,.25),rgba(17,29,48,.7));border:1px solid rgba(217,173,82,.3);box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 0 80px -30px rgba(217,173,82,.55);transition:transform .4s}
 .dash img{display:block;width:100%;height:auto;border-radius:14px}
 .dash figcaption,.dphone figcaption,.plan figcaption{font:500 .72rem "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
-.hero-dash .glass{transform:perspective(1400px) rotateY(-9deg) rotateX(3deg)}.hero-dash:hover .glass{transform:perspective(1400px) rotateY(-3deg)}
-.dash.wide{margin:40px auto 0;max-width:1140px;padding:0 20px}
+.hero-dash .glass{transform:perspective(1400px) rotateY(-9deg) rotateX(3deg)}.hero-dash:hover .glass{transform:perspective(1400px) rotateY(-3deg)}.rd-fig .glass,.rd-fig:hover .glass{transform:none}
+.dash.wide{margin:40px auto 0;max-width:1600px;padding:0 20px}
 .dphone{margin:0;display:grid;gap:10px;justify-items:center}.pframe{width:min(300px,80vw);border-radius:42px;padding:10px;background:#05070d;border:1px solid rgba(190,205,228,.2);box-shadow:0 40px 100px -40px rgba(0,0,0,.9),0 0 70px -25px rgba(217,173,82,.5)}
 .pframe img{display:block;width:100%;border-radius:32px}
-.gal{padding-bottom:40px!important}.gal-ctl{display:flex;align-items:center;gap:8px;max-width:1180px;margin:0 auto;padding:0 20px}.gal-ar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(17,29,48,.8);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}.gal-ar:hover{border-color:#f3c66b}.gal-hint{color:var(--muted);font-size:.9rem;margin-left:8px}.gal .slide .glass{cursor:zoom-in}.gal-lb{position:fixed;inset:0;z-index:90;background:rgba(5,9,16,.94);display:grid;place-items:center;padding:24px;gap:10px;grid-template-rows:1fr auto}.gal-lb[hidden]{display:none}.gal-lb img{max-width:min(1400px,96vw);max-height:84vh;border-radius:14px;box-shadow:0 40px 100px -30px #000}.gal-lb figcaption{color:var(--muted);font:500 .8rem 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.gal-x{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(17,29,48,.8);color:var(--ink);font-size:1.6rem;cursor:pointer}.gal-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc((100vw - 1180px)/2)) 30px;scrollbar-width:thin}
+.gal{padding-bottom:40px!important}.gal-ctl{display:flex;align-items:center;gap:8px;max-width:1640px;margin:0 auto;padding:0 max(20px,3vw)}.gal-ar{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(17,29,48,.8);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}.gal-ar:hover{border-color:#f3c66b}.gal-hint{color:var(--muted);font-size:.9rem;margin-left:8px}.gal .slide .glass{cursor:zoom-in}.gal-lb{position:fixed;inset:0;z-index:90;background:rgba(5,9,16,.94);display:grid;place-items:center;padding:24px;gap:10px;grid-template-rows:1fr auto}.gal-lb[hidden]{display:none}.gal-lb img{max-width:min(1400px,96vw);max-height:84vh;border-radius:14px;box-shadow:0 40px 100px -30px #000}.gal-lb figcaption{color:var(--muted);font:500 .8rem 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.gal-x{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(17,29,48,.8);color:var(--ink);font-size:1.6rem;cursor:pointer}.gal-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc((100vw - 1180px)/2)) 30px;scrollbar-width:thin}
 .gal-row .slide{flex:0 0 min(720px,86vw);scroll-snap-align:center}
 .dplan{margin:0}.dplan svg{width:100%;height:auto;background:rgba(14,24,40,.6);border:1px solid var(--line);border-radius:20px;padding:10px}
 .legal .wrap{max-width:820px}.legal h2{font-size:1.4rem;margin:28px 0 8px}.legal p,.legal li{color:var(--muted)}
@@ -547,16 +567,78 @@ footer .big{font:500 clamp(6rem,22vw,16rem)/0.8 Jost,sans-serif;letter-spacing:.
 .info.one{grid-template-columns:1fr}.info p{color:var(--muted);margin:0;font-size:.97rem}.info p a{color:#f3c66b}
 @media (max-width:960px){.pgh .wrap,.sub .split,.upit-grid{grid-template-columns:1fr;gap:36px}.sub .lined,.sub .lined.three,.roles,.steps,.info{grid-template-columns:1fr}
  .warranty{grid-template-columns:1fr;gap:16px;padding:26px!important}.process article{grid-template-columns:1fr;gap:6px}.pgh{padding:48px 0 24px}.pgh .shape-space{min-height:280px}.form .row{grid-template-columns:1fr}.hero-dash .glass{transform:none}}
-</style><script src="three.min.js"></script><script>(function(){var q=(location.search.match(/[?&]tema=(\w+)/)||[])[1],t;try{t=q||localStorage.getItem('fielTema');}catch(e){t=q;}if(t!=='svijetla'&&t!=='mjesano')t='tamna';document.documentElement.setAttribute('data-tema',t);
+</style><script src="three.min.js"></script><script>(function(){var q=(location.search.match(/[?&]tema=(\w+)/)||[])[1],t;try{t=q||localStorage.getItem('fielTema');}catch(e){t=q;}t='mjesano';document.documentElement.setAttribute('data-tema',t);
 var DARK='.demo-sec,.contact,.upit,.sol,.gal';
 function apply(t){document.documentElement.setAttribute('data-tema',t);try{localStorage.setItem('fielTema',t);}catch(e){}
  [].forEach.call(document.querySelectorAll('main section, body > section'),function(s){s.classList.toggle('lt',t==='mjesano'&&!s.matches(DARK));});
  [].forEach.call(document.querySelectorAll('img.logo-img'),function(i){i.src=t==='svijetla'?'fiel-logo-svijetla.svg':'fiel-logo.svg';});
  [].forEach.call(document.querySelectorAll('.tema-sw button'),function(b){b.classList.toggle('on',b.dataset.t===t);});}
 window.fielTema=apply;
-document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.className='tema-sw';d.setAttribute('role','group');d.setAttribute('aria-label','Tema stranice');
- d.innerHTML='<span>Tema</span><button data-t="tamna">Tamna</button><button data-t="svijetla">Svijetla</button><button data-t="mjesano">Mješovita</button>';
- d.addEventListener('click',function(e){var b=e.target.closest('button');if(b)apply(b.dataset.t);});document.body.appendChild(d);apply(document.documentElement.getAttribute('data-tema'));});})();</script></head><body class="dark fx"><canvas id="fx" aria-hidden="true"></canvas><header class="top"><div class="wrap"><a href="varijanta-3.html"><img class="logo logo-img" src="fiel-logo.svg" alt="Fiel Node d.o.o. – početna" width="1222" height="600"></a><button class="menu-b" type="button" aria-label="Izbornik" aria-expanded="false"><i></i><i></i><i></i></button><nav><div class="dd cur"><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Rješenja <i>▾</i></button><div class="dd-m" role="menu"><a href="pametna-kuca.html" aria-current="page"><b>Pametna kuća</b><span>Rasvjeta, rolete, grijanje i scene. Radi u kući, bez pretplate.</span></a><a href="video-nadzor-i-portafoni.html"><b>Video nadzor i portafoni</b><span>Kamere za kuće, zgrade i firme, portafon s pozivom na mobitel.</span></a><a href="alarmni-sustav.html"><b>Alarmni sustav Ajax</b><span>Bežični alarm bez štemanja, obavijesti na mobitel.</span></a><a href="mrezna-oprema.html"><b>Mrežna oprema Ubiquiti</b><span>Wi-Fi za cijeli objekt, odvojene mreže za kamere i goste.</span></a></div></div><a href="za-investitore.html">Za investitore</a><a href="kako-radimo.html">Kako radimo</a><a href="privatnost.html">Privatnost</a><a href="blog.html">Blog</a><a href="o-nama.html">O nama</a></nav><a class="cta" href="kontakt.html">Besplatan dolazak <i>↗</i></a></div></header><main class="sub"><div class="pgh" data-shape="dust" data-x="2.6" data-mshape="dust"><div class="glow-beam" aria-hidden="true"></div><div class="wrap"><div><span class="label">Pametna kuća</span><h1>Pametna kuća za novogradnju i postojeće <em>kuće</em></h1><p class="lead">Rasvjetom, roletama, grijanjem, alarmom i kamerama upravljate sa zidnog zaslona ili mobitela. Većinu stvari sustav radi sam, prema pravilima koja zajedno dogovorimo.</p><div class="row"><a class="btn gold" href="kontakt.html">Dogovorite besplatan dolazak</a><a class="btn" href="tel:+38598802490">+385 98 802 490</a></div></div><figure class="dash hero-dash up"><div class="glass"><img src="dash/tab-kuca3d.jpg" alt="Zidni zaslon s 3D tlocrtom kuće, vremenom, alarmom i stanjem kuće" loading="lazy"></div><figcaption>Zidni zaslon · početna s 3D tlocrtom</figcaption></figure></div></div><section data-shape="lamp" data-x="-2.6" data-mshape="dust">
+document.addEventListener('DOMContentLoaded',function(){apply('mjesano');});})();</script></head><body class="dark fx"><canvas id="fx" aria-hidden="true"></canvas><header class="top"><div class="wrap"><a href="varijanta-3.html"><img class="logo logo-img" src="fiel-logo.svg" alt="Fiel Node d.o.o. – početna" width="1222" height="600"></a><button class="menu-b" type="button" aria-label="Izbornik" aria-expanded="false"><i></i><i></i><i></i></button><nav><a href="varijanta-3.html">Početna</a><a href="pametna-kuca.html" aria-current="page" title="Pametna kuća">Pametna kuća</a><a href="video-nadzor-i-portafoni.html" title="Video nadzor i portafoni">Video nadzor</a><a href="alarmni-sustav.html" title="Alarmni sustav Ajax">Alarm Ajax</a><a href="mrezna-oprema.html" title="Mrežna oprema Ubiquiti">Mreža</a><a href="za-investitore.html">Za investitore</a><a href="kako-radimo.html">Kako radimo</a><a href="privatnost.html">Privatnost</a><a href="blog.html">Blog</a><a href="o-nama.html">O nama</a></nav><a class="cta" href="kontakt.html">Besplatan dolazak <i>↗</i></a></div></header><main class="sub"><div class="pgh" data-shape="dust" data-x="2.6" data-mshape="dust"><div class="glow-beam" aria-hidden="true"></div><div class="wrap"><div><span class="label">Pametna kuća</span><h1>Pametna kuća za novogradnju i postojeće <em>kuće</em></h1><p class="lead">Rasvjetom, roletama, grijanjem, alarmom i kamerama upravljate sa zidnog zaslona ili mobitela. Većinu stvari sustav radi sam, prema pravilima koja zajedno dogovorimo.</p><div class="row"><a class="btn gold" href="kontakt.html">Dogovorite besplatan dolazak</a><a class="btn" href="tel:+38598802490">+385 98 802 490</a></div></div><figure class="dash hero-dash rd-fig up"><div class="glass"><style>#rasvjeta-demo{--r-card:rgba(255,255,255,.05);--r-line:rgba(255,255,255,.09);--r-m:rgba(238,240,255,.6);--r-acc:#f59e0b;border-radius:16px;padding:14px;background:radial-gradient(120% 90% at 0 0,#262a5a 0,#11132a 55%,#0b0d1d 100%);color:#eef0ff;font:400 13px/1.3 "Source Sans 3",system-ui,sans-serif;text-align:left}
+#rasvjeta-demo button{font:inherit;color:inherit;cursor:pointer}
+#rasvjeta-demo svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rd-top{display:flex;align-items:center;margin-bottom:10px}.rd-ti{display:flex;align-items:center;gap:8px}.rd-ti svg{color:#f87171;width:18px;height:18px}.rd-ti b{font:600 1.1rem Jost,sans-serif}.rd-ti small{color:var(--r-m);padding-left:8px;border-left:1px solid var(--r-line)}
+.rd-bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.rd-tabs{display:flex;gap:6px}.rd-tabs button,.rd-alloff{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1px solid var(--r-line);background:var(--r-card);font-weight:600!important;font-size:.78rem!important}
+.rd-tabs button em{font-style:normal;font-size:.66rem;padding:0 6px;border-radius:99px;background:rgba(255,255,255,.12)}
+.rd-tabs button.on{background:linear-gradient(135deg,#6d5df6,#8b7cf6);border-color:transparent}
+.rd-alloff:hover,.rd-tabs button:hover{background:rgba(255,255,255,.12)}
+.rd-cols2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rd-card{background:var(--r-card);border:1px solid var(--r-line);border-radius:12px;padding:4px 10px}
+.rd-l{display:flex;align-items:center;gap:8px;min-height:36px;border-top:1px solid var(--r-line)}.rd-card>.rd-l:first-child{border-top:0}
+.rd-l b{flex:1;font-weight:600;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rd-ic{color:rgba(238,240,255,.45);display:flex}
+.rd-pc{font-size:.72rem;color:var(--r-m)}
+.rd-db,.rd-cb{width:28px;height:24px;border-radius:7px;border:0;display:grid;place-items:center;background:rgba(255,255,255,.14)}.rd-cb svg{color:#fff;filter:drop-shadow(0 0 2px #000)}
+.rd-sw{width:36px;height:20px;border-radius:99px;border:0;background:rgba(255,255,255,.2);position:relative;flex:none;transition:background .2s}
+.rd-sw i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}.rd-sw.on{background:var(--r-acc)}.rd-sw.on i{left:18px}
+.rd-pk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px;margin:2px 0 6px;border-radius:10px;background:rgba(255,255,255,.08)}
+.rd-pk label{display:flex;align-items:center;gap:8px;font-size:.74rem;color:var(--r-m);flex:1;min-width:160px}.rd-pk input{flex:1;min-width:0;accent-color:var(--r-acc)}.rd-pk label span{color:#fff;min-width:38px;white-space:nowrap}.rd-x{flex:none}
+.rd-cols{display:flex;gap:5px;flex-wrap:wrap}.rd-cols button{width:22px;height:22px;border-radius:50%;border:2px solid transparent}.rd-cols button.sel{border-color:#fff}
+.rd-x{margin-left:auto;padding:4px 12px;border-radius:99px;border:0;background:rgba(255,255,255,.14);font-size:.74rem!important}
+.rd-sc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.rd-sc button{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 6px;border-radius:12px;border:1px solid var(--r-line);background:var(--r-card);font-weight:600!important;font-size:.8rem!important}
+.rd-sc button:hover{background:rgba(255,255,255,.12)}.rd-sc button.on{background:rgba(245,158,11,.22);border-color:var(--r-acc)}
+@media (max-width:760px){#rasvjeta-demo{padding:10px}.rd-cols2{grid-template-columns:1fr}.rd-sc{grid-template-columns:1fr 1fr}.rd-tabs button{padding:6px 9px}}
+</style><div id="rasvjeta-demo" aria-label="Primjer zaslona rasvjete, može se koristiti"></div><script>/* Interaktivni primjer zaslona rasvjete (samo u pregledniku, ništa se ne sprema) */
+(function(){
+var el=document.getElementById('rasvjeta-demo');if(!el)return;
+/* [ime, dim(true/false), boja(true/false), upaljeno, %, boja] */
+var F={p:{n:'Prizemlje',L:[['Strop dnevni',1,0,1,60],['Strop blagovaonica',1,0,1,80],['Skrivena rasvjeta',0,0,1],['Reflektori dnevni',1,0,1,50],['Strop u boji',1,1,0,70,'#8b7cf6'],['TV traka',1,1,1,5,'#f59e0b'],['Kuhinja',0,0,1],['Traka kuhinja',1,1,1,100,'#fde68a'],['Otok kuhinja',1,0,0,70],['Hodnik',0,0,0],['Traka ormar',1,1,1,100,'#fde68a'],['Kupaonica',0,0,0],['Ostava',0,0,0]]},
+ k:{n:'Kat',L:[['Spavaća soba',1,0,0,40],['Noćna lampa',1,1,0,20,'#fbbf24'],['Dječja soba',1,1,1,70,'#93c5fd'],['Ured',1,0,1,90],['Hodnik kat',0,0,1],['Kupaonica kat',1,0,0,100],['Ogledalo',0,0,0],['Garderoba',0,0,0]]},
+ v:{n:'Vanjska',L:[['Ulaz',0,0,1],['Fasada',1,0,1,60],['Stupići prilaz',0,0,1],['Terasa',1,0,0,80],['Bazen',1,1,1,100,'#22d3ee'],['Vrt',0,0,0],['Kapija',0,0,1]]}};
+var fl='p',pick=null,scene='',COLS=['#fde68a','#fbbf24','#f59e0b','#f87171','#f472b6','#8b7cf6','#93c5fd','#22d3ee','#4ade80'];
+var IC={p:'M3 11l9-7 9 7v9h-6v-6H9v6H3z',k:'M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5',v:'M12 3v3M5 6l2 2M19 6l-2 2M7 14a5 5 0 0110 0zM3 18h18',b:'M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z',sun:'M12 7a5 5 0 100 10 5 5 0 000-10zM12 1v2M12 21v2M4 4l1.5 1.5M18.5 18.5L20 20M1 12h2M21 12h2M4 20l1.5-1.5M18.5 5.5L20 4',pal:'M12 3a9 9 0 100 18c1 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 005-5c0-4.4-4-7.8-9-7.8z',tv:'M3 6h18v11H3zM8 21h8',film:'M4 4h16v16H4zM8 4v16M16 4v16M4 9h4M16 9h4M4 15h4M16 15h4',max:'M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3',hrt:'M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z',off:'M12 3v8M6.4 6.4a8 8 0 1011.2 0'};
+function I(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IC[k]+'"/></svg>';}
+function cnt(f){return F[f].L.filter(function(l){return l[3];}).length;}
+function row(l,i){var id=fl+':'+i,on=l[3],c=l[5]||'#f3c66b';
+ var h='<div class="rd-l'+(on?' on':'')+'"><span class="rd-ic" style="'+(on?'color:'+c+';filter:drop-shadow(0 0 6px '+c+')':'')+'">'+I('b')+'</span><b>'+l[0]+'</b>'+(l[1]&&on?'<span class="rd-pc">'+l[4]+' %</span>':'')+
+  (l[2]?'<button class="rd-cb" data-pick="'+id+':c" aria-label="Boja" style="background:conic-gradient(#f87171,#fbbf24,#4ade80,#22d3ee,#8b7cf6,#f472b6,#f87171)">'+I('pal')+'</button>':l[1]?'<button class="rd-db" data-pick="'+id+':d" aria-label="Jačina">'+I('sun')+'</button>':'')+
+  '<button class="rd-sw'+(on?' on':'')+'" data-tog="'+id+'" role="switch" aria-checked="'+(on?'true':'false')+'" aria-label="'+l[0]+'"><i></i></button></div>';
+ if(pick&&pick.indexOf(id+':')===0){h+='<div class="rd-pk">'+(l[1]?'<label>Jačina<input type="range" min="1" max="100" value="'+l[4]+'" data-dim="'+id+'"><span>'+l[4]+' %</span></label>':'')+
+  (pick.slice(-1)==='c'?'<div class="rd-cols">'+COLS.map(function(x){return '<button data-col="'+id+':'+x+'" style="background:'+x+'" class="'+(l[5]===x?'sel':'')+'" aria-label="Boja"></button>';}).join('')+'</div>':'')+'<button class="rd-x" data-pick="x">Gotovo</button></div>';}
+ return h;}
+function render(){var L=F[fl].L,half=Math.ceil(L.length/2),n=cnt(fl),act=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.dim;
+ el.innerHTML='<div class="rd-top"><span class="rd-ti">'+I('b')+'<b>Rasvjeta</b><small>'+n+' upaljeno · '+F[fl].n.toLowerCase()+'</small></span></div>'+
+ '<div class="rd-bar"><div class="rd-tabs">'+['p','k','v'].map(function(f){return '<button data-fl="'+f+'" class="'+(fl===f?'on':'')+'">'+I(f)+F[f].n+'<em>'+cnt(f)+'</em></button>';}).join('')+'</div>'+
+ '<button class="rd-alloff" data-all="'+fl+'">'+I('off')+(n?'Ugasi ':'Upali ')+F[fl].n.toLowerCase()+'</button></div>'+
+ '<div class="rd-cols2"><div class="rd-card">'+L.slice(0,half).map(row).join('')+'</div><div class="rd-card">'+L.slice(half).map(function(l,i){return row(l,i+half);}).join('')+'</div></div>'+
+ '<div class="rd-sc">'+[['tv','Gledanje TV-a','tv'],['film','Film','film'],['max','Maksimalno','max'],['rom','Romantika','hrt']].map(function(s){return '<button data-sc="'+s[0]+'" class="'+(scene===s[0]?'on':'')+'">'+I(s[2])+s[1]+'</button>';}).join('')+'</div>';
+ if(act){var r=el.querySelector('[data-dim="'+act+'"]');if(r)r.focus();}}
+function L(id){var q=id.split(':');return F[q[0]].L[+q[1]];}
+var SC={tv:{on:['Strop dnevni:20','TV traka:30:#8b7cf6','Skrivena rasvjeta']},film:{on:['TV traka:10:#8b7cf6']},max:{all:1},rom:{on:['Strop u boji:25:#f472b6','Skrivena rasvjeta','TV traka:15:#f87171','Reflektori dnevni:15']}};
+function scn(k){scene=scene===k?'':k;var P=F.p.L;if(!scene){render();return;}var s=SC[k];
+ P.forEach(function(l){l[3]=s.all?1:0;if(s.all&&l[1])l[4]=100;});
+ (s.on||[]).forEach(function(d){var q=d.split(':');P.forEach(function(l){if(l[0]===q[0]){l[3]=1;if(q[1])l[4]=+q[1];if(q[2])l[5]=q[2];}});});fl='p';render();}
+el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ if(d.fl){fl=d.fl;pick=null;}
+ else if(d.tog){var l=L(d.tog);l[3]=l[3]?0:1;scene='';}
+ else if(d.all){var f=d.all,on=cnt(f)>0;F[f].L.forEach(function(l){l[3]=on?0:1;});scene='';pick=null;}
+ else if(d.pick){pick=(d.pick==='x'||pick===d.pick)?null:d.pick;if(pick){var l2=L(pick);l2[3]=1;}}
+ else if(d.col){var q=d.col.split(':'),l3=L(q[0]+':'+q[1]);l3[5]=q[2];l3[3]=1;scene='';}
+ else if(d.sc){scn(d.sc);return;}
+ render();});
+el.addEventListener('input',function(e){var d=e.target.dataset;if(!d.dim)return;var l=L(d.dim);l[4]=+e.target.value;l[3]=1;scene='';
+ var sp=e.target.nextElementSibling;if(sp)sp.textContent=l[4]+' %';var row=e.target.closest('.rd-pk').previousElementSibling,pc=row&&row.querySelector('.rd-pc');if(pc)pc.textContent=l[4]+' %';});
+render();})();
+</script></div><figcaption>Isprobajte: palite svjetla, mijenjajte jačinu, boju i scene</figcaption></figure></div></div><section data-shape="lamp" data-x="-2.6" data-mshape="dust">
   <div class="wrap">
     <div class="head"><h2>Što sustav radi</h2></div>
     <div class="lined up three">
@@ -573,13 +655,134 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
   </div>
 </section>
 
-<section data-shape="blind" data-x="-2.6" data-mshape="dust">
+<section id="grijanje-raspored" data-shape="blind" data-x="-2.6" data-mshape="dust">
+  <div class="wrap">
+    <div class="head"><span class="label">Grijanje</span><h2>Raspored grijanja po prostorijama</h2><p>Svaka prostorija ima svoj raspored i ciljnu temperaturu. Kad otvorite prozor, grijanje u toj sobi stoji dok ga ne zatvorite.</p></div>
+    <figure class="dash wide up"><div class="glass"><style>#grijanje-demo{position:relative;--g-bg:#11132a;--g-card:rgba(255,255,255,.055);--g-line:rgba(255,255,255,.1);--g-t:#eef0ff;--g-m:rgba(238,240,255,.6);--g-acc:#8b7cf6;border-radius:16px;padding:18px;background:radial-gradient(120% 90% at 0 0,#262a5a 0,#11132a 55%,#0b0d1d 100%);color:var(--g-t);font:400 14px/1.35 "Source Sans 3",system-ui,sans-serif;text-align:left}
+#grijanje-demo button{font:inherit;color:inherit;cursor:pointer}
+.gd-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.gd-top b{font:500 1.35rem Jost,sans-serif}.gd-top span{color:var(--g-m)}
+.gd-ok{display:flex;justify-content:space-between;gap:10px;width:100%;padding:10px 14px;border-radius:12px;border:1px solid rgba(74,222,128,.4);background:rgba(34,197,94,.12);text-align:left;margin-bottom:12px}
+.gd-ok small{color:var(--g-m);white-space:nowrap}.gd-ok.bad{border-color:rgba(248,113,113,.5);background:rgba(239,68,68,.14)}
+.gd-main{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;align-items:start}.gd-col{display:grid;gap:12px}
+.gd-card{background:var(--g-card);border:1px solid var(--g-line);border-radius:14px;padding:12px 14px}
+.gd-h{display:flex;justify-content:space-between;align-items:baseline;font:500 1rem Jost,sans-serif;margin-bottom:8px;gap:10px}.gd-h small{font:400 .8rem "Source Sans 3",sans-serif;color:var(--g-acc)}
+.gd-hrs{display:flex;justify-content:space-between;margin-bottom:4px;font:400 .68rem "IBM Plex Mono",monospace;color:var(--g-m)}.gd-hrs i{font-style:normal}
+.gd-row{padding:8px 0;border-top:1px solid var(--g-line)}.gd-row.off .gd-bar{filter:grayscale(1) brightness(.6)}
+.gd-rh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.gd-rh b{font-weight:600}.gd-rh span{flex:1;text-align:right;font-size:.76rem;color:var(--g-m)}
+.gd-sw{width:42px;height:24px;border-radius:99px;border:0;background:rgba(255,255,255,.18);position:relative;flex:none;transition:background .2s}
+.gd-sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}.gd-sw.on{background:var(--g-acc)}.gd-sw.on i{left:21px}
+.gd-bar{position:relative;display:flex;height:32px;border-radius:8px;overflow:hidden;gap:1px}
+.gd-seg{border:0;min-width:0;padding:0;color:#10131f!important;font-weight:600!important;font-size:.8rem!important;opacity:.85;transition:opacity .15s,box-shadow .15s}
+.gd-seg:hover{opacity:1}.gd-seg.sel{opacity:1;box-shadow:inset 0 0 0 2px #fff}
+.gd-bar u{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #fff;pointer-events:none}
+.gd-ed{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.08)}
+.gd-g{display:flex;align-items:center;gap:6px}.gd-g small{color:var(--g-m);font-size:.72rem}.gd-g b{min-width:54px;text-align:center;font-size:.85rem}
+.gd-g button,.gd-pm button{width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.14);font-size:1rem}
+.gd-g button:hover,.gd-pm button:hover{background:rgba(255,255,255,.28)}.gd-g button:disabled{opacity:.3;cursor:default}
+.gd-g button.txt{width:auto;border-radius:99px;padding:0 12px;font-size:.78rem}.gd-x{margin-left:auto}
+.gd-hint{display:block;margin-top:8px;font-size:.74rem;color:var(--g-m)}
+.gd-tt{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--g-line)}.gd-tt span{flex:1;display:grid}.gd-tt small{font-size:.72rem;color:var(--g-m)}
+.gd-tt b{font-weight:600;white-space:nowrap}.gd-tt.off b{color:var(--g-m)}.gd-pm{display:flex;gap:4px}
+.gd-all{width:100%;padding:11px;border-radius:12px;border:1px solid var(--g-line);background:rgba(255,255,255,.08);font-weight:600!important}
+.gd-all:hover{background:rgba(255,255,255,.15)}.gd-all.on{background:var(--g-acc);border-color:var(--g-acc)}
+.gd-name{background:none;border:0;padding:0;font-weight:600!important;text-align:left;text-decoration:underline dotted rgba(238,240,255,.4);text-underline-offset:3px}.gd-name:hover{color:#f3c66b!important}
+.gd-gr{position:absolute;inset:0;z-index:5;display:grid;place-items:start center;padding:18px;border-radius:inherit;background:rgba(8,9,22,.72);backdrop-filter:blur(6px)}
+.gd-grc{position:sticky;top:96px;margin-top:40px;width:min(720px,100%);background:#171a38;border:1px solid var(--g-line);border-radius:16px;padding:16px 18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.gd-gx{background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:5px 12px;font-size:.78rem!important}
+.gd-grn{display:flex;align-items:baseline;gap:10px;margin:2px 0 8px}.gd-grn b{font:500 1.6rem Jost,sans-serif}.gd-grn span{color:var(--g-m);font-size:.8rem}
+.fg-svg{display:block;width:100%;height:auto}.fg-svg text{font:400 10px "IBM Plex Mono",monospace;fill:rgba(238,240,255,.5)}
+.fg-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:6px;font-size:.74rem;color:var(--g-m)}.fg-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}.fg-leg i.d{background:repeating-linear-gradient(90deg,#8b7cf6 0 4px,transparent 4px 7px)}
+@media (max-width:760px){#grijanje-demo{padding:12px}.gd-main{grid-template-columns:1fr}.gd-ok{flex-direction:column}.gd-x{margin-left:0}}
+</style><div id="grijanje-demo" aria-label="Primjer rasporeda grijanja, može se mijenjati"></div><script>/* Graf temperature prostorije za zadnja 24 h (izmišljeni, uvjerljivi podaci).
+   S = raspored [[od,do,temp],...], cur = trenutna izmjerena, seed = broj za šum, on = grijanje uključeno */
+function fielGraf(S,cur,seed,on){
+ var now=new Date(),nh=now.getHours()+now.getMinutes()/60,N=96,W=600,H=190,pl=34,pr=10,pt=10,pb=24;
+ function tAt(h){h=((h%24)+24)%24;for(var i=0;i<S.length;i++)if(h>=S[i][0]&&h<S[i][1])return S[i][2];return S[S.length-1][2];}
+ function rnd(i){var x=Math.sin(i*12.9898+seed*78.233)*43758.5453;return x-Math.floor(x);}
+ var tg=[],ms=[],m=tAt(nh-24)-0.4;
+ for(var i=0;i<=N;i++){var h=nh-24+i/4,t=tAt(h);tg.push(t);
+  m+=(t-m)*(t>m?0.16:0.07)+(rnd(i)-.5)*0.08;ms.push(m);}
+ var off=cur-ms[N];for(i=0;i<=N;i++)ms[i]+=off*i/N;
+ var all=tg.concat(ms),lo=Math.floor(Math.min.apply(0,all)*2)/2-0.5,hi=Math.ceil(Math.max.apply(0,all)*2)/2+0.5;
+ var X=function(i){return pl+(W-pl-pr)*i/N;},Y=function(v){return pt+(H-pt-pb)*(hi-v)/(hi-lo);};
+ var g='',st=(hi-lo)>4?1:0.5;for(var v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.08)"/><text x="'+(pl-6)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+String(v).replace('.',',')+'°</text>';
+ for(i=0;i<=N;i+=24){var hr=Math.round(((nh-24+i/4)%24+24)%24*4)/4;g+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle">'+(i===N?'sada':('0'+Math.floor(hr)).slice(-2)+':'+('0'+Math.round((hr%1)*60)).slice(-2))+'</text>';}
+ var pt2='',pm='';for(i=0;i<=N;i++){pt2+=(i?'H':'M')+X(i).toFixed(1)+(i?'':','+Y(tg[0]).toFixed(1));if(i<N&&tg[i+1]!==tg[i])pt2+='V'+Y(tg[i+1]).toFixed(1);pm+=(i?'L':'M')+X(i).toFixed(1)+','+Y(ms[i]).toFixed(1);}
+ var area=pm+'L'+X(N)+','+(H-pb)+'L'+X(0)+','+(H-pb)+'Z';
+ var mn=Math.min.apply(0,ms),mx=Math.max.apply(0,ms);
+ return '<svg viewBox="0 0 '+W+' '+H+'" class="fg-svg" role="img" aria-label="Temperatura zadnja 24 sata"><defs><linearGradient id="fgA'+seed+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".35"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient></defs>'+g+
+  '<path d="'+area+'" fill="url(#fgA'+seed+')"/><path d="'+pt2+'" fill="none" stroke="#8b7cf6" stroke-width="2" stroke-dasharray="5 4"/><path d="'+pm+'" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="round"/><circle cx="'+X(N)+'" cy="'+Y(ms[N])+'" r="4" fill="#f59e0b"/></svg>'+
+  '<div class="fg-leg"><span><i style="background:#f59e0b"></i>Izmjereno</span><span><i class="d"></i>Cilj po rasporedu</span><span>Najniže '+mn.toFixed(1).replace('.',',')+' °C · najviše '+mx.toFixed(1).replace('.',',')+' °C</span></div>';
+}
+/* Interaktivni primjer rasporeda grijanja (samo u pregledniku, ništa se ne sprema) */
+(function(){
+var el=document.getElementById('grijanje-demo');if(!el)return;
+var R=[
+ {n:'Dnevni boravak',c:21.6,on:true,s:[[0,6,20],[6,22,21.5],[22,24,20]]},
+ {n:'Kuhinja',c:21.2,on:true,s:[[0,6,19.5],[6,21,21],[21,24,19.5]]},
+ {n:'Kupaonica',c:22.4,on:true,s:[[0,5,21],[5,8,23.5],[8,19,21],[19,22,23.5],[22,24,21]]},
+ {n:'Spavaća soba',c:20.1,on:true,s:[[0,6,19],[6,8,20.5],[8,21,19],[21,24,20]]},
+ {n:'Dječja soba',c:21.0,on:true,s:[[0,7,20.5],[7,14,19.5],[14,21,21.5],[21,24,20.5]]},
+ {n:'Ured',c:20.4,on:true,s:[[0,8,18],[8,17,21.5],[17,24,18]]}
+];
+var all=true,sel=null,winOpen=false,graph=null;
+function f(v){return (Math.round(v*10)/10).toFixed(1).replace('.0','').replace('.',',');}
+function hh(h){return ('0'+h).slice(-2)+':00';}
+function col(t){var x=Math.max(0,Math.min(1,(t-17)/8)),c=[[59,130,246],[52,168,140],[107,170,80],[214,170,60],[245,110,60]],i=Math.min(3,Math.floor(x*4)),u=x*4-i,a=c[i],b=c[i+1];return 'rgb('+a.map(function(v,j){return Math.round(v+(b[j]-v)*u);}).join(',')+')';}
+function now(){var d=new Date();return d.getHours()+d.getMinutes()/60;}
+function segAt(r,h){for(var i=0;i<r.s.length;i++)if(h>=r.s[i][0]&&h<r.s[i][1])return i;return r.s.length-1;}
+function tgt(r){return r.s[segAt(r,now())][2];}
+function act(r){return all&&r.on&&!winOpen;}
+function nxt(r){var i=segAt(r,now());return i+1<r.s.length?hh(r.s[i+1][0]):hh(0);}
+function render(){var h=now();
+ var rows=R.map(function(r,ri){var on=act(r);
+  var bar=r.s.map(function(s,si){var id=ri+':'+si;return '<button class="gd-seg'+(sel===id?' sel':'')+'" data-seg="'+id+'" style="flex:'+(s[1]-s[0])+';background:'+col(s[2])+'" title="'+hh(s[0])+' – '+hh(s[1])+'">'+((s[1]-s[0])>=2?f(s[2])+'°':'')+'</button>';}).join('');
+  var ed='';if(sel&&+sel.split(':')[0]===ri){var si=+sel.split(':')[1],s=r.s[si],L=r.s.length;
+   ed='<div class="gd-ed"><div class="gd-g"><small>Od</small><button data-t="a:-1"'+(si===0?' disabled':'')+'>−</button><b>'+hh(s[0])+'</b><button data-t="a:1"'+(si===0?' disabled':'')+'>+</button></div>'+
+   '<div class="gd-g"><small>Do</small><button data-t="b:-1"'+(si===L-1?' disabled':'')+'>−</button><b>'+hh(s[1])+'</b><button data-t="b:1"'+(si===L-1?' disabled':'')+'>+</button></div>'+
+   '<div class="gd-g"><small>Temperatura</small><button data-t="c:-0.5">−</button><b>'+f(s[2])+' °C</b><button data-t="c:0.5">+</button></div>'+
+   '<div class="gd-g gd-x"><button class="txt" data-t="split"'+((s[1]-s[0])<2?' disabled':'')+'>Podijeli</button><button class="txt" data-t="del"'+(L<2?' disabled':'')+'>Ukloni</button><button class="txt" data-t="x">Gotovo</button></div></div>';}
+  return '<div class="gd-row'+(on?'':' off')+'"><div class="gd-rh"><button class="gd-name" data-graph="'+ri+'" title="Prikaži graf temperature">'+r.n+'</button><span>'+(on?'Sljedeća promjena '+nxt(r):(winOpen?'Prozor otvoren':'Isključeno'))+'</span><button class="gd-sw'+(r.on?' on':'')+'" data-room="'+ri+'" role="switch" aria-checked="'+r.on+'" aria-label="Grijanje '+r.n+'"><i></i></button></div>'+
+   '<div class="gd-bar">'+bar+'<u style="left:'+(h/24*100)+'%"></u></div>'+ed+'</div>';}).join('');
+ var temps=R.map(function(r,ri){var on=act(r);return '<div class="gd-tt'+(on?'':' off')+'"><span><button class="gd-name" data-graph="'+ri+'" title="Prikaži graf temperature">'+r.n+'</button><small>'+(on?(r.c<tgt(r)-0.2?'grije · ':'')+'cilj '+f(tgt(r))+' °C':'isključeno')+'</small></span><b>'+f(r.c)+' °C</b><div class="gd-pm"><button data-sp="'+ri+':-0.5" aria-label="Snizi cilj">−</button><button data-sp="'+ri+':0.5" aria-label="Povisi cilj">+</button></div></div>';}).join('');
+ el.innerHTML='<div class="gd-top"><b>Grijanje</b><span>Vani 5,6 °C</span></div>'+
+  '<button class="gd-ok'+(winOpen?' bad':'')+'" data-win>'+(winOpen?'Otvoren prozor u dnevnom boravku: grijanje stoji dok se ne zatvori':'Svi prozori i vrata zatvoreni')+'<small>'+(winOpen?'Kliknite da zatvorite':'Kliknite da otvorite prozor')+'</small></button>'+
+  '<div class="gd-main"><div class="gd-card"><div class="gd-h">Raspored grijanja</div><div class="gd-hrs"><i>00</i><i>06</i><i>12</i><i>18</i><i>24</i></div>'+rows+
+  '<small class="gd-hint">'+(sel?'Pomaknite početak i kraj razdoblja, promijenite temperaturu ili podijelite razdoblje na dva.':'Kliknite razdoblje u rasporedu da ga promijenite.')+'</small></div>'+
+  '<div class="gd-col"><div class="gd-card"><div class="gd-h">Trenutne temperature</div>'+temps+'</div>'+
+  '<div class="gd-card"><div class="gd-h">Cijela kuća<small>'+(all?'Grijanje uključeno':'Grijanje isključeno')+'</small></div><button class="gd-all'+(all?'':' on')+'" data-all>'+(all?'Isključi grijanje':'Uključi grijanje')+'</button></div></div></div>'+
+  (graph!=null?(function(r){return '<div class="gd-gr" role="dialog" aria-label="Graf temperature"><div class="gd-grc"><div class="gd-h">'+r.n+' · zadnja 24 h<button class="gd-gx" data-gx>✕ Zatvori</button></div><div class="gd-grn"><b>'+f(r.c)+' °C</b><span>sada · cilj '+f(tgt(r))+' °C</span></div>'+fielGraf(r.s,r.c,graph+1,act(r))+'</div></div>';})(R[graph]):'');}
+el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var d=b.dataset;
+ if(d.gx!=null){graph=null;}
+ else if(d.graph!=null){graph=+d.graph;}
+ else if(d.seg){sel=sel===d.seg?null:d.seg;}
+ else if(d.room!=null){R[+d.room].on=!R[+d.room].on;}
+ else if(d.all!=null){all=!all;}
+ else if(d.win!=null){winOpen=!winOpen;}
+ else if(d.sp){var q=d.sp.split(':'),r=R[+q[0]],s=r.s[segAt(r,now())];s[2]=Math.max(16,Math.min(28,s[2]+ +q[1]));}
+ else if(d.t&&sel){var ri=+sel.split(':')[0],si=+sel.split(':')[1],r=R[ri],s=r.s[si],p=r.s[si-1],n=r.s[si+1];
+  if(d.t==='x')sel=null;
+  else if(d.t==='split'){var m=Math.round((s[0]+s[1])/2);r.s.splice(si+1,0,[m,s[1],s[2]]);s[1]=m;sel=ri+':'+(si+1);}
+  else if(d.t==='del'){if(p){p[1]=s[1];}else{n[0]=s[0];}r.s.splice(si,1);sel=null;}
+  else{var k=d.t.split(':'),v=+k[1];
+   if(k[0]==='c')s[2]=Math.max(16,Math.min(28,s[2]+v));
+   else if(k[0]==='a'&&p){var na=s[0]+v;if(na>p[0]&&na<s[1]){s[0]=na;p[1]=na;}}
+   else if(k[0]==='b'&&n){var nb=s[1]+v;if(nb>s[0]&&nb<n[1]){s[1]=nb;n[0]=nb;}}}}
+ render();});
+el.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('gd-gr')){graph=null;render();}});
+setInterval(function(){R.forEach(function(r){var g=act(r)?tgt(r):17.5;r.c+=(g-r.c)*0.06;});render();},2500);
+render();})();
+</script></div><figcaption>Isprobajte: kliknite razdoblje u rasporedu, uključite ili isključite sobu, promijenite ciljnu temperaturu</figcaption></figure>
+  </div>
+</section>
+
+<section data-shape="heat" data-x="-2.6" data-mshape="dust">
   <div class="wrap">
     <div class="head"><span class="label">Primjeri</span><h2>Kad se nešto dogodi, kuća zna što treba napraviti</h2><p>Pravila dogovaramo s vama, prema tome kako živite. Ovo su primjeri koje ljudi najčešće traže.</p></div>
     <div class="lined scen">
       <div><h3>Rasvjeta</h3><ul>
         <li><b>Kad</b> noću uđete u hodnik ili kupaonicu, svjetlo se pali prigušeno, da vas ne zaslijepi.</li>
-        <li><b>Kad</b> zadnja osoba izađe iz kuće, sva svjetla se gase.</li>
+        <li><b>Kad</b> na izlazu pritisnete tipku Odlazak, svjetla se gase i uključuje se alarm.</li>
         <li><b>Kad</b> pokrenete film, svjetla u dnevnom boravku se priguše, a rolete spuste.</li></ul></div>
       <div><h3>Grijanje i rolete</h3><ul>
         <li><b>Kad</b> otvorite prozor, grijanje u toj sobi se gasi dok ga ne zatvorite.</li>
@@ -601,23 +804,19 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
 <section class="gal" data-shape="dust"><div class="wrap"><div class="head"><span class="label">Stvarni zaslon</span><h2>Ovako izgleda <em>zidni zaslon</em> u kući</h2><p>Snimke zaslona iz kuće koju smo opremili. Imena ukućana i slike s kamera su skriveni.</p></div></div>
 <div class="gal-ctl"><button class="gal-ar" data-gal="-1" aria-label="Prethodna snimka">‹</button><button class="gal-ar" data-gal="1" aria-label="Sljedeća snimka">›</button><span class="gal-hint">Kliknite snimku za povećanje</span></div>
 <div class="gal-row" tabindex="0" aria-label="Snimke zaslona, pomaknite vodoravno"><figure class="dash slide up"><div class="glass"><img src="dash/tab-rasvjeta.jpg" alt="Zaslon rasvjete po prostorijama" loading="lazy"></div><figcaption>Rasvjeta po katovima i scene</figcaption></figure><figure class="dash slide up"><div class="glass"><img src="dash/tab-grijanje.jpg" alt="Zaslon rasporeda grijanja" loading="lazy"></div><figcaption>Raspored grijanja po prostorijama</figcaption></figure><figure class="dash slide up"><div class="glass"><img src="dash/tab-zaluzine.jpg" alt="Zaslon žaluzina" loading="lazy"></div><figcaption>Žaluzine i lamele</figcaption></figure><figure class="dash slide up"><div class="glass"><img src="dash/tab-navodnjavanje.jpg" alt="Zaslon navodnjavanja" loading="lazy"></div><figcaption>Navodnjavanje po zonama</figcaption></figure><figure class="dash slide up"><div class="glass"><img src="dash/tab-tv.jpg" alt="Zaslon TV daljinskog" loading="lazy"></div><figcaption>TV i glazba s istog zaslona</figcaption></figure></div><div class="gal-lb" hidden><button class="gal-x" aria-label="Zatvori">×</button><img alt=""><figcaption></figcaption></div></section>
-<section class="tinted" data-shape="heat" data-x="-2.6" data-mshape="dust">
+<section class="tinted" data-shape="lamp" data-x="-2.6" data-mshape="dust">
   <div class="wrap split">
     <div class="head"><span class="label">Običan dan</span><h2>Većinu posla sustav obavi sam</h2></div>
-    <ol class="day">
-      <li><time>7:00</time><p>Rolete se dižu, u kupaonici je toplo.</p></li>
-      <li><time>8:15</time><p>Izlazite iz stana. Jedan dodir na zaslonu kraj vrata: svjetla se gase, grijanje prelazi u štedni način, vrata se zaključavaju, alarm se uključuje.</p></li>
-      <li><time>14:00</time><p>S posla pogledate kamere na mobitelu: dvorište i ulaz su mirni.</p></li>
-      <li><time>17:30</time><p>S posla na mobitelu uključujete grijanje, da bude toplo kad stignete.</p></li>
-      <li><time>23:00</time><p>„Laku noć”: rolete dolje, svjetla ugašena, alarm u noćnom načinu.</p></li>
+    <div style="display:grid;gap:14px"><ol class="day">
+      <li><time>8:15</time><p>Izlazite iz kuće. Jedan dodir na zaslonu kraj vrata: svjetla se gase, grijanje prelazi u štedni način, vrata se zaključavaju, alarm se uključuje.</p></li>
     </ol>
-    <p style="grid-column:1/-1;margin-top:8px"><a class="btn" href="varijanta-3.html#demo-sekcija">Pogledajte ovaj dan u demu ↗</a></p>
+    <p><a class="btn" href="varijanta-3.html#demo-sekcija">Pogledajte cijeli dan u demu ↗</a></p></div>
   </div>
 </section>
 
-<section data-shape="lamp" data-x="-2.6" data-mshape="dust">
+<section data-shape="blind" data-x="-2.6" data-mshape="dust">
   <div class="wrap split">
-    <div style="display:grid;gap:28px;align-content:start"><div class="head" style="margin:0"><span class="label">Zašto lokalni sustav</span><h2>Lokalno, bez pretplate, bez zaključavanja uz proizvođača</h2></div><figure class="dphone up"><div class="pframe"><img src="dash/mob-zaluzine.jpg" alt="Aplikacija na mobitelu: žaluzine i zavjesa" loading="lazy"></div><figcaption>Mobitel · žaluzine i zavjesa</figcaption></figure></div>
+    <div style="display:grid;gap:28px;align-content:start"><div class="head" style="margin:0"><span class="label">Zašto lokalni sustav</span><h2>Lokalno, bez pretplate i bez vezanosti uz jednog proizvođača</h2></div><figure class="dphone up"><div class="pframe"><img src="dash/mob-zaluzine.jpg" alt="Aplikacija na mobitelu: žaluzine i zavjesa" loading="lazy"></div><figcaption>Mobitel · žaluzine i zavjesa</figcaption></figure></div>
     <div style="display:grid;gap:18px">
       <p>Ugrađujemo otvoreni sustav koji radi na malom računalu u vašem objektu, a ne na serveru proizvođača. Zato:</p>
       <ul style="margin:0;padding-left:20px;display:grid;gap:6px">
@@ -626,29 +825,29 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
         <li>možete koristiti opremu različitih proizvođača;</li>
         <li>podaci i snimke spremaju se u objektu.</li>
       </ul>
-      <p>Internet treba samo za upravljanje s puta i obavijesti na mobitel. Pristup izvana (s mobitela s puta) radimo preko zaštićene veze. <span class="check">Provjeriti: kako je riješen pristup izvana</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="tight" data-shape="blind" data-x="-2.6" data-mshape="dust">
-  <div class="wrap">
-    <div class="head"><span class="label">Što ako...</span><h2>Pitanja koja vrijedi postaviti prije ugradnje</h2><p>Pametna kuća traje dvadeset godina, a proizvođači i aplikacije se mijenjaju brže. Zato je važno što se događa kad nešto prestane postojati.</p></div>
-    <div class="lined">
-      <div><h3>...proizvođač ugasi aplikaciju ili ukine uređaj?</h3><p>Sustav ne ovisi o aplikaciji ni serveru proizvođača. Zamijeni se samo taj uređaj, a ostatak kuće radi dalje.</p></div>
-      <div><h3>...nestane interneta?</h3><p>Rasvjeta, rolete, grijanje, alarm i brave rade i dalje. Bez interneta ne radi samo upravljanje s puta i obavijesti na mobitel.</p></div>
-      <div><h3>...poželim dodati uređaj druge marke?</h3><p>Sustav podržava opremu mnogih proizvođača, pa niste vezani uz jednu marku. Prije kupnje provjerimo da je uređaj podržan.</p></div>
-      <div><h3>...jednog dana želim drugog instalatera?</h3><p>Pri predaji dobivate dokumentaciju, administratorski pristup i sigurnosnu kopiju postavki. Sustav može preuzeti i održavati netko drugi. <span class="check">Provjeriti: predaješ li sve troje</span></p></div>
+      <p>Rasvjeta, rolete, grijanje i vlastiti alarm rade u objektu i bez interneta. Za upravljanje izvan kuće i obavijesti na mobitel potrebna je internetska veza. Pristup izvana (s mobitela s puta) radimo preko zaštićene veze. <span class="check">Provjeriti: kako je riješen pristup izvana</span></p>
     </div>
   </div>
 </section>
 
 <section class="tight" data-shape="heat" data-x="-2.6" data-mshape="dust">
   <div class="wrap">
+    <div class="head"><span class="label">Što ako...</span><h2>Pitanja koja vrijedi postaviti prije ugradnje</h2><p>Pri odabiru sustava važno je znati kako ćete ga kasnije održavati i proširiti, i što se događa kad proizvođač ukine uređaj ili aplikaciju.</p></div>
+    <div class="lined">
+      <div><h3>...proizvođač ugasi aplikaciju ili ukine uređaj?</h3><p>Sustav ne ovisi o aplikaciji ni serveru proizvođača. Zamijeni se samo taj uređaj, a ostatak kuće radi dalje.</p></div>
+      <div><h3>...nestane interneta?</h3><p>Rasvjeta, rolete, grijanje, alarm i brave rade i dalje. Bez interneta ne radi samo upravljanje s puta i obavijesti na mobitel.</p></div>
+      <div><h3>...poželim dodati uređaj druge marke?</h3><p>Sustav podržava opremu mnogih proizvođača, pa niste vezani uz jednu marku. Prije kupnje provjerimo da je uređaj podržan.</p></div>
+      <div><h3>...jednog dana želim drugog instalatera?</h3><p>Pri predaji dobivate dokumentaciju, administratorski pristup i sigurnosnu kopiju postavki. Sustav može preuzeti i održavati netko drugi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight" data-shape="lamp" data-x="-2.6" data-mshape="dust">
+  <div class="wrap">
     <div class="head"><h2>Novogradnja ili kuća u kojoj već živite</h2></div>
     <div class="lined">
       <div><h3>Novogradnja</h3><p>Najbolje je uključiti nas dok se radi projekt elektroinstalacija.</p><ul style="margin:0;padding-left:20px;display:grid;gap:4px;color:var(--muted)"><li>kabele i kutije predvidimo u projektu,</li><li>zidni zaslon i tipkala stavimo gdje vam odgovara,</li><li>žičana oprema je najpouzdanija i najdulje traje.</li></ul></div>
-      <div><h3>Kuća ili stan u kojem već živite</h3><p>Većinu funkcija dodajemo bez štemanja zidova.</p><ul style="margin:0;padding-left:20px;display:grid;gap:4px;color:var(--muted)"><li>bežični moduli idu iza postojećih prekidača i u razvodni ormar,</li><li>radimo prostoriju po prostoriju, dok vi živite u kući,</li><li>nakon pregleda kažemo što se može bez zahvata, a što ne.</li></ul><p><span class="check">Provjeriti: koliko radiš bežičnih ugradnji i koliko obično traju radovi</span></p></div>
+      <div><h3>Kuća ili stan u kojem već živite</h3><p>Ovisno o postojećoj električnoj instalaciji, većina uređaja može se ugraditi naknadno.</p><ul style="margin:0;padding-left:20px;display:grid;gap:4px;color:var(--muted)"><li>radimo prostoriju po prostoriju, dok vi živite u kući,</li><li>na besplatnom dolasku pregledamo instalaciju i kažemo što je moguće.</li></ul></div>
     </div>
   </div>
 </section>
@@ -666,9 +865,9 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
         <label for="k-ime">Ime i prezime<input id="k-ime" name="ime" autocomplete="name" required></label>
         <label for="k-kontakt">Telefon ili e-mail<input id="k-kontakt" name="kontakt" required></label>
       </div>
-      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
-      <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. rasvjeta i rolete u stanu od 90 m² i video portafon."></textarea></label>
-      <button class="btn gold" type="submit">Pošalji upit</button>
+      <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option value="" selected disabled>Odaberite vrstu objekta</option><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
+      <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. rasvjeta, rolete i grijanje u kući od 180 m²."></textarea></label>
+      <button class="btn gold" type="submit">Pošaljite upit</button>
       <p class="sent" hidden>Ovo je pregled stranice, upit nije poslan. Na pravoj stranici upit stiže na vaš e-mail.</p>
     </form>
   </div>
@@ -910,7 +1109,7 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
   var pts=new THREE.Points(g,m);sc.add(pts);
   var offX=0,goalX=0,cur='',opT=0;
   function tabDust(){var D=window.fielTabletDust&&window.fielTabletDust(N);if(!D)return CC.tablet||compInit('tablet');var c=new Float32Array(N*3);for(var i=0;i<N;i++){var k=VC[D.k[i]]||VC.w;c[i*3]=k.r;c[i*3+1]=k.g;c[i*3+2]=k.b;}CC.tablet={p:D.p,c:c};return CC.tablet;}window.fielTabDust=function(){if(cur==='tablet'){var C=tabDust();ctg.set(C.c);}};
-  function shape(name,x){if(name===cur&&x===goalX)return;cur=name;goalX=x;opT=name==='dust'?.32:.9;if(COMP[name]){var C=name==='tablet'?tabDust():(CC[name]||compInit(name));if(name!=='tablet'){tgt.set(C.p);measure();}ctg.set(C.c);return;}var f=shapes[name];for(var i=0;i<N;i++)tgt.set(f(i),i*3);ctg.set(base);}
+  function shape(name,x){if(name===cur&&x===goalX)return;cur=name;goalX=x;opT=name==='dust'?.43:.9;if(COMP[name]){var C=name==='tablet'?tabDust():(CC[name]||compInit(name));if(name!=='tablet'){tgt.set(C.p);measure();}ctg.set(C.c);return;}var f=shapes[name];for(var i=0;i<N;i++)tgt.set(f(i),i*3);ctg.set(base);}
   var shW=4,shH=3,slot=null,sx=0,sy=0,ss=1;function measure(){var a=1e9,b=-1e9,c=1e9,d=-1e9;for(var i=0;i<N;i+=7){var X=tgt[i*3],Z=tgt[i*3+2],Y=tgt[i*3+1],R=Math.sqrt(X*X+Z*Z);if(-R<a)a=-R;if(R>b)b=R;if(Y<c)c=Y;if(Y>d)d=Y;}shW=b-a;shH=d-c;}
   window.fielShape=shape;
   var secs=[].slice.call(document.querySelectorAll('[data-shape]'));
@@ -920,7 +1119,7 @@ document.addEventListener('DOMContentLoaded',function(){var d=document.createEle
   var mx=0,my=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
   var t=0,ry=0,rx=0;(function f(){t+=.003;var TBm0=cur==='tablet';var p=g.attributes.position.array;
     if(cur==='tablet'&&CC.tablet){var te=document.getElementById('tabwrap');if(te){var tr=te.getBoundingClientRect(),hh=Math.tan(25*Math.PI/180)*7,hw=hh*cam.aspect,tcx=((tr.left+tr.width/2)/innerWidth*2-1)*hw,tcy=-((tr.top+tr.height/2)/innerHeight*2-1)*hh,tsw=tr.width/innerWidth*2*hw,TBp=CC.tablet.p;for(var q=0;q<N;q++){tgt[q*3]=TBp[q*3]*tsw+tcx;tgt[q*3+1]=TBp[q*3+1]*tsw+tcy;tgt[q*3+2]=0;}}}
-    m.opacity+=(opT-m.opacity)*.06;var szT=cur==='dust'?(mob?.02:.015):(mob?.03:.022);m.size+=(szT-m.size)*.06;var cc=g.attributes.color.array;for(var i=0;i<N*3;i++){p[i]+=(tgt[i]-p[i])*.045;cc[i]+=(ctg[i]-cc[i])*.05;}
+    m.opacity+=(opT-m.opacity)*.06;var szT=cur==='dust'?(mob?.026:.02):(mob?.03:.022);m.size+=(szT-m.size)*.06;var cc=g.attributes.color.array;for(var i=0;i<N*3;i++){p[i]+=(tgt[i]-p[i])*.045;cc[i]+=(ctg[i]-cc[i])*.05;}
     g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true;offX+=(goalX-offX)*.05;
     var gx=offX,gy=0,gs=1;if(slot&&!TBm0&&COMP[cur]){var sr=slot.getBoundingClientRect(),h2=Math.tan(25*Math.PI/180)*7,w2=h2*cam.aspect;gx=((sr.left+sr.width/2)/innerWidth*2-1)*w2;gy=-((sr.top+sr.height/2)/innerHeight*2-1)*h2;gs=Math.min(sr.width/innerWidth*2*w2*.92/shW,sr.height/innerHeight*2*h2*.9/shH);}sx+=(gx-sx)*.12;sy+=(gy-sy)*.12;ss+=(gs-ss)*.08;pts.position.x=sx;pts.position.y=sy;pts.scale.setScalar(ss);var V=!!COMP[cur],TBm=cur==='tablet';if(TBm){ry+=(0-ry)*.08;rx+=(0-rx)*.08;}else{ry+=((V?(cur==='villa'?-.55:-.35)+Math.sin(t*2)*.4:t*1.2)+mx*.5-ry)*.04;rx+=((cur==='villa'?.42:cur==='lamp'?.32:cur==='heat'?.28:V?.08:0)+my*.3+Math.sin(t)*.08-rx)*.04;}pts.rotation.y=ry;pts.rotation.x=rx;
     r.render(sc,cam);requestAnimationFrame(f);})();
