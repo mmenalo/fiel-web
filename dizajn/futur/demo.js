@@ -117,7 +117,7 @@ V.home=function(){var h=new Date().getHours(),g=h<10?'Dobro jutro':h<18?'Dobar d
  '<button class="ph-card wide ph-poolc" data-go="pool"><span class="ph-li big'+(PL.light?' lit':'')+'">'+I('pool')+'</span><span class="ph-ln"><b>Bazen '+fmt(PL.t)+' °C</b><small>pH '+fmt(PL.ph,2)+' · ORP '+Math.round(PL.orp)+' mV'+(PL.heat?' · grije se':'')+'</small></span><span class="ph-go">'+I('back')+'</span></button>'+
  '<div class="ph-3"><button data-go="climate"><small>Dnevni</small><b>'+fmt(CUR.dnevni)+'°</b></button><button data-go="blinds"><small>Žaluzine</small><b>'+cl+'/'+COVERS.length+'</b><i>spuštene</i></button><button data-go="energy"><small>Potrošnja</small><b>'+fmt(watts()/1000,2)+'</b><i>kW</i></button></div>';};
 V.rooms=function(){var R=ROOMS.filter(function(r){return r.k===room;})[0],lo=R.l.some(on);
- return head('Prostorije',R.n)+'<div class="ph-chips">'+ROOMS.map(function(r){return '<button data-room="'+r.k+'" class="'+(r.k===room?'on':'')+'">'+r.n+'</button>';}).join('')+'</div>'+
+ return head('Prostorije',R.n,1)+'<div class="ph-chips">'+ROOMS.map(function(r){return '<button data-room="'+r.k+'" class="'+(r.k===room?'on':'')+'">'+r.n+'</button>';}).join('')+'</div>'+
  '<div class="ph-card wide"><div class="ph-row"><span class="ph-li big'+(lo?' lit':'')+'">'+I('bulb')+'</span><span class="ph-ln"><b>Svjetla</b><small>'+(lo?R.l.filter(on).length+' od '+R.l.length+' upaljeno':'ugašeno')+'</small></span>'+sw('R:'+R.k,lo,'Sva svjetla u prostoriji')+'</div>'+(R.l.length>1?R.l.map(function(id){return lightRow(LN[id]);}).join(''):'')+'</div>'+
  (R.c?'<div class="ph-card wide">'+coverRow(R.c,'Žaluzina')+'</div>':'')+
  '<div class="ph-card wide ph-th"><div><small>Termostat</small><b>'+fmt(CUR[R.t])+'°</b><small>cilj '+fmt(TGT[R.t])+'°'+(heat?'':' · grijanje isključeno')+'</small></div><div class="ph-pm"><button data-tgt="'+R.t+'" data-d="-0.5" aria-label="Snizi">−</button><button data-tgt="'+R.t+'" data-d="0.5" aria-label="Povisi">+</button></div></div>';};
@@ -132,7 +132,7 @@ V.music=function(){return head('Glazba','Odaberite gdje svira')+'<div class="ph-
  '<div class="ph-mc"><button data-act="prev" aria-label="Prethodna">'+I('prev')+'</button><button class="big" data-act="play" aria-label="'+(play?'Pauza':'Pusti')+'">'+I(play?'pause':'play')+'</button><button data-act="next" aria-label="Sljedeća">'+I('next')+'</button></div>'+
  '<label class="ph-vol"><span>Glasnoća</span><input type="range" min="0" max="100" value="'+vol+'" data-vol aria-label="Glasnoća"><b>'+vol+' %</b></label></div>';};
 var TILES=[['blinds','Žaluzine','blind',function(){return COVERS.filter(function(c){return pos(c[0])>0;}).length+' od '+COVERS.length+' otvoreno';}],
- ['climate','Klima i grijanje','therm',function(){return heat?'grijanje radi':'isključeno';}],['cams','Kamere','cam',function(){return '3 kamere';}],
+ ['climate','Klima i grijanje','therm',function(){return heat?'grijanje radi':'isključeno';}],['rooms','Prostorije','grid',function(){return ROOMS.length+' prostorija';}],
  ['security','Sigurnost','shield',function(){return alarmTxt().toLowerCase()+' · '+(openWins().length?openWins().length+' otvoreno':'sve zatvoreno');}],
  ['pool','Bazen','pool',function(){return fmt(PL.t)+' °C · pH '+fmt(PL.ph,1);}],['water','Navodnjavanje','drop',function(){return water>=0?'radi zona '+(water+1):'sve zone miruju';}],['energy','Energija','bolt',function(){return fmt(watts()/1000,2)+' kW sada';}]];
 V.more=function(){return head('Više','Svi sustavi u kući')+'<div class="ph-tiles">'+TILES.map(function(t){return '<button data-go="'+t[0]+'">'+I(t[2])+'<b>'+t[1]+'</b><small>'+t[3]()+'</small></button>';}).join('')+'</div>';};
@@ -143,11 +143,12 @@ V.blinds=function(){return head('Žaluzine',COVERS.filter(function(c){return pos
 V.climate=function(){return head('Klima i grijanje',heat?'Grijanje radi po rasporedu':'Grijanje isključeno',1)+
  '<div class="ph-card wide ph-heat'+(heat?' lit':'')+'"><span class="ph-li big">'+I('therm')+'</span><span class="ph-ln"><b>Grijanje '+(heat?'uključeno':'isključeno')+'</b><small>vani 5,6 °C</small></span>'+sw('heat',heat,'Grijanje')+'</div>'+
  '<div class="ph-lbl">Termostati</div><div class="ph-thg">'+Object.keys(TN).map(function(k){var w=heat&&CUR[k]<TGT[k]-.1;return '<div class="ph-tc'+(w?' warm':'')+'"><small>'+TN[k]+'</small><b>'+fmt(CUR[k])+'°</b><div class="ph-pm"><button data-tgt="'+k+'" data-d="-0.5" aria-label="Snizi">−</button><span>'+fmt(TGT[k])+'°</span><button data-tgt="'+k+'" data-d="0.5" aria-label="Povisi">+</button></div></div>';}).join('')+'</div>';};
+var rec=-1,REC=[[1,'Osoba na prilazu','21:47','0:18'],[0,'Dostava na ulazu','14:05','0:32'],[2,'Pokret kod bazena','11:20','0:12'],[1,'Vozilo na prilazu','08:16','0:24']];
 var KAM=[['ulaz','Ulaz',[905,418]],['prilaz','Prilaz',[372,338]],['bazen','Bazen',[1040,522]],['vrt','Vrt iza kuće',[1032,226]]],CAMS=KAM.map(function(k){return k[1];});
 function feedImg(i,cls){var k=KAM[i];return '<img src="kam/'+k[0]+'-'+(sun==='above_horizon'?'d':'n')+'.jpg" alt="Kamera '+k[1]+', vizualizacija" class="kimg'+(cls?' '+cls:'')+'" loading="lazy">';}
-V.cams=function(){return head('Kamere',KAM.length+' kamere · '+CAMS[cam],1)+'<div class="ph-feed c'+cam+'">'+feedImg(cam)+'<span class="live">● SIMULACIJA</span><span class="demo">'+CAMS[cam]+'</span><span class="ts" id="ph-ts"></span></div>'+
+V.cams=function(){var R=rec>=0?REC[rec]:null;return head('Kamere',KAM.length+' kamere · '+CAMS[cam])+'<div class="ph-feed c'+cam+(R?' rec':'')+'">'+feedImg(cam,R?'play':'')+(R?'<span class="live recb">▶ SNIMKA · '+R[2]+'</span><span class="demo">'+R[1]+'</span><i class="rbar"></i><button class="rlive" data-rec="-1">Uživo</button>':'<span class="live">● SIMULACIJA</span><span class="demo">'+CAMS[cam]+'</span><span class="ts" id="ph-ts"></span>')+'</div>'+
  '<div class="ph-kg">'+KAM.map(function(c,i){return '<button data-cam="'+i+'" class="'+(cam===i?'on':'')+'">'+feedImg(i)+'<span>'+c[1]+'</span></button>';}).join('')+'</div>'+
- '<div class="ph-card wide"><div class="ph-row"><span class="ph-li big">'+I('lock')+'</span><span class="ph-ln"><b>Ulazna vrata</b><small>'+(on('binary_sensor.vrata_ulaz')?'otključana':'zaključana')+'</small></span><button class="ph-pill" data-act="opendoor">Otključaj</button></div></div>';};
+ '<div class="ph-lbl">Snimke · danas</div><div class="ph-card wide ph-recs">'+REC.map(function(r,i){return '<button data-rec="'+i+'" class="'+(rec===i?'on':'')+'">'+feedImg(r[0])+'<span><b>'+r[1]+'</b><small>'+CAMS[r[0]]+' · '+r[2]+' · '+r[3]+'</small></span>'+I('play')+'</button>';}).join('')+'</div>'+'<div class="ph-card wide"><div class="ph-row"><span class="ph-li big">'+I('lock')+'</span><span class="ph-ln"><b>Ulazna vrata</b><small>'+(on('binary_sensor.vrata_ulaz')?'otključana':'zaključana')+'</small></span><button class="ph-pill" data-act="opendoor">Otključaj</button></div></div>';};
 V.security=function(){var ow=openWins();return head('Sigurnost',ow.length?ow.length+' otvoreno':'Sve zatvoreno',1)+
  '<div class="ph-seg">'+[['off','Isključen'],['on','Uključen'],['night','Noćni']].map(function(a){return '<button data-alarm="'+a[0]+'" class="'+(alarm===a[0]?'on':'')+'">'+a[1]+'</button>';}).join('')+'</div>'+
  (alarm!=='off'&&ow.length?'<div class="ph-warn static">'+I('shield')+'<span><small>Alarm</small>Zone s otvorenim prozorima su isključene iz zaštite</span></div>':'')+
@@ -190,16 +191,17 @@ function render(){
  if(typeof vilaUpd==='function')vilaUpd();var v=sub||tab,hh=V[v]();if(scr._h!==hh){scr._h=hh;scr.innerHTML=hh;}scr.dataset.v=v;if(typeof renderTab==='function')renderTab();
  [].forEach.call(nav.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.tab===tab);});
 }
-function go(t){if(['home','rooms','light','music','more'].indexOf(t)>-1){tab=t;sub='';}else{tab='more';sub=t;}scr.scrollTop=0;render();}
+function go(t){if(['home','cams','light','music','more'].indexOf(t)>-1){tab=t;sub='';}else{tab='more';sub=t;}scr.scrollTop=0;render();}
 
 /* ---------- događaji ---------- */
 nav.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.tab);});
 function handleBtn(b){var d=b.dataset;
  if(d.go){go(d.go);return;}
+ if(d.rec!=null){rec=+d.rec;if(rec>=0)cam=REC[rec][0];render();return;}
  if(d.scene){applyScene(d.scene);return;}
  if(d.room){room=d.room;render();return;}
  if(d.zone){zone=+d.zone;render();return;}
- if(d.cam){cam=+d.cam;render();return;}
+ if(d.cam){cam=+d.cam;rec=-1;render();return;}
  if(d.alarm){alarm=d.alarm;render();return;}
  if(d.win){set(d.win,on(d.win)?'off':'on');push();return;}
  if(d.cover){moveCover(d.cover,d.to==='stop'?null:+d.to);scene='';render();return;}
@@ -235,7 +237,7 @@ function poolSim(){if(PL.heat&&PL.t<PL.tgt)PL.t=Math.min(PL.tgt,PL.t+.1);else if
 /* sat, temperature, navodnjavanje, kamera */
 setInterval(function(){if(water>=0){wleft-=1;if(wleft<=0){water=water<WZ.length-1?water+1:-1;wleft=600;}}
  var ts=document.getElementById('ph-ts');if(ts)ts.textContent=new Date().toLocaleString('hr-HR');
- if(sub==='water'||(sub==='cams'&&!ts))render();},1000);
+ if(sub==='water'||((sub||tab)==='cams'&&!ts))render();},1000);
 setInterval(function(){poolSim();temps();push(true);var a=document.activeElement;if(!(a&&a.type==='range'&&scr.contains(a)))render();},8000);
 
 /* ---------- TABLET u naslovnom dijelu (dijeli stanje s mobitelom i 3D kućom) ---------- */
@@ -368,7 +370,8 @@ if(TB){
  });
  TB.addEventListener('keydown',function(e){if(e.key==='Escape'&&tpop){tpop='';renderTab();}});
 }
-if(TB){var TW=document.getElementById('tabwrap');function fitTab(){var w=TW.clientWidth||TW.parentNode.clientWidth;TB.style.transform='scale('+(w/1000)+')';}fitTab();addEventListener('resize',fitTab);
+if(TB){var TW=document.getElementById('tabwrap');function fitTab(){if(document.body.classList.contains('tab-full')){var W=innerWidth,H=innerHeight,por=H>W,L=por?H:W,S=por?W:H,k=Math.min((L-16)/1000,(S-70)/540);TW.style.cssText='position:fixed;left:50%;top:50%;width:'+(1000*k)+'px;height:'+(540*k)+'px;aspect-ratio:auto;z-index:1001;transform:translate(-50%,-50%)'+(por?' rotate(90deg)':'');TB.style.transform='scale('+k+')';return;}TW.style.cssText='';var w=TW.clientWidth||TW.parentNode.clientWidth;TB.style.transform='scale('+(w/1000)+')';}
+ window.fitTab=fitTab;fitTab();addEventListener('resize',fitTab);
  setTimeout(function(){TB.classList.add('on');TW.classList.add('on');},!matchMedia('(prefers-reduced-motion: reduce)').matches?2600:100);}
 function toastTv(){tvToast=1;clearTimeout(camT);camT=setTimeout(function(){tvToast=0;renderTab();},1800);}
 setInterval(function(){if(TB&&(!tpop||tpop==='navodnjavanje'))renderTab();},15000);
@@ -455,7 +458,7 @@ function vilaUpd(){if(!VS)return;if((sub==='pool')!==vfz||(gview&&sub!=='pool')!
  var cf=1-pos('cover.zavjesa_dnevni')/100,X=(cf*100).toFixed(2),cu=VS.querySelector('.vl-cur');cu.style.clipPath='polygon(0% 26.9%,'+X+'% '+(26.9*(1-cf)).toFixed(2)+'%,'+X+'% '+(100-25.7*cf).toFixed(2)+'%,0% 100%)';cu.classList.toggle('lit',VR.dnevni.l.some(on));
  var day=sun==='above_horizon';host.classList.toggle('vday',day);var sb=host.querySelector('[data-vsun]');if(sb)sb.textContent=day?'Noćni prikaz':'Dnevni prikaz';
  VS.querySelector('.vl-vrt').style.opacity=vrt||day?0:1;VS.querySelector('.vl-bz.on').style.opacity=!day&&!vrt&&PL.light?1:0;VS.querySelector('.vl-bz.off').style.opacity=!day&&vrt&&!PL.light?1:0;
- host.classList.toggle('pcams',sub==='cams');[].forEach.call(VS.querySelectorAll('.vl-cam'),function(x){x.classList.toggle('on',+x.dataset.vcam===cam);});
+ host.classList.toggle('pcams',(sub||tab)==='cams');[].forEach.call(VS.querySelectorAll('.vl-cam'),function(x){x.classList.toggle('on',+x.dataset.vcam===cam);});
  [].forEach.call(VS.querySelectorAll('.vl-spr'),function(x){x.classList.toggle('on',+x.dataset.z===water);});host.classList.toggle('pmass',PL.mass);host.classList.toggle('pfall',PL.fall);var pb=VS.querySelector('.vl-pool');pb.classList.toggle('on',PL.light&&!day);pb.querySelector('span').textContent='Bazen '+fmt(PL.t)+' °C';var vb=host.querySelector('[data-vrt]');if(vb)vb.classList.toggle('on',vrt);}
 
 cardVis=false;buildVila();
@@ -492,6 +495,11 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  hqUpd();});
 function hqUpd(){var q=document.querySelectorAll('[data-hq]');if(!q.length)return;[].forEach.call(q,function(b){var k=b.dataset.hq;b.classList.toggle('on',k==='kapija'&&gate);if(k==='kapija')b.textContent=gate?'Zatvori kapiju':'Otvori kapiju';});}
 setInterval(hqUpd,1000);
+(function(){var col=document.querySelector('.tab-col.dev');if(!col)return;var o=document.createElement('button');o.className='tab-open';o.type='button';o.textContent='⤢ Otvori zidni zaslon preko cijelog ekrana';col.appendChild(o);var c=document.createElement('button');c.className='tab-close';c.type='button';c.textContent='✕ Zatvori';col.appendChild(c);
+ function set(v){document.body.classList.toggle('tab-full',v);if(window.fitTab)window.fitTab();}
+ o.addEventListener('click',function(){set(true);});c.addEventListener('click',function(){set(false);});
+ var tb=document.querySelector('[data-dev="tab"]');if(tb)tb.addEventListener('click',function(){if(innerWidth<700&&tb.getAttribute('aria-selected')==='true'&&!document.body.classList.contains('ph-full')&&tb.dataset.was)set(true);tb.dataset.was='1';});
+ addEventListener('resize',function(){if(window.fitTab)window.fitTab();});})();
 (function(){var ph=document.querySelector('.ph.dev');if(!ph)return;var c=document.createElement('button');c.className='ph-close';c.type='button';c.textContent='✕ Zatvori';ph.appendChild(c);c.addEventListener('click',function(){var tb=document.querySelector('[data-dev="tab"]');if(tb)tb.click();else document.body.classList.remove('ph-full');});addEventListener('resize',function(){if(innerWidth>=700)document.body.classList.remove('ph-full');});})();
 (function(){var sec=document.getElementById('demo-sekcija');if(!sec)return;function off(){sec.classList.add('dirao');sec.removeEventListener('click',off,true);}sec.addEventListener('click',off,true);})();
 init();render();

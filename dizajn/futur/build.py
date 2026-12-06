@@ -458,8 +458,8 @@ DEMO_CSS = open(os.path.join(HERE, "demo.css")).read()
 DEMO_JS = open(os.path.join(HERE, "graf.js")).read() + open(os.path.join(HERE, "demo.js")).read()
 _cfg = json.load(open(os.path.join(OUT, "kuca3d", "kuca3d-config.json")))
 _cfg.update({"transparent": True, "show_labels": True, "show_bar": True, "show_info": False, "zoom": 1.0, "lawn": True})
-NAVB = [("home", "home", "Početna"), ("rooms", "grid", "Prostorije"), ("light", "bulb", "Rasvjeta"), ("music", "music", "Glazba"), ("more", "dots", "Više")]
-_IC = {"home": "M3 11l9-7 9 7v9h-6v-6H9v6H3z", "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+NAVB = [("home", "home", "Početna"), ("cams", "cam", "Kamere"), ("light", "bulb", "Rasvjeta"), ("music", "music", "Glazba"), ("more", "dots", "Više")]
+_IC = {"cam": "M3 7h12v10H3zM15 10l6-3v10l-6-3", "home": "M3 11l9-7 9 7v9h-6v-6H9v6H3z", "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
        "bulb": "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z",
        "music": "M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
        "dots": "M5 5h2v2H5zM11 5h2v2h-2zM17 5h2v2h-2zM5 11h2v2H5zM11 11h2v2h-2zM17 11h2v2h-2zM5 17h2v2H5zM11 17h2v2h-2zM17 17h2v2h-2z"}
