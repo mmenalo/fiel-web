@@ -379,7 +379,7 @@ FX_CSS = """
 """
 
 CSS = """
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#080f1a;min-height:100%}@media (max-width:700px){.fx *:not(.top):not(.top *){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 body{margin:0;font:400 18px/1.6 "Source Sans 3",system-ui,sans-serif;background:var(--bg);color:var(--text)}
 :root{--gold:#d9ad52;--gold2:#f3c66b}
 .dark{--bg:#080f1a;--bg2:#0e1828;--card:#111d30;--text:#e9eef5;--muted:rgba(233,238,245,.78);--line:rgba(190,205,228,.12);--line2:rgba(190,205,228,.22);--ink:#f4f6fa}
