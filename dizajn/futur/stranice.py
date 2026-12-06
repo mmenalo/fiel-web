@@ -96,7 +96,7 @@ PAGES = {
     "kako-radimo": dict(shape="tablet0", x="0", hero_fig="", shapes=["lamp", "dust"]),
     "o-nama": dict(shape="door", x="2.6", hero_fig="", shapes=["dust", "villa"]),
     "alarmni-sustav": dict(shape="door", x="2.6", hero_fig="", shapes=["door", "dust", "eye", "dust", "dust", "dust"]),
-    "mrezna-oprema": dict(shape="zgrada", x="2.6", hero_fig="", shapes=["dust", "zgrada", "dust", "dust", "dust", "dust"]),
+    "mrezna-oprema": dict(shape="zgrada", x="2.6", hero_fig="", shapes=["dust", "dust", "zgrada", "dust", "zgrada", "dust", "dust", "dust", "dust"]),
     "privatnost": dict(shape="door", x="2.6", hero_fig="", shapes=["dust", "eye", "dust", "dust", "dust", "dust"]),
     "blog": dict(shape="dust", x="0", hero_fig="", shapes=["dust", "dust"]),
     "blog-sto-je-pametna-kuca": dict(shape="dust", x="0", hero_fig="", shapes=["dust", "dust"]),
