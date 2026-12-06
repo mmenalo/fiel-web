@@ -466,15 +466,6 @@ _IC = {"home": "M3 11l9-7 9 7v9h-6v-6H9v6H3z", "grid": "M4 4h7v7H4zM13 4h7v7h-7z
 DEMO = f"""<section class="demo-sec" id="demo-sekcija" data-shape="dust"><div class="wrap">
 <div class="head"><div><span class="label">Isprobajte</span><h2 style="margin-top:14px">Upravljajte kućom s mobitela</h2></div>
 <p>Aplikacija na mobitelu i zidni zaslon kakve dobiju naši klijenti, povezani s kućom iznad. Upalite svjetlo, spustite rolete ili odaberite scenu i pogledajte što se događa na kući. Demo radi samo u vašem pregledniku.</p></div>
-<div class="dan-wrap"><div class="dan-h"><div><b>Jedan dan u kući</b><small class="dan-hint">Počnite ovdje: odaberite doba dana ili pustite cijeli dan.</small></div><button class="dan-play" data-dan-play aria-pressed="false">▶ Pusti cijeli dan</button></div>
-<div class="dan-row" role="group" aria-label="Jedan dan u kući, odaberite doba dana">
-<button data-dan="0"><time>07:00</time><b>Buđenje</b><small>Rolete se dižu.</small></button>
-<button data-dan="1"><time>08:15</time><b>Odlazak</b><small>Sve se gasi, alarm se uključuje.</small></button>
-<button data-dan="2"><time>14:00</time><b>Pogled s posla</b><small>Kamere na mobitelu.</small></button>
-<button data-dan="3"><time>17:30</time><b>S posla</b><small>Uključujete grijanje s mobitela.</small></button>
-<button data-dan="4"><time>19:00</time><b>Dolazak</b><small>Večernja rasvjeta.</small></button>
-<button data-dan="5"><time>23:00</time><b>Laku noć</b><small>Rolete dolje, noćni alarm.</small></button>
-</div></div>
 <div class="demo-stage tabmode" id="demo">
 <div class="house-slot" aria-hidden="true"></div>
 <div class="devices"><div class="dev-tabs" role="tablist"><button role="tab" data-dev="tab" aria-selected="true">Zidni zaslon</button><button role="tab" data-dev="ph" aria-selected="false">Mobitel</button></div>
