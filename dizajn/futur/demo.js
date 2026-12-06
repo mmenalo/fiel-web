@@ -425,7 +425,7 @@ function buildVila(){var h='<div class="vila"><div class="vl-st"><img src="vila/
  h+='<img src="vila/bz-on.png" alt="" class="vl-bz on" style="'+pc([800,600,1460,940])+'"><img src="vila/bz-off.png" alt="" class="vl-bz off" style="'+pc([800,600,1460,940])+'">'+'<div class="vl-bzc" style="'+pc([800,600,1460,940])+'"></div>'+
   '<div class="vl-fall" style="left:'+(868/15.36)+'%;top:'+(742/10.24)+'%;width:'+(330/15.36)+'%"><i></i></div><div class="vl-jets">'+[[1236,668],[1286,690],[1336,712]].map(function(q){return '<i style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%"></i>';}).join('')+'</div>'+
   '<button class="vl-h vl-pool" data-vpool style="left:'+(1130/15.36)+'%;top:'+(770/10.24)+'%"><i></i><span>Bazen</span></button>'+
-  '<i class="vl-edge l"></i><i class="vl-edge r"></i>'+'<svg class="vl-gate" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"><g class="vg-ext"></g><ellipse class="vg-hl" cx="725" cy="1060" rx="300" ry="115"/><g class="vg-l1"></g><g class="vg-l2"></g><g class="vg-p"></g><text class="vg-t" x="980" y="1110">Kapija</text></svg>';
+  '<i class="vl-edge l"></i><i class="vl-edge r"></i>'+'<svg class="vl-gate" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true"><g class="vg-ext"></g><ellipse class="vg-hl" cx="747" cy="1131" rx="300" ry="115" transform="rotate(-24 747 1131)"/><g class="vg-l1"></g><g class="vg-l2"></g><g class="vg-p"></g><text class="vg-t" x="947" y="1191">Kapija</text></svg>';
  h+=KAM.map(function(k,i){return '<button class="vl-cam" data-vcam="'+i+'" style="left:'+(k[2][0]/15.36)+'%;top:'+(k[2][1]/10.24)+'%" aria-label="Kamera '+k[1]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IP.cam+'"/></svg><span>'+k[1]+'</span></button>';}).join('');
 var SPR=[[0,[[1110,440,20],[1250,350,60],[1420,470,120],[1500,600,160],[1330,560,-80],[1200,480,45],[1260,250,100],[1470,900,180],[1500,740,200]]],[1,[[120,380,0],[260,330,90],[60,470,-30],[660,900,30],[820,980,-20],[1000,990,-40],[560,1010,0]]],[2,[[60,900,-60],[160,965,-40],[1380,1000,-90],[1180,990,-100]]],[3,[[1330,430,30],[1490,420,150],[1450,540,90],[300,280,-90]]],[4,[[1130,300],[1380,345],[135,330],[1050,480],[600,560],[60,480],[1470,230]],'d']];
  h+='<div class="vl-spr-all">'+SPR.map(function(z){return z[1].map(function(q,i){return '<span class="vl-spr'+(z[2]==='d'?' drip':'')+'" data-z="'+z[0]+'" style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%;--rot:'+(q[2]||0)+'deg;--d:'+(-(i*.7)%3.2).toFixed(2)+'s"><i></i><b></b><u></u><s></s></span>';}).join('');}).join('')+'</div>'; h+='<div class="vl-spr-all">'+SPR.map(function(z){return z[1].map(function(q){return '<span class="vl-spr'+(z[2]==='d'?' drip':'')+'" data-z="'+z[0]+'" style="left:'+(q[0]/15.36)+'%;top:'+(q[1]/10.24)+'%;--rot:'+(q[2]||0)+'deg"><i></i><b></b></span>';}).join('');}).join('')+'</div>';
@@ -452,33 +452,42 @@ var SPR=[[0,[[1110,440,20],[1250,350,60],[1420,470,120],[1500,600,160],[1330,560
  });
  vilaUpd();}
 var vfz=false,vfg=false;function fitVila(){if(!VS)return;var w=host.clientWidth,h=host.clientHeight,s=Math.max(w/1536,h/1024)*(w<700?1.12:1.05),W,H,L,T;vfz=sub==='pool';vfg=gview&&!vfz;
- if(vfg){s=Math.min(w/1536,h/1300);W=1536*s;H=1024*s;L=(w-W)/2;T=Math.max(0,(h-1300*s)/2);}else if(vfz){s*=w<700?1.9:1.45;W=1536*s;H=1024*s;L=Math.min(0,Math.max(w-W,w/2-1120*s));T=Math.min(0,Math.max(h-H,h/2-760*s));}else{W=1536*s;H=1024*s;L=(w-W)/2+(w<700?-W*.04:0);T=(h-H)/2;}
+ if(vfg){s=Math.min(w/1536,h/1420);W=1536*s;H=1024*s;L=(w-W)/2;T=Math.max(0,(h-1420*s)/2);}else if(vfz){s*=w<700?1.9:1.45;W=1536*s;H=1024*s;L=Math.min(0,Math.max(w-W,w/2-1120*s));T=Math.min(0,Math.max(h-H,h/2-760*s));}else{W=1536*s;H=1024*s;L=(w-W)/2+(w<700?-W*.04:0);T=(h-H)/2;}
  VS.style.width=W+'px';VS.style.height=H+'px';VS.style.left=L+'px';VS.style.top=T+'px';}
 /* dvokrilna kapija na kraju prilaza: svako krilo se otvara na svoju stranu, prema dvorištu */
-var GP1=[510,1160],GP2=[940,1032],GH=118,gProg=0,gAnim=0,gWant=false;
+/* osi tla na slici: U uz cestu (paralelno s prednjim rubom parkinga i bazena), D od prilaza prema cesti */
+var UX=0.914,UY=-0.407,DX=0.66,DY=0.75,GL=330,GP1=[334+DX*GL,970+DY*GL],GP2=[725+DX*GL,798+DY*GL],GH=118,gProg=0,gAnim=0,gWant=false;
 /* aluminijska ograda: antracit, vodoravne preklopljene lamele, četvrtasti stupovi */
 var FH=104,FN=8;
 function louv(x1,y1,x2,y2,h1,h2){var o='<polygon points="'+x1+','+y1+' '+x2+','+y2+' '+x2+','+(y2-h2)+' '+x1+','+(y1-h1)+'" class="vg-pan"/>';
  for(var i=0;i<FN;i++){var a=i/FN,b=(i+.78)/FN;o+='<polygon points="'+x1+','+(y1-h1*a)+' '+x2+','+(y2-h2*a)+' '+x2+','+(y2-h2*b)+' '+x1+','+(y1-h1*b)+'" class="vg-sl"/><polyline points="'+x1+','+(y1-h1*b)+' '+x2+','+(y2-h2*b)+'" class="vg-se"/>';}
  return o+'<polyline points="'+x1+','+(y1-h1)+' '+x2+','+(y2-h2)+'" class="vg-cap"/>';}
-function fpost(x,y,h){return '<polygon points="'+(x-8)+','+y+' '+(x+4)+','+(y-3)+' '+(x+4)+','+(y-3-h)+' '+(x-8)+','+(y-h)+'" class="vg-po"/><polygon points="'+(x+4)+','+(y-3)+' '+(x+10)+','+(y-6)+' '+(x+10)+','+(y-6-h)+' '+(x+4)+','+(y-3-h)+'" class="vg-po s"/><polygon points="'+(x-8)+','+(y-h)+' '+(x+4)+','+(y-3-h)+' '+(x+10)+','+(y-6-h)+' '+(x-2)+','+(y-3-h)+'" class="vg-po t"/>';}
-function fence(P,t0,t1){var ux=0.958,uy=-0.287,n=Math.max(1,Math.round(Math.abs(t1-t0)/170)),o='',ps='';
+function fpost(x,y,h,k){k=k||1;var a=8*k,b=4*k,c=10*k,d=3*k,e=6*k;return '<polygon points="'+(x-a)+','+y+' '+(x+b)+','+(y-d)+' '+(x+b)+','+(y-d-h)+' '+(x-a)+','+(y-h)+'" class="vg-po"/><polygon points="'+(x+b)+','+(y-d)+' '+(x+c)+','+(y-e)+' '+(x+c)+','+(y-e-h)+' '+(x+b)+','+(y-d-h)+'" class="vg-po s"/><polygon points="'+(x-a)+','+(y-h)+' '+(x+b)+','+(y-d-h)+' '+(x+c)+','+(y-e-h)+' '+(x-2*k)+','+(y-d-h)+'" class="vg-po t"/>';}
+/* dio ograde od točke A do B (tlo), visine hA..hB, n polja, k = debljina stupa (daljina) */
+function fseg(A,B,hA,hB,n,k){var o='',ps='',i;for(i=0;i<n;i++){var a=i/n,b=(i+1)/n;o+=louv(A[0]+(B[0]-A[0])*a,A[1]+(B[1]-A[1])*a,A[0]+(B[0]-A[0])*b,A[1]+(B[1]-A[1])*b,hA+(hB-hA)*a,hA+(hB-hA)*b);}
+ for(i=0;i<=n;i++){var t=i/n;ps+=fpost(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,(hA+(hB-hA)*t)+6*k,k);}return o+ps;}
+/* ograda oko dvorišta preko drvene ograde sa slike: lijevo (bliže), straga lijevo i desno (dalje, dijelom iza masline) */
+function yardFence(){var H=110,y0=742+H;return '<g class="vg-yard">'+
+ fseg([352,1306],[4,y0+4*1.29],H,H,3,1)+
+ '<g class="vg-far">'+fseg([196,258],[355,227],40,40,4,.4)+fseg([1180,287],[1264,323],52,54,2,.5)+fseg([1470,405],[1600,457],57,60,2,.55)+'</g></g>';}
+function fence(P,t0,t1){var ux=UX,uy=UY,n=Math.max(1,Math.round(Math.abs(t1-t0)/170)),o='',ps='';
  for(var i=0;i<n;i++){var a=t0+(t1-t0)*i/n,b=t0+(t1-t0)*(i+1)/n;o+=louv(P[0]+ux*a,P[1]+uy*a,P[0]+ux*b,P[1]+uy*b,FH,FH);}
  for(var j=0;j<=n;j++){var c=t0+(t1-t0)*j/n;ps+=fpost(P[0]+ux*c,P[1]+uy*c,FH+10);}
  return o+ps;}
 function gateExt(ge){var x=ge.querySelector('.vg-ext');if(!x||x.firstChild)return;
- /* produžetak prilaza, travnjak, ograda i glavna cesta ispod slike (vidi se samo u udaljenom prikazu) */
- var ux=0.958,uy=-0.287,F=function(P,t){return (P[0]+ux*t)+','+(P[1]+uy*t);},R1=[GP1[0]+60,GP1[1]+70],R2=[GP2[0]+60,GP2[1]+70];
+ /* produžetak prilaza, travnjak, ograda i glavna cesta ispod slike; cesta paralelna s prednjim rubom parkinga i bazena */
+ var F=function(P,t){return (P[0]+UX*t)+','+(P[1]+UY*t);},D=function(P,k){return [P[0]+DX*k,P[1]+DY*k];},
+ R1=D(GP1,60),R2=D(GP2,60),RL=D(R1,85),RB=D(R1,170),A=D(GP1,-GL),B=D(GP2,-GL),LX=D(R2,40),ang=Math.atan2(UY,UX)*180/Math.PI;
  x.innerHTML='<defs><linearGradient id="vgFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16301a" stop-opacity="0"/><stop offset="1" stop-color="#16301a"/></linearGradient></defs>'+
  '<rect x="-700" y="1010" width="2936" height="420" fill="#16301a"/><rect x="-700" y="960" width="2936" height="52" fill="url(#vgFade)"/>'+
- '<polygon points="290,926 722,798 '+GP2[0]+','+GP2[1]+' '+GP1[0]+','+GP1[1]+'" fill="#26292e"/>'+
- '<polygon points="'+F(R1,-1400)+' '+F(R1,1600)+' '+F([R1[0]+50,R1[1]+175],1600)+' '+F([R1[0]+50,R1[1]+175],-1400)+'" fill="#202328"/>'+
- '<polyline points="'+F([R1[0]+25,R1[1]+88],-1400)+' '+F([R1[0]+25,R1[1]+88],1600)+'" stroke="#d9d4c3" stroke-width="3" stroke-dasharray="26 22" fill="none" opacity=".55"/>'+
- '<polygon points="'+GP1[0]+','+GP1[1]+' '+GP2[0]+','+GP2[1]+' '+(GP2[0]+60)+','+(GP2[1]+70)+' '+(GP1[0]+60)+','+(GP1[1]+70)+'" fill="#26292e"/>'+
- fence(GP1,-760,-8)+fence(GP2,8,960)+
- '<text class="vg-rd" x="'+(R2[0]+330)+'" y="'+(R2[1]-30)+'" transform="rotate(-16.7 '+(R2[0]+330)+' '+(R2[1]-30)+')">GLAVNA CESTA</text>';}
+ '<polygon points="'+A+' '+B+' '+GP2+' '+GP1+'" fill="#26292e"/>'+
+ '<g class="vg-road"><polygon points="'+F(R1,-1400)+' '+F(R1,1600)+' '+F(RB,1600)+' '+F(RB,-1400)+'" fill="#202328"/>'+
+ '<polyline points="'+F(RL,-1400)+' '+F(RL,1600)+'" stroke="#d9d4c3" stroke-width="3" stroke-dasharray="26 22" fill="none" opacity=".55"/></g>'+
+ '<polygon points="'+GP1+' '+GP2+' '+R2+' '+R1+'" fill="#26292e"/>'+
+ fence(GP1,-218,-8)+fence(GP2,8,960)+
+ '<text class="vg-rd vg-road" x="'+(LX[0]+300*UX)+'" y="'+(LX[1]+300*UY)+'" transform="rotate('+ang.toFixed(1)+' '+(LX[0]+300*UX)+' '+(LX[1]+300*UY)+')">GLAVNA CESTA</text>'+yardFence();}
 function gateDraw(){var ge=VS&&VS.querySelector('.vl-gate');if(!ge)return;gateExt(ge);
- var dx=GP2[0]-GP1[0],dy=GP2[1]-GP1[1],L=Math.sqrt(dx*dx+dy*dy)/2,ux=dx/L/2,uy=dy/L/2,vx=-0.78,vy=-0.62,f=0.62,a=gProg*Math.PI/180*88,ca=Math.cos(a),sa=Math.sin(a)*f;
+ var dx=GP2[0]-GP1[0],dy=GP2[1]-GP1[1],L=Math.sqrt(dx*dx+dy*dy)/2,ux=dx/L/2,uy=dy/L/2,vx=-DX,vy=-DY,f=0.62,a=gProg*Math.PI/180*88,ca=Math.cos(a),sa=Math.sin(a)*f;
  function leaf(P,dir){var ex=P[0]+L*(dir*ca*ux+sa*vx),ey=P[1]+L*(dir*ca*uy+sa*vy),h=GH*(P===GP1?1.06:1),he=GH*(1.03),o='',n=9;
   o+=louv(P[0],P[1],ex,ey,h,he);
   o+='<polyline points="'+P[0]+','+P[1]+' '+ex+','+ey+'" class="vg-fr"/><polyline points="'+P[0]+','+(P[1]-h)+' '+ex+','+(ey-he)+'" class="vg-fr"/><polyline points="'+ex+','+ey+' '+ex+','+(ey-he)+'" class="vg-fr"/>';return o;}
