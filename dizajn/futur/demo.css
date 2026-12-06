@@ -448,3 +448,9 @@ body.tab-full .tab-open,body.tab-full .tab-hint{display:none}
 .ph-feed .rlive{position:absolute;right:10px;bottom:18px;z-index:2;font:500 .68rem Jost,sans-serif;background:rgba(0,0,0,.55)!important;padding:4px 10px!important;border-radius:99px}
 .ph-screen>.ph-feed{aspect-ratio:auto;height:0;padding-top:62.5%}
 .ph-au .ph-lr input{grid-column:1/-1}
+
+.ph-scn2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph-scn2 button{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;text-align:left;padding:10px!important;border-radius:18px;background:linear-gradient(160deg,rgba(120,100,255,.14),rgba(255,255,255,.04))!important;border:1px solid rgba(170,150,255,.32)!important}
+.ph-scn2 button:last-child:nth-child(odd){grid-column:1/-1}
+.ph-scn2 button.on{background:linear-gradient(135deg,var(--p1),var(--p2))!important;border-color:transparent!important}.ph-scn2 button.on small{color:rgba(255,255,255,.85)}
+.ph-scn2 .ph-ln b{font:500 .9rem Jost,sans-serif}.ph-scn2 small{font-size:.68rem;line-height:1.3}

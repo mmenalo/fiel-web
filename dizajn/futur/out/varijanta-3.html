@@ -525,6 +525,12 @@ body.tab-full .tab-open,body.tab-full .tab-hint{display:none}
 .ph-screen>.ph-feed{aspect-ratio:auto;height:0;padding-top:62.5%}
 .ph-au .ph-lr input{grid-column:1/-1}
 
+.ph-scn2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ph-scn2 button{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;text-align:left;padding:10px!important;border-radius:18px;background:linear-gradient(160deg,rgba(120,100,255,.14),rgba(255,255,255,.04))!important;border:1px solid rgba(170,150,255,.32)!important}
+.ph-scn2 button:last-child:nth-child(odd){grid-column:1/-1}
+.ph-scn2 button.on{background:linear-gradient(135deg,var(--p1),var(--p2))!important;border-color:transparent!important}.ph-scn2 button.on small{color:rgba(255,255,255,.85)}
+.ph-scn2 .ph-ln b{font:500 .9rem Jost,sans-serif}.ph-scn2 small{font-size:.68rem;line-height:1.3}
+
 #fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .fx main,.fx footer,.fx .top{position:relative;z-index:1}.fx .top{position:sticky;z-index:20}
 .fx section,.fx .hero{background:transparent}.fx .band{background:rgba(14,24,40,.55)}
@@ -562,7 +568,7 @@ document.addEventListener('DOMContentLoaded',function(){apply('mjesano');});})()
 <div class="row"><a class="btn gold" href="kontakt.html#upit">Dogovorite besplatan dolazak</a><a class="btn" href="#demo-sekcija">Isprobajte cijeli demo ↓</a></div>
 <p class="incl">Na besplatnom dolasku pregledamo objekt i kažemo što je moguće ugraditi.</p>
 <div class="facts"><div><b>2 god.</b><small>jamstvo i besplatno održavanje</small></div><div><b>0 €</b><small>dolazak i ponuda</small></div><div><b>1 ekipa</b><small>projekt, ugradnja i održavanje</small></div></div>
-</div><div class="hero-house"><div class="house"><div class="house-load">UČITAVAM</div><span class="house-hint">Prizemlje i Kat gore desno: pogled u sobe, klik pali svjetlo</span></div><div class="hero-scenes" role="group" aria-label="Scene"><span>Isprobajte:</span><button data-hscene="jutro">Dobro jutro</button><button data-hscene="noc">Laku noć</button><button data-hscene="film" class="nomob">Film</button><button data-hscene="van" class="nomob">Odlazak</button></div><div class="hero-quick" role="group" aria-label="Brze radnje"><button data-hq="kapija">Otvori kapiju</button><button data-hq="gore">Podigni sve žaluzine</button><button data-hq="dolje">Spusti sve žaluzine</button></div></div></div></div>
+</div><div class="hero-house"><div class="house"><div class="house-load">UČITAVAM</div><span class="house-hint">Prizemlje i Kat gore desno: pogled u sobe, klik pali svjetlo</span></div><div class="hero-scenes" role="group" aria-label="Scene"><span>Isprobajte:</span><button title="rolete gore, alarm isključen, kuhinja upaljena" data-hscene="jutro">Dobro jutro</button><button title="sve ugašeno, rolete dolje, noćni alarm" data-hscene="noc">Laku noć</button><button title="TV traka prigušena, rolete u dnevnom dolje" data-hscene="film" class="nomob">Film</button><button title="sve ugašeno, alarm i simulacija prisutnosti" data-hscene="van" class="nomob">Odlazak</button></div><div class="hero-quick" role="group" aria-label="Brze radnje"><button data-hq="kapija">Otvori kapiju</button><button data-hq="gore">Podigni sve žaluzine</button><button data-hq="dolje">Spusti sve žaluzine</button></div></div></div></div>
 <section class="demo-sec" id="demo-sekcija" data-shape="dust"><div class="wrap">
 <div class="head"><div><span class="label">Isprobajte</span><h2 style="margin-top:14px">Upravljajte kućom s mobitela</h2></div>
 <p>Aplikacija na mobitelu i zidni zaslon kakve dobiju naši klijenti, povezani s kućom iznad. Upalite svjetlo, spustite rolete ili odaberite scenu i pogledajte što se događa na kući. Demo radi samo u vašem pregledniku.</p></div>
@@ -758,6 +764,7 @@ function openWins(){return WIN.filter(function(w){return on(w[0]);});}
 function watts(){var w=140;LIGHTS.forEach(function(l){if(on(l[0]))w+=Math.round(6+pct(l[0])*.14);});if(heat)w+=620;if(play)w+=25;if(water>=0)w+=90;return w;}
 function fmt(n,d){return n.toFixed(d==null?1:d).replace('.',',');}
 function alarmTxt(){return alarm==='on'?'Uključen':alarm==='night'?'Noćni način':'Isključen';}
+function scenes2(list){return '<div class="ph-scn2">'+list.map(function(s){return '<button data-scene="'+s[0]+'" class="'+(scene===s[0]?'on':'')+'"><span class="ph-li">'+I(s[2])+'</span><span class="ph-ln"><b>'+s[1]+'</b><small>'+s[3]+'</small></span></button>';}).join('')+'</div>';}
 function scenes(list){return '<div class="ph-scenes">'+list.map(function(s){return '<button data-scene="'+s[0]+'" class="'+(scene===s[0]?'on':'')+'">'+I(s[2])+'<span>'+s[1]+'</span></button>';}).join('')+'</div>';}
 function coverRow(id,name){var p=pos(id);return '<div class="ph-cv"><div class="ph-cvh"><span>'+name+'<small>'+(p===0?'zatvoreno':p===100?'otvoreno':'otvoreno '+p+' %')+'</small></span><b>'+p+'<small>%</small></b></div><div class="ph-b3"><button data-cover="'+id+'" data-to="100">'+I('up')+'Gore</button><button data-cover="'+id+'" data-to="stop">'+I('stop')+'Stop</button><button data-cover="'+id+'" data-to="0">'+I('down')+'Dolje</button></div></div>';}
 function lightRow(l){var o=on(l[0]);return '<div class="ph-lr'+(o?' on':'')+'"><span class="ph-li">'+I('bulb')+'</span><span class="ph-ln">'+l[1]+(o&&l[4]?'<small>'+pct(l[0])+' %</small>':'')+'</span>'+sw('L:'+l[0],o,l[1])+(o&&l[4]?'<input type="range" min="5" max="100" value="'+pct(l[0])+'" data-dim="'+l[0]+'" aria-label="Jačina: '+l[1]+'">':'')+'</div>';}
@@ -769,7 +776,7 @@ V.home=function(){var h=new Date().getHours(),g=h<10?'Dobro jutro':h<18?'Dobar d
  (ow.length?'<button class="ph-warn" data-go="security">'+I('door')+'<span><small>Pažnja</small>'+ow[0][1]+(ow[0][0].indexOf('vrata')>-1?' otvorena':' otvoren prozor')+(ow.length>1?' i još '+(ow.length-1):'')+'</span></button>':'<div class="ph-ok">'+I('shield')+'Svi prozori i vrata zatvoreni</div>')+
  '<div class="ph-2"><div class="ph-card'+(alarm!=='off'?' armed':'')+'"><small>Alarm</small><b>'+alarmTxt()+'</b><button class="ph-pill" data-act="alarm">'+(alarm==='off'?'Uključi':'Isključi')+'</button></div>'+
  '<div class="ph-card"><small>Rasvjeta</small><b>'+nOn()+' upaljeno</b><button class="ph-pill" data-act="alloff">Ugasi sve</button></div></div>'+
- '<div class="ph-lbl">Scene</div>'+scenes([['dan','Dan','sun'],['vecer','Večer','bulb'],['film','Film','film'],['noc','Laku noć','moon'],['van','Odlazak','lock']])+
+ '<div class="ph-lbl">Brze scene</div>'+scenes2([['jutro','Dobro jutro','sun','rolete gore, alarm isključen, kuhinja upaljena'],['vecer','Večer','bulb','prizemlje i hodnik upaljeni, spavaće sobe zatamnjene'],['film','Film','film','TV traka prigušena, rolete u dnevnom dolje'],['noc','Laku noć','moon','sve ugašeno, rolete dolje, noćni alarm'],['van','Odlazak','lock','sve ugašeno, alarm i simulacija prisutnosti']])+
  '<button class="ph-card wide ph-poolc" data-go="pool"><span class="ph-li big'+(PL.light?' lit':'')+'">'+I('pool')+'</span><span class="ph-ln"><b>Bazen '+fmt(PL.t)+' °C</b><small>pH '+fmt(PL.ph,2)+' · ORP '+Math.round(PL.orp)+' mV'+(PL.heat?' · grije se':'')+'</small></span><span class="ph-go">'+I('back')+'</span></button>'+
  '<div class="ph-3"><button data-go="climate"><small>Dnevni</small><b>'+fmt(CUR.dnevni)+'°</b></button><button data-go="blinds"><small>Žaluzine</small><b>'+cl+'/'+COVERS.length+'</b><i>spuštene</i></button><button data-go="energy"><small>Potrošnja</small><b>'+fmt(watts()/1000,2)+'</b><i>kW</i></button></div>';};
 V.rooms=function(){var R=ROOMS.filter(function(r){return r.k===room;})[0],lo=R.l.some(on);
