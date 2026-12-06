@@ -559,7 +559,7 @@ def page(theme, name, ghost=False, particles=False, dark_band=False):
 
 
 def page3():
-    html = page("dark", "Varijanta 3: Puni efekt", ghost=True)
+    html = page("dark", "Pametna kuća, video nadzor i alarmi, Zagreb", ghost=True)
     html = html.replace(APP, '<div class="hero-house"><div class="house"><div class="house-load">UČITAVAM</div><span class="house-hint">Prizemlje i Kat gore desno: pogled u sobe, klik pali svjetlo</span></div><div class="hero-scenes" role="group" aria-label="Scene"><span>Isprobajte:</span><button data-hscene="jutro">Dobro jutro</button><button data-hscene="noc">Laku noć</button><button data-hscene="film" class="nomob">Film</button><button data-hscene="van" class="nomob">Odlazak</button></div><div class="hero-quick" role="group" aria-label="Brze radnje"><button data-hq="kapija">Otvori kapiju</button><button data-hq="gore">Podigni sve žaluzine</button><button data-hq="dolje">Spusti sve žaluzine</button></div></div>')
     html = html.replace('.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;', '.hero .wrap{display:grid;grid-template-columns:.78fr 1.22fr;')
     html = html.replace(LOGO_DARK, '<img class="logo logo-img" src="fiel-logo.svg" alt="Fiel Node d.o.o." width="1222" height="600">', 1)
