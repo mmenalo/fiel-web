@@ -478,12 +478,12 @@ function gateExt(ge){var x=ge.querySelector('.vg-ext');if(!x||x.firstChild)retur
  /* produžetak prilaza, travnjak, ograda i glavna cesta ispod slike; cesta paralelna s prednjim rubom parkinga i bazena */
  var F=function(P,t){return (P[0]+UX*t)+','+(P[1]+UY*t);},D=function(P,k){return [P[0]+DX*k,P[1]+DY*k];},
  R1=D(GP1,60),R2=D(GP2,60),RL=D(R1,85),RB=D(R1,170),A=D(GP1,-GL),B=D(GP2,-GL),LX=D(R2,40),ang=Math.atan2(UY,UX)*180/Math.PI;
- x.innerHTML='<defs><linearGradient id="vgFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16301a" stop-opacity="0"/><stop offset="1" stop-color="#16301a"/></linearGradient></defs>'+
+ x.innerHTML='<defs><linearGradient id="vgFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16301a" stop-opacity="0"/><stop offset="1" stop-color="#16301a"/></linearGradient><pattern id="vgAsN" patternUnits="userSpaceOnUse" width="240" height="100"><image href="vila/asfalt-n.jpg" width="240" height="100"/></pattern><pattern id="vgAsD" patternUnits="userSpaceOnUse" width="240" height="100"><image href="vila/asfalt-d.jpg" width="240" height="100"/></pattern></defs>'+
  '<rect x="-700" y="1010" width="2936" height="420" fill="#16301a"/><rect x="-700" y="960" width="2936" height="52" fill="url(#vgFade)"/>'+
- '<polygon points="'+A+' '+B+' '+GP2+' '+GP1+'" fill="#26292e"/>'+
+ '<polygon points="'+A+' '+B+' '+GP2+' '+GP1+'" class="vg-as"/>'+
  '<g class="vg-road"><polygon points="'+F(R1,-1400)+' '+F(R1,1600)+' '+F(RB,1600)+' '+F(RB,-1400)+'" fill="#202328"/>'+
  '<polyline points="'+F(RL,-1400)+' '+F(RL,1600)+'" stroke="#d9d4c3" stroke-width="3" stroke-dasharray="26 22" fill="none" opacity=".55"/></g>'+
- '<polygon points="'+GP1+' '+GP2+' '+R2+' '+R1+'" fill="#26292e"/>'+
+ '<polygon points="'+GP1+' '+GP2+' '+R2+' '+R1+'" class="vg-as"/>'+
  fence(GP1,-218,-8)+fence(GP2,8,960)+
  '<text class="vg-rd vg-road" x="'+(LX[0]+300*UX)+'" y="'+(LX[1]+300*UY)+'" transform="rotate('+ang.toFixed(1)+' '+(LX[0]+300*UX)+' '+(LX[1]+300*UY)+')">GLAVNA CESTA</text>'+yardFence();}
 function gateDraw(){var ge=VS&&VS.querySelector('.vl-gate');if(!ge)return;gateExt(ge);

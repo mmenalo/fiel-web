@@ -100,7 +100,7 @@ footer .big{font:500 clamp(3.5rem,12vw,8rem)/0.8 Jost,sans-serif;letter-spacing:
  .top .cta{order:2;margin-left:0}.top .menu-b{order:3;margin-left:0}
  html.menu-lock,html.menu-lock body{overflow:hidden}
 }
-html,body{overflow-x:clip}.pgh{overflow-x:clip}.mslot{display:none}.incl{color:var(--muted);font-size:.95rem;margin-top:14px;max-width:30em}@media (max-width:700px){.mslot{display:block;height:min(36vw,150px);margin:4px 0}.sol .wrap{gap:10px}.sol-list{grid-template-columns:1fr!important;gap:8px}.sol-list [data-s]{padding:14px 16px!important}.sol-list .sol-more{opacity:1}.band-slot{height:min(32vw,140px)}}.fx .top,.fx .top.scrolled{z-index:50;background:#070d17;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px -12px rgba(0,0,0,.8)}.fx .contact .wrap{grid-template-columns:minmax(0,600px);align-items:start;gap:28px}.fx .contact .row{margin-top:4px}.fx .contact{min-height:420px}.top .logo-img{height:68px;width:auto;display:block}.top .wrap{height:86px}@media (max-width:560px){.top .logo-img{height:50px}.top .wrap{height:70px}}.demo-sec .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.quote blockquote{font:300 clamp(1.5rem,2.6vw,2.3rem)/1.35 Jost,sans-serif;color:var(--ink);margin:18px 0 14px;max-width:30em}.quote .q-who{color:var(--muted);font:500 .8rem 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}.sol-nav{display:none}@media (max-width:700px){.fx .sol-list{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px!important;padding-bottom:6px;scrollbar-width:none;margin:0 -20px;padding-left:20px;padding-right:20px;scroll-padding:0 20px}.fx .sol-list::-webkit-scrollbar{display:none}.fx .sol-list [data-s]{flex:0 0 78%;scroll-snap-align:start;padding:18px!important}.sol-nav{display:flex;align-items:center;gap:10px;margin-top:12px}.sol-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:rgba(17,29,48,.8);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}.sol-dots{display:flex;gap:6px;flex:1;justify-content:center}.sol-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2)}.sol-dots i.on{background:var(--gold);width:18px;border-radius:9px}}html,body{overflow-x:clip}.pgh{overflow-x:clip}.mslot{display:none}.incl{color:var(--muted);font-size:.95rem;margin-top:14px;max-width:30em}@media (max-width:700px){.mslot{display:block;height:min(36vw,150px);margin:4px 0}.sol .wrap{gap:10px}.sol-list{grid-template-columns:1fr!important;gap:8px}.sol-list [data-s]{padding:14px 16px!important}.sol-list .sol-more{opacity:1}.band-slot{height:min(32vw,140px)}}.fx .top,.fx .top.scrolled{z-index:50;background:#070d17;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px -12px rgba(0,0,0,.8)}.fx .contact .wrap{grid-template-columns:minmax(0,600px);align-items:start;gap:28px}.fx .contact .row{margin-top:4px}.fx .contact{min-height:420px}.top .logo-img{height:68px;width:auto;display:block}.top .wrap{height:86px}@media (max-width:560px){.top .logo-img{height:50px}.top .wrap{height:70px}}.demo-sec .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
 .demo-sec .head p{color:var(--muted);max-width:30em}
 .demo-stage{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:center;margin-top:40px}
 .house{position:relative;height:640px;border-radius:28px;background:linear-gradient(180deg,#050a14 0%,#0b1630 38%,#0f2238 60%,#0a1410 100%);overflow:hidden;box-shadow:0 0 0 1px rgba(190,205,228,.12),0 40px 90px -40px rgba(0,0,0,.9)}
@@ -438,6 +438,7 @@ html,body{overflow-x:clip}.pgh{overflow-x:clip}.mslot{display:none}.incl{color:v
 .house:not(.vday) .vg-far{filter:brightness(.55)}.house.vday .vg-sl{fill:#454b53}.house.vday .vg-se{stroke:#9aa2ad}.vg-led{fill:#7a5a1c}.vg-led.on{fill:#f3c66b;filter:drop-shadow(0 0 6px #f3c66b)}
 .vg-t{font:600 30px Jost,sans-serif;letter-spacing:3px;text-transform:uppercase;fill:#f3c66b;paint-order:stroke;stroke:rgba(8,15,26,.85);stroke-width:8px;opacity:0;transition:opacity .4s}
 .vg-fe{fill:none;stroke:#8a7a62;stroke-width:5;stroke-linecap:round}.vg-fe.t{stroke-width:3;opacity:.8}
+.vg-as{fill:url(#vgAsN)}.house.vday .vg-as{fill:url(#vgAsD)}
 .vg-road{opacity:0;transition:opacity .6s}.house.gview .vg-road{opacity:1}
 .vg-rd{font:600 26px Jost,sans-serif;letter-spacing:6px;fill:rgba(233,238,245,.45)}
 .vg-hl{fill:none;stroke:rgba(243,198,107,.75);stroke-width:4;opacity:0;transition:opacity .4s}
@@ -671,7 +672,8 @@ document.addEventListener('DOMContentLoaded',function(){apply('mjesano');});})()
 <a data-s="door" href="pametne-brave.html"><b>Pametne brave</b><span>Otisak prsta, šifra, kartica ili mobitel, s popisom ulazaka.</span><i class="sol-more">Pametne brave ↗</i></a>
 <a data-s="door" href="alarmni-sustav.html"><b>Samostalni alarm Ajax</b><span>Bežični alarm za objekte bez pametne kuće.</span><i class="sol-more">Alarm Ajax ↗</i></a>
 <a data-s="zgrada" href="mrezna-oprema.html"><b>Mreža i Wi-Fi</b><span>Ubiquiti mreža i Wi-Fi za cijeli objekt i dvorište.</span><i class="sol-more">Mrežna oprema ↗</i></a>
-</div></div></section>
+</div>
+<div class="sol-nav" aria-hidden="true"><button type="button" data-sol="-1" tabindex="-1">‹</button><span class="sol-dots"></span><button type="button" data-sol="1" tabindex="-1">›</button></div></div></section>
 <section class="band" data-shape="villa" data-x="2.6"><div class="wrap"><span class="label">Kako radimo</span><h2 style="margin-top:14px">Od prvog razgovora <em>do predaje</em></h2><div class="mslot band-slot" aria-hidden="true"></div>
 <div class="grid4">
 <div class="card up"><span class="n">01</span><h3>Dolazak</h3><p>Pogledamo objekt i dogovorimo što vam treba. Besplatno.</p></div>
@@ -679,7 +681,7 @@ document.addEventListener('DOMContentLoaded',function(){apply('mjesano');});})()
 <div class="card up"><span class="n">03</span><h3>Ugradnja</h3><p>Ugradimo, povežemo i podesimo sustav.</p></div>
 <div class="card up"><span class="n">04</span><h3>Predaja i podrška</h3><p>Pokažemo kako se koristi i predamo dokumentaciju i pristup. Sustav je vaš.</p></div>
 </div></div></section>
-<section class="contact" id="kontakt" data-shape="villa" data-x="2.9" data-mshape="dust"><div class="wrap"><div><span class="label">Kontakt</span><h2 style="margin-top:14px">Recite nam što planirate</h2><a class="phone" href="tel:+38598802490">+385 98 802 490</a></div>
+<section class="quote" data-shape="dust"><div class="wrap"><span class="label">Iskustvo klijenta</span><blockquote>„Ovdje dolazi izjava stvarnog klijenta ili arhitekta, u dvije do tri rečenice.”</blockquote><p class="q-who">Ime i prezime · mjesto ili vrsta objekta</p><p><span class="check">Čeka stvarnu izjavu: tekst, ime i mjesto, uz dopuštenje osobe</span></p></div></section><section class="contact" id="kontakt" data-shape="villa" data-x="2.9" data-mshape="dust"><div class="wrap"><div><span class="label">Kontakt</span><h2 style="margin-top:14px">Recite nam što planirate</h2><a class="phone" href="tel:+38598802490">+385 98 802 490</a></div>
 <div class="row" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn gold" href="tel:+38598802490">Nazovite</a><a class="btn" href="kontakt.html">Pošaljite upit</a><a class="btn" href="kontakt.html#prikaz-upit">Dogovorite prikaz sustava</a></div><p class="prikaz-note">Prije odluke možemo vam pokazati kako sustav radi, na tabletu na sastanku ili kratkim videopozivom.</p></div></section>
 </main>
 <footer><div class="wrap">© 2026 Fiel Node d.o.o. · Rušiščak 5b, Zagreb · <a href="privatnost.html" style="color:inherit">Privatnost i sigurnost</a> · <a href="blog.html" style="color:inherit">Blog</a> · <a href="pravila-privatnosti.html" style="color:inherit">Pravila privatnosti</a><div class="big" aria-hidden="true">FIEL</div></div></footer>
@@ -1216,12 +1218,12 @@ function gateExt(ge){var x=ge.querySelector('.vg-ext');if(!x||x.firstChild)retur
  /* produžetak prilaza, travnjak, ograda i glavna cesta ispod slike; cesta paralelna s prednjim rubom parkinga i bazena */
  var F=function(P,t){return (P[0]+UX*t)+','+(P[1]+UY*t);},D=function(P,k){return [P[0]+DX*k,P[1]+DY*k];},
  R1=D(GP1,60),R2=D(GP2,60),RL=D(R1,85),RB=D(R1,170),A=D(GP1,-GL),B=D(GP2,-GL),LX=D(R2,40),ang=Math.atan2(UY,UX)*180/Math.PI;
- x.innerHTML='<defs><linearGradient id="vgFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16301a" stop-opacity="0"/><stop offset="1" stop-color="#16301a"/></linearGradient></defs>'+
+ x.innerHTML='<defs><linearGradient id="vgFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16301a" stop-opacity="0"/><stop offset="1" stop-color="#16301a"/></linearGradient><pattern id="vgAsN" patternUnits="userSpaceOnUse" width="240" height="100"><image href="vila/asfalt-n.jpg" width="240" height="100"/></pattern><pattern id="vgAsD" patternUnits="userSpaceOnUse" width="240" height="100"><image href="vila/asfalt-d.jpg" width="240" height="100"/></pattern></defs>'+
  '<rect x="-700" y="1010" width="2936" height="420" fill="#16301a"/><rect x="-700" y="960" width="2936" height="52" fill="url(#vgFade)"/>'+
- '<polygon points="'+A+' '+B+' '+GP2+' '+GP1+'" fill="#26292e"/>'+
+ '<polygon points="'+A+' '+B+' '+GP2+' '+GP1+'" class="vg-as"/>'+
  '<g class="vg-road"><polygon points="'+F(R1,-1400)+' '+F(R1,1600)+' '+F(RB,1600)+' '+F(RB,-1400)+'" fill="#202328"/>'+
  '<polyline points="'+F(RL,-1400)+' '+F(RL,1600)+'" stroke="#d9d4c3" stroke-width="3" stroke-dasharray="26 22" fill="none" opacity=".55"/></g>'+
- '<polygon points="'+GP1+' '+GP2+' '+R2+' '+R1+'" fill="#26292e"/>'+
+ '<polygon points="'+GP1+' '+GP2+' '+R2+' '+R1+'" class="vg-as"/>'+
  fence(GP1,-218,-8)+fence(GP2,8,960)+
  '<text class="vg-rd vg-road" x="'+(LX[0]+300*UX)+'" y="'+(LX[1]+300*UY)+'" transform="rotate('+ang.toFixed(1)+' '+(LX[0]+300*UX)+' '+(LX[1]+300*UY)+')">GLAVNA CESTA</text>'+yardFence();}
 function gateDraw(){var ge=VS&&VS.querySelector('.vl-gate');if(!ge)return;gateExt(ge);
@@ -1550,6 +1552,11 @@ function dustNow(){if(window.fielTabDust)window.fielTabDust();}setTimeout(dustNo
   var sol=document.querySelector('.sol');if(sol){var cards=[].slice.call(sol.querySelectorAll('[data-s]'));
     function act(c){cards.forEach(function(k){k.classList.toggle('act',k===c)});sol.dataset.shape=c.dataset.s;sol.dataset.locked='';if(window.fielShape)window.fielShape(c.dataset.s,innerWidth<700?0:-2.6);}
     cards.forEach(function(c){c.addEventListener('mouseenter',function(){act(c)});c.addEventListener('click',function(){act(c)});c.addEventListener('focus',function(){act(c)});});}
+
+  var sl=document.querySelector('.sol-list'),sd=document.querySelector('.sol-dots');if(sl&&sd){var cs=[].slice.call(sl.querySelectorAll('[data-s]'));sd.innerHTML=cs.map(function(){return '<i></i>'}).join('');var dts=[].slice.call(sd.children);
+    function cur(){var i=Math.round(sl.scrollLeft/((cs[0].offsetWidth||1)+10));i=Math.max(0,Math.min(cs.length-1,i));dts.forEach(function(d,k){d.classList.toggle('on',k===i)});return i;}
+    sl.addEventListener('scroll',cur,{passive:true});cur();
+    [].forEach.call(document.querySelectorAll('[data-sol]'),function(b){b.addEventListener('click',function(){var i=Math.max(0,Math.min(cs.length-1,cur()+(+b.dataset.sol)));sl.scrollTo({left:i*(cs[0].offsetWidth+10),behavior:'smooth'});});});}
   var top=document.querySelector('.top');addEventListener('scroll',function(){top.classList.toggle('scrolled',scrollY>40)},{passive:true});
   var clk=document.getElementById('sat');if(clk){(function u(){clk.textContent=new Date().toLocaleTimeString('hr-HR');setTimeout(u,1000)})();}
 })();

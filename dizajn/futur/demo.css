@@ -336,6 +336,7 @@
 .house:not(.vday) .vg-far{filter:brightness(.55)}.house.vday .vg-sl{fill:#454b53}.house.vday .vg-se{stroke:#9aa2ad}.vg-led{fill:#7a5a1c}.vg-led.on{fill:#f3c66b;filter:drop-shadow(0 0 6px #f3c66b)}
 .vg-t{font:600 30px Jost,sans-serif;letter-spacing:3px;text-transform:uppercase;fill:#f3c66b;paint-order:stroke;stroke:rgba(8,15,26,.85);stroke-width:8px;opacity:0;transition:opacity .4s}
 .vg-fe{fill:none;stroke:#8a7a62;stroke-width:5;stroke-linecap:round}.vg-fe.t{stroke-width:3;opacity:.8}
+.vg-as{fill:url(#vgAsN)}.house.vday .vg-as{fill:url(#vgAsD)}
 .vg-road{opacity:0;transition:opacity .6s}.house.gview .vg-road{opacity:1}
 .vg-rd{font:600 26px Jost,sans-serif;letter-spacing:6px;fill:rgba(233,238,245,.45)}
 .vg-hl{fill:none;stroke:rgba(243,198,107,.75);stroke-width:4;opacity:0;transition:opacity .4s}

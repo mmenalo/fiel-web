@@ -108,7 +108,15 @@ PAGES = {
     "pravila-privatnosti": dict(shape="dust", x="0", hero_fig="", shapes=["dust"]),
 }
 
-CSS = """
+CSS = """.tiles .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);margin-bottom:14px}.tiles .ic svg{width:24px;height:24px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(36px,6vw,72px)}.alt.rev .alt-t{order:2}.alt-t h3{font:500 clamp(1.4rem,2.2vw,1.9rem) Jost,sans-serif;color:var(--ink);margin:0 0 14px}.alt-t p{color:var(--muted);margin:0 0 12px;max-width:34em}.alt-t ul{margin:4px 0 14px;padding-left:20px;display:grid;gap:6px;color:var(--muted)}.alt-t ul b{color:var(--ink);font-weight:500}
+.alt-f{position:relative;padding:0 0 26px 26px}.alt-f::before{content:"";position:absolute;left:0;bottom:0;width:72%;height:70%;border-radius:18px;background:linear-gradient(135deg,rgba(217,173,82,.5),rgba(217,173,82,.12))}.alt.rev .alt-f{padding:0 26px 26px 0}.alt.rev .alt-f::before{left:auto;right:0;background:linear-gradient(225deg,rgba(94,168,240,.5),rgba(94,168,240,.12))}#glazba .alt-f::before{background:linear-gradient(135deg,rgba(177,140,247,.55),rgba(177,140,247,.12))}
+.mk{position:relative;background:linear-gradient(160deg,#1d1940,#141230);border:1px solid rgba(190,205,228,.18);border-radius:20px;padding:20px;display:grid;gap:10px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8);font-family:Jost,sans-serif}.mk-h{font:600 1.05rem Orbitron,Jost,sans-serif;letter-spacing:.04em;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mk-h em{font:500 .8rem Jost,sans-serif;font-style:normal;color:#8bd17c}
+.mk-r,.mk-v{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(255,255,255,.06);border-radius:12px;padding:11px 14px;color:#e9eef5}.mk-r b,.mk-v b{font-weight:500}.mk-r span{color:#c3cad3;font-size:.9rem}.mk-r .ok{color:#8bd17c}.mk-r .ok::before{content:"●";margin-right:6px;font-size:.7em}.mk img{width:100%;border-radius:12px;aspect-ratio:16/8;object-fit:cover;display:block}
+.mk-v i{flex:0 0 46%;height:6px;border-radius:9px;background:linear-gradient(90deg,#f7931e var(--v),rgba(255,255,255,.12) var(--v))}.mk-v.off{opacity:.5}
+.mk-q{grid-template-columns:1fr 1fr}.mk-q span{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:14px;padding:14px;color:#e9eef5;font-size:.95rem}.mk-q span svg{flex:0 0 22px;width:22px;height:22px;fill:none;stroke:#f7931e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mk-q span.on{background:#f7931e;color:#1b1406}.mk-q span.on svg{stroke:#1b1406}
+@media (max-width:860px){.alt{grid-template-columns:1fr}.alt.rev .alt-t{order:0}}
+
 /* podstranice */
 .pgh{position:relative;padding:88px 0 56px}.pgh .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .pgh h1{margin-top:16px;font-size:clamp(2.2rem,5vw,3.9rem);line-height:1.05}.pgh p.lead{color:var(--muted);font-size:1.12rem;max-width:34em;margin-top:22px}
@@ -236,6 +244,7 @@ def convert(slug, body, P):
     # zamjene
     rest = rest.replace("%%CONTACT%%", CONTACT).replace("%%PLAN%%", PLAN_DARK).replace("%%PHONE_HOME%%", P.get("phone", ""))
     rest = rest.replace("%%ILL_PRESJEK%%", "").replace("%%GRIJANJE%%", GRIJANJE)
+    rest = re.sub(r"%%IC:(\w+)%%", lambda mm: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{B.NIC[mm.group(1)]}"/></svg>', rest)
     rest = re.sub(r'<figure class="photo">.*?</figure>', '', rest, flags=re.S)
     rest = rest.replace('class="btn btn-solid"', 'class="btn gold"').replace('<section class="contact" id="kontakt">', '<section class="upit" id="kontakt" data-shape="villa" data-x="2.9" data-mshape="dust">')
     rest = rest.replace('class="wrap contact-grid"', 'class="wrap upit-grid"')

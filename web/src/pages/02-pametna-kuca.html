@@ -16,16 +16,44 @@
 <section id="sustav">
   <div class="wrap">
     <div class="head"><h2>Što sustav radi</h2></div>
-    <div class="lined three">
-      <div id="rasvjeta"><h3>Rasvjeta</h3><p>Svjetla se pale i gase prema dobu dana, prisutnosti ili jednom dodiru. Možete napraviti scene, npr. „večer” ili „film”. <a href="pametna-rasvjeta.html" style="color:#f3c66b">Više o rasvjeti</a></p></div>
-      <div id="rolete"><h3>Rolete</h3><p>Spuštaju se kad sunce upire u prozor ili kad odlazite, a dižu se ujutro. Upravljate pojedinačno ili cijelom kućom odjednom.</p></div>
-      <div id="grijanje"><h3>Grijanje i hlađenje</h3><p>Temperatura po prostorijama i raspored po danima. S puta grijanje uključite s mobitela, da kuća bude topla kad stignete.</p></div>
-      <div id="alarm"><h3>Alarm</h3><p>Jednim dodirom uključujete alarm, spuštate rolete, gasite svjetla i zaključavate vrata. Kod provale se pale sirena i svjetla, a vi dobivate obavijest na mobitel. Za objekte bez pametne kuće ugrađujemo <a href="alarmni-sustav.html" style="color:#f3c66b">bežični alarm Ajax</a>.</p></div>
-      <div><h3>Pametna brava</h3><p>Vrata se zaključavaju sama. Pristup možete dati ukućanima, čistačici ili majstoru na određeno vrijeme, i vidjeti tko je kada ušao.</p></div>
-      <div><h3>Simulacija prisutnosti</h3><p>Dok ste odsutni, svjetla i rolete rade kao da ste kod kuće.</p></div>
-      <div><h3>Kamere</h3><p>Slika s kamera na zidnom zaslonu i mobitelu. Portafon radi zasebno, sa svojim unutarnjim zaslonom i aplikacijom.</p></div>
-      <div><h3>Bazen</h3><p>Filtracija, grijanje, rasvjeta i razina vode, uz praćenje temperature i kvalitete vode.</p></div>
-      <div><h3>Mreža</h3><p>Ubiquiti UniFi oprema pokriva cijeli objekt i odvaja uređaje pametne kuće od ostatka mreže. <a href="mrezna-oprema.html" style="color:#f3c66b">Više o mreži</a></p></div>
+    <div class="lined three tiles">
+      <div id="rasvjeta"><i class="ic" style="--c:#f3c66b">%%IC:bulb%%</i><h3>Rasvjeta</h3><p>Svjetla se pale i gase prema dobu dana, prisutnosti ili jednom dodiru. Možete napraviti scene, npr. „večer” ili „film”. <a href="pametna-rasvjeta.html" style="color:#f3c66b">Više o rasvjeti</a></p></div>
+      <div id="rolete"><i class="ic" style="--c:#5ea8f0">%%IC:blind%%</i><h3>Rolete</h3><p>Spuštaju se kad sunce upire u prozor ili kad odlazite, a dižu se ujutro. Upravljate pojedinačno ili cijelom kućom odjednom.</p></div>
+      <div id="grijanje"><i class="ic" style="--c:#f08a4b">%%IC:therm%%</i><h3>Grijanje i hlađenje</h3><p>Temperatura po prostorijama i raspored po danima. S puta grijanje uključite s mobitela, da kuća bude topla kad stignete.</p></div>
+      <div id="alarm"><i class="ic" style="--c:#ef5b5b">%%IC:shield%%</i><h3>Alarm</h3><p>Jednim dodirom uključujete alarm, spuštate rolete, gasite svjetla i zaključavate vrata. Kod provale se pale sirena i svjetla, a vi dobivate obavijest na mobitel. Za objekte bez pametne kuće ugrađujemo <a href="alarmni-sustav.html" style="color:#f3c66b">bežični alarm Ajax</a>.</p></div>
+      <div><i class="ic" style="--c:#3fc7b4">%%IC:lock%%</i><h3>Pametna brava</h3><p>Vrata se zaključavaju sama. Pristup možete dati ukućanima, čistačici ili majstoru na određeno vrijeme, i vidjeti tko je kada ušao.</p></div>
+      <div><i class="ic" style="--c:#b18cf7">%%IC:music%%</i><h3>Glazba</h3><p>Glazba u jednoj sobi, na cijelom katu ili u cijeloj kući, s glasnoćom za svaku prostoriju. <a href="#glazba" style="color:#f3c66b">Više o glazbi</a></p></div>
+      <div><i class="ic" style="--c:#8bd17c">%%IC:home%%</i><h3>Simulacija prisutnosti</h3><p>Dok ste odsutni, svjetla i rolete rade kao da ste kod kuće.</p></div>
+      <div><i class="ic" style="--c:#64748b">%%IC:cam%%</i><h3>Kamere</h3><p>Slika s kamera na zidnom zaslonu i mobitelu. Portafon radi zasebno, sa svojim unutarnjim zaslonom i aplikacijom.</p></div>
+      <div><i class="ic" style="--c:#38bdf8">%%IC:wave%%</i><h3>Bazen</h3><p>Filtracija, grijanje, rasvjeta i razina vode, uz praćenje temperature i kvalitete vode.</p></div>
+      <div><i class="ic" style="--c:#9aa7ff">%%IC:wifi%%</i><h3>Mreža</h3><p>Ubiquiti UniFi oprema pokriva cijeli objekt i odvaja uređaje pametne kuće od ostatka mreže. <a href="mrezna-oprema.html" style="color:#f3c66b">Više o mreži</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="aplikacija">
+  <div class="wrap">
+    <div class="head"><span class="label">Zaslon i mobitel</span><h2>Ono što trebate, na prvom zaslonu</h2></div>
+    <div class="alt">
+      <div class="alt-t"><h3>Stanje kuće na jedan pogled</h3><p>Navečer ili na putu otvorite aplikaciju i odmah vidite jesu li ulazna vrata zaključana, je li kapija zatvorena i je li alarm uključen. Odmah ispod je slika s kamera.</p><p>Ako ste nešto zaboravili, riješite to na istom zaslonu, bez traženja po izbornicima.</p></div>
+      <div class="alt-f"><div class="mk"><div class="mk-h">Kuća <em>sve u redu</em></div>
+        <div class="mk-r"><b>Ulazna vrata</b><span class="ok">zaključana</span></div>
+        <div class="mk-r"><b>Kapija</b><span class="ok">zatvorena</span></div>
+        <div class="mk-r"><b>Alarm</b><span class="ok">uključen</span></div>
+        <div class="mk-r"><b>Rolete</b><span>7 od 9 spušteno</span></div>
+        <img src="kam/prilaz-n.jpg" alt="Slika kamere na prilazu, vizualizacija" loading="lazy"></div></div>
+    </div>
+    <div class="alt rev">
+      <div class="alt-t"><h3>Brze radnje</h3><p>Na vrhu zaslona su tipke koje koristite svaki dan. Svaka pokreće nekoliko stvari odjednom:</p><ul><li><b>Otvori kapiju</b> za auto koji upravo stiže.</li><li><b>Spusti sve žaluzine</b> kad krene oluja.</li><li><b>Laku noć</b> gasi svjetla, spušta rolete i zaključava vrata.</li><li><b>Odlazak</b> gasi sve i uključuje alarm.</li></ul><p>Koje tipke stoje na vrhu, dogovaramo s vama.</p></div>
+      <div class="alt-f"><div class="mk mk-q"><span>%%IC:key%%Otvori kapiju</span><span>%%IC:blind%%Spusti sve žaluzine</span><span class="on">%%IC:moon%%Laku noć</span><span>%%IC:door%%Odlazak</span><span>%%IC:sun%%Dobro jutro</span><span>%%IC:play%%Film</span></div></div>
+    </div>
+    <div class="alt" id="glazba">
+      <div class="alt-t"><h3>Glazba po prostorijama</h3><p>Zvučnici idu u prostorije koje odaberete. U dnevnom boravku i kuhinji može svirati isti radio, a u dječjoj sobi ništa.</p><p>Izvor i glasnoću mijenjate na zidnom zaslonu ili mobitelu. Glazba može biti i dio scene, pa ujutro uz rolete krene i tihi radio u kuhinji.</p></div>
+      <div class="alt-f"><div class="mk"><div class="mk-h">Glazba <em>Radio · HR 3</em></div>
+        <div class="mk-v"><b>Dnevni boravak</b><i style="--v:45%"></i></div>
+        <div class="mk-v"><b>Kuhinja</b><i style="--v:30%"></i></div>
+        <div class="mk-v"><b>Terasa</b><i style="--v:60%"></i></div>
+        <div class="mk-v off"><b>Dječja soba</b><i style="--v:0%"></i></div></div></div>
     </div>
   </div>
 </section>
