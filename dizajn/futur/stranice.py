@@ -90,6 +90,7 @@ PAGES = {
         hero_fig=RASVJETA,
         phone=phone("mob-zaluzine.jpg", "Aplikacija na mobitelu: žaluzine i zavjesa", "Mobitel · žaluzine i zavjesa"),
         gallery=True, shapes=["lamp", "blind", "heat"]),
+    "pametna-rasvjeta": dict(shape="lamp", x="2.6", hero_fig=RASVJETA, shapes=["lamp", "dust", "blind", "lamp", "eye", "villa", "dust", "dust", "dust"]),
     "video-nadzor-i-portafoni": dict(shape="cam", x="2.4", hero_fig="", shapes=["cam", "door", "eye"]),
     "za-investitore": dict(shape="zgrada", x="2.6", hero_fig="", shapes=["dust", "zgrada", "dust"]),
     "kako-radimo": dict(shape="tablet0", x="0", hero_fig="", shapes=["lamp", "dust"]),
@@ -151,6 +152,13 @@ CSS = """
 .upit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
 .form{display:grid;gap:14px;background:rgba(17,29,48,.72);backdrop-filter:blur(8px);border:1px solid var(--line2);border-radius:24px;padding:28px}
 .form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wz{border:0;padding:0;margin:0;display:grid;gap:14px;min-width:0}.wz legend{font:500 1.1rem Jost,sans-serif;color:var(--text);margin-bottom:12px;padding:0}
+.wz-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;counter-reset:wz}.wz-steps li{counter-increment:wz;font:500 .7rem "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:3px solid var(--line2);padding-top:8px}.wz-steps li::before{content:counter(wz) ". "}.wz-steps li.on{color:#f3c66b;border-color:#d9ad52}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.form .chip{display:block;cursor:pointer}.chip input{position:absolute;opacity:0;pointer-events:none}.chip span{display:inline-block;padding:10px 16px;border-radius:99px;border:1px solid var(--line2);font:400 .98rem "Source Sans 3",sans-serif;color:var(--text);text-transform:none;letter-spacing:0;transition:background .2s,border-color .2s}.chip input:checked+span{background:rgba(217,173,82,.18);border-color:#d9ad52;color:#f3c66b}.chip input:focus-visible+span{outline:2px solid #f3c66b}
+.wz[hidden],.wz-nav [hidden]{display:none!important}.chip input:checked+span{color:inherit!important;font-weight:600;background:rgba(217,173,82,.28)!important}
+.wz-nav{display:flex;gap:10px;justify-content:flex-end}.wz-nav .btn{width:auto}
+@media (max-width:560px){.wz-steps li{font-size:.6rem}}
+
 .form label{display:grid;gap:6px;font:500 .8rem "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
 .form input,.form select,.form textarea{font:400 1rem "Source Sans 3",sans-serif;color:var(--ink);background:rgba(5,9,16,.6);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;text-transform:none;letter-spacing:0}
 .form textarea{min-height:110px;resize:vertical}.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid rgba(243,198,107,.6);border-color:transparent}
@@ -261,6 +269,7 @@ def build_page(fn):
     PH = {"alarmni-sustav": "Npr. želim alarm za prizemnu kuću u Zagrebu.",
           "mrezna-oprema": "Npr. Wi-Fi je slab na katu i u uredu.",
           "video-nadzor-i-portafoni": "Npr. četiri kamere oko kuće i IP portafon na ulazu.",
+          "pametna-rasvjeta": "Npr. rasvjeta s prigušivanjem i scenama u stanu od 90 m².",
           "pametna-kuca": "Npr. rasvjeta, rolete i grijanje u kući od 180 m².",
           "kontakt": "Npr. što želite ugraditi i u kakav objekt."}
     main = main.replace("Npr. rasvjeta i rolete u stanu od 90 m² i video portafon.", PH.get(slug, "Npr. što želite ugraditi i u kakav objekt."))

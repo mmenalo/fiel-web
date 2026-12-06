@@ -528,7 +528,7 @@ NIC = {"bulb": "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c
  "tel": "M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"}
 MEGA = [
  ("Pametna kuća", "pametna-kuca", [
-   ("Sustav", [("home", "Pametna kuća: pregled", "pametna-kuca.html"), ("bulb", "Rasvjeta, rolete i scene", "pametna-kuca.html#sustav"), ("therm", "Grijanje po prostorijama", "pametna-kuca.html#grijanje-raspored"), ("bolt", "Automatizacije", "pametna-kuca.html#automatizacije")]),
+   ("Sustav", [("home", "Pametna kuća: pregled", "pametna-kuca.html"), ("bulb", "Pametna rasvjeta", "pametna-rasvjeta.html"), ("therm", "Grijanje po prostorijama", "pametna-kuca.html#grijanje-raspored"), ("bolt", "Automatizacije", "pametna-kuca.html#automatizacije")]),
    ("Prije ugradnje", [("build", "Novogradnja ili postojeća kuća", "pametna-kuca.html#novogradnja"), ("net", "Lokalno, bez pretplate", "pametna-kuca.html#lokalno"), ("q", "Pitanja prije ugradnje", "pametna-kuca.html#pitanja")]),
    ("Isprobajte", [("play", "Demo aplikacije", "varijanta-3.html#demo-sekcija"), ("steps", "Kako radimo", "kako-radimo.html")])]),
  ("Sigurnost", "", [
@@ -538,7 +538,7 @@ MEGA = [
  ("Mreža", "mrezna-oprema", [
    ("Ubiquiti oprema", [("wifi", "WiFi u cijeloj kući", "mrezna-oprema.html")])]),
 ]
-SEC_OF = {"pametna-kuca": 0, "video-nadzor-i-portafoni": 1, "alarmni-sustav": 1, "privatnost": 1}
+SEC_OF = {"pametna-kuca": 0, "pametna-rasvjeta": 0, "video-nadzor-i-portafoni": 1, "alarmni-sustav": 1, "privatnost": 1}
 TEL = "+385 98 802 490"
 
 
