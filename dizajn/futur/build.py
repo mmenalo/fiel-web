@@ -525,20 +525,21 @@ NIC = {"bulb": "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c
  "cam": "M3 7h12v10H3zM15 10l6-3v10l-6-3", "door": "M6 21V3h12v18M14 12h.01M3 21h18", "shield": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
  "box": "M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10", "wave": "M2 12h3l2-5 3 10 3-12 3 9 2-2h4", "lock": "M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4",
  "wifi": "M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01", "net": "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
+ "blind": "M4 4h16M5 4v12h14V4M5 8h14M5 12h14M12 16v4", "tool": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z", "key": "M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1A4 4 0 0 1 15 7zM16 10h.01",
  "tel": "M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"}
 MEGA = [
  ("Pametna kuća", "pametna-kuca", [
-   ("Sustav", [("home", "Pametna kuća: pregled", "pametna-kuca.html"), ("bulb", "Pametna rasvjeta", "pametna-rasvjeta.html"), ("therm", "Grijanje po prostorijama", "pametna-kuca.html#grijanje-raspored"), ("bolt", "Automatizacije", "pametna-kuca.html#automatizacije")]),
-   ("Prije ugradnje", [("build", "Novogradnja ili postojeća kuća", "pametna-kuca.html#novogradnja"), ("net", "Lokalno, bez pretplate", "pametna-kuca.html#lokalno"), ("q", "Pitanja prije ugradnje", "pametna-kuca.html#pitanja")]),
-   ("Isprobajte", [("play", "Demo aplikacije", "varijanta-3.html#demo-sekcija"), ("steps", "Kako radimo", "kako-radimo.html")])]),
+   ("Sustav", [("home", "Pametna kuća: pregled", "pametna-kuca.html"), ("bulb", "Pametna rasvjeta", "pametna-rasvjeta.html"), ("blind", "Rolete i žaluzine", "rolete-i-zaluzine.html"), ("therm", "Grijanje i klima", "grijanje-i-klima.html")]),
+   ("Prije ugradnje", [("build", "Novogradnja ili postojeća kuća", "pametna-kuca.html#novogradnja"), ("net", "Lokalno, bez pretplate", "pametna-kuca.html#lokalno"), ("bolt", "Automatizacije", "pametna-kuca.html#automatizacije"), ("q", "Pitanja prije ugradnje", "pametna-kuca.html#pitanja")]),
+   ("Podrška", [("play", "Demo aplikacije", "varijanta-3.html#demo-sekcija"), ("steps", "Kako radimo", "kako-radimo.html"), ("tool", "Servis i održavanje", "servis-i-odrzavanje.html")])]),
  ("Sigurnost", "", [
-   ("Video i ulaz", [("cam", "Video nadzor", "video-nadzor-i-portafoni.html#kamere"), ("door", "Portafoni", "video-nadzor-i-portafoni.html#portafon")]),
+   ("Video i ulaz", [("cam", "Video nadzor", "video-nadzor-i-portafoni.html#kamere"), ("door", "Portafoni", "video-nadzor-i-portafoni.html#portafon"), ("key", "Pametne brave", "pametne-brave.html")]),
    ("Alarm Ajax", [("shield", "Bežični alarm", "alarmni-sustav.html"), ("box", "Primjer kompleta za stan", "alarmni-sustav.html#komplet"), ("wave", "Ugradnja bez štemanja", "alarmni-sustav.html#bezicno")]),
-   ("Vaši podaci", [("lock", "Privatnost", "privatnost.html")])]),
+   ("Vaši podaci", [("lock", "Privatnost", "privatnost.html"), ("q", "Što kamera smije snimati", "video-nadzor-i-portafoni.html#pravila")])]),
  ("Mreža", "mrezna-oprema", [
    ("Ubiquiti oprema", [("wifi", "WiFi u cijeloj kući", "mrezna-oprema.html")])]),
 ]
-SEC_OF = {"pametna-kuca": 0, "pametna-rasvjeta": 0, "video-nadzor-i-portafoni": 1, "alarmni-sustav": 1, "privatnost": 1}
+SEC_OF = {"pametna-kuca": 0, "pametna-rasvjeta": 0, "rolete-i-zaluzine": 0, "grijanje-i-klima": 0, "servis-i-odrzavanje": 0, "pametne-brave": 1, "video-nadzor-i-portafoni": 1, "alarmni-sustav": 1, "privatnost": 1}
 TEL = "+385 98 802 490"
 
 
