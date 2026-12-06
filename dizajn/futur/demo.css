@@ -454,3 +454,13 @@ body.tab-full .tab-open,body.tab-full .tab-hint{display:none}
 .ph-scn2 button:last-child:nth-child(odd){grid-column:1/-1}
 .ph-scn2 button.on{background:linear-gradient(135deg,var(--p1),var(--p2))!important;border-color:transparent!important}.ph-scn2 button.on small{color:rgba(255,255,255,.85)}
 .ph-scn2 .ph-ln b{font:500 .9rem Jost,sans-serif}.ph-scn2 small{font-size:.68rem;line-height:1.3}
+
+.vl-bzc{position:absolute;pointer-events:none;opacity:0;transition:opacity .6s,background .6s;clip-path:polygon(7% 45%,58.8% 8.8%,92.7% 40.3%,33.3% 87%);filter:blur(2px)}
+.ph-pcol{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0 4px}
+.ph-pcol button{display:grid;justify-items:center;gap:4px;padding:4px 0!important}
+.ph-pcol i{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.15),0 0 12px -2px var(--c)}
+.ph-pcol button.on i{box-shadow:0 0 0 2px #fff,0 0 16px var(--c)}
+.ph-pcol small{font-size:.58rem}
+
+/* bez krugova na prozorima (Mile 2026-12-06); prozori ostaju klikabilni */
+.vl-h i,.vl-tip{display:none!important}
