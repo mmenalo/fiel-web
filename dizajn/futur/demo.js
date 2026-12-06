@@ -456,6 +456,16 @@ var vfz=false,vfg=false;function fitVila(){if(!VS)return;var w=host.clientWidth,
  VS.style.width=W+'px';VS.style.height=H+'px';VS.style.left=L+'px';VS.style.top=T+'px';}
 /* dvokrilna kapija na kraju prilaza: svako krilo se otvara na svoju stranu, prema dvorištu */
 var GP1=[510,1160],GP2=[940,1032],GH=118,gProg=0,gAnim=0,gWant=false;
+/* aluminijska ograda: antracit, vodoravne preklopljene lamele, četvrtasti stupovi */
+var FH=104,FN=8;
+function louv(x1,y1,x2,y2,h1,h2){var o='<polygon points="'+x1+','+y1+' '+x2+','+y2+' '+x2+','+(y2-h2)+' '+x1+','+(y1-h1)+'" class="vg-pan"/>';
+ for(var i=0;i<FN;i++){var a=i/FN,b=(i+.78)/FN;o+='<polygon points="'+x1+','+(y1-h1*a)+' '+x2+','+(y2-h2*a)+' '+x2+','+(y2-h2*b)+' '+x1+','+(y1-h1*b)+'" class="vg-sl"/><polyline points="'+x1+','+(y1-h1*b)+' '+x2+','+(y2-h2*b)+'" class="vg-se"/>';}
+ return o+'<polyline points="'+x1+','+(y1-h1)+' '+x2+','+(y2-h2)+'" class="vg-cap"/>';}
+function fpost(x,y,h){return '<polygon points="'+(x-8)+','+y+' '+(x+4)+','+(y-3)+' '+(x+4)+','+(y-3-h)+' '+(x-8)+','+(y-h)+'" class="vg-po"/><polygon points="'+(x+4)+','+(y-3)+' '+(x+10)+','+(y-6)+' '+(x+10)+','+(y-6-h)+' '+(x+4)+','+(y-3-h)+'" class="vg-po s"/><polygon points="'+(x-8)+','+(y-h)+' '+(x+4)+','+(y-3-h)+' '+(x+10)+','+(y-6-h)+' '+(x-2)+','+(y-3-h)+'" class="vg-po t"/>';}
+function fence(P,t0,t1){var ux=0.958,uy=-0.287,n=Math.max(1,Math.round(Math.abs(t1-t0)/170)),o='',ps='';
+ for(var i=0;i<n;i++){var a=t0+(t1-t0)*i/n,b=t0+(t1-t0)*(i+1)/n;o+=louv(P[0]+ux*a,P[1]+uy*a,P[0]+ux*b,P[1]+uy*b,FH,FH);}
+ for(var j=0;j<=n;j++){var c=t0+(t1-t0)*j/n;ps+=fpost(P[0]+ux*c,P[1]+uy*c,FH+10);}
+ return o+ps;}
 function gateExt(ge){var x=ge.querySelector('.vg-ext');if(!x||x.firstChild)return;
  /* produžetak prilaza, travnjak, ograda i glavna cesta ispod slike (vidi se samo u udaljenom prikazu) */
  var ux=0.958,uy=-0.287,F=function(P,t){return (P[0]+ux*t)+','+(P[1]+uy*t);},R1=[GP1[0]+60,GP1[1]+70],R2=[GP2[0]+60,GP2[1]+70];
@@ -465,17 +475,15 @@ function gateExt(ge){var x=ge.querySelector('.vg-ext');if(!x||x.firstChild)retur
  '<polygon points="'+F(R1,-1400)+' '+F(R1,1600)+' '+F([R1[0]+50,R1[1]+175],1600)+' '+F([R1[0]+50,R1[1]+175],-1400)+'" fill="#202328"/>'+
  '<polyline points="'+F([R1[0]+25,R1[1]+88],-1400)+' '+F([R1[0]+25,R1[1]+88],1600)+'" stroke="#d9d4c3" stroke-width="3" stroke-dasharray="26 22" fill="none" opacity=".55"/>'+
  '<polygon points="'+GP1[0]+','+GP1[1]+' '+GP2[0]+','+GP2[1]+' '+(GP2[0]+60)+','+(GP2[1]+70)+' '+(GP1[0]+60)+','+(GP1[1]+70)+'" fill="#26292e"/>'+
- '<polyline points="'+F(GP1,-700)+' '+GP1[0]+','+GP1[1]+'" class="vg-fe"/><polyline points="'+GP2[0]+','+GP2[1]+' '+F(GP2,900)+'" class="vg-fe"/>'+
- '<polyline points="'+F([GP1[0],GP1[1]-70],-700)+' '+GP1[0]+','+(GP1[1]-70)+'" class="vg-fe t"/><polyline points="'+GP2[0]+','+(GP2[1]-70)+' '+F([GP2[0],GP2[1]-70],900)+'" class="vg-fe t"/>'+
+ fence(GP1,-760,-8)+fence(GP2,8,960)+
  '<text class="vg-rd" x="'+(R2[0]+330)+'" y="'+(R2[1]-30)+'" transform="rotate(-16.7 '+(R2[0]+330)+' '+(R2[1]-30)+')">GLAVNA CESTA</text>';}
 function gateDraw(){var ge=VS&&VS.querySelector('.vl-gate');if(!ge)return;gateExt(ge);
  var dx=GP2[0]-GP1[0],dy=GP2[1]-GP1[1],L=Math.sqrt(dx*dx+dy*dy)/2,ux=dx/L/2,uy=dy/L/2,vx=-0.78,vy=-0.62,f=0.62,a=gProg*Math.PI/180*88,ca=Math.cos(a),sa=Math.sin(a)*f;
  function leaf(P,dir){var ex=P[0]+L*(dir*ca*ux+sa*vx),ey=P[1]+L*(dir*ca*uy+sa*vy),h=GH*(P===GP1?1.06:1),he=GH*(1.03),o='',n=9;
-  o+='<polygon points="'+P[0]+','+P[1]+' '+ex+','+ey+' '+ex+','+(ey-he)+' '+P[0]+','+(P[1]-h)+'" class="vg-f"/>';
-  for(var i=1;i<n;i++){var t=i/n,x=P[0]+(ex-P[0])*t,y=P[1]+(ey-P[1])*t,hh=h+(he-h)*t;o+='<line x1="'+x+'" y1="'+y+'" x2="'+x+'" y2="'+(y-hh)+'" class="vg-b"/>';}
-  o+='<polyline points="'+P[0]+','+P[1]+' '+ex+','+ey+'" class="vg-r"/><polyline points="'+P[0]+','+(P[1]-h)+' '+ex+','+(ey-he)+'" class="vg-r"/><polyline points="'+P[0]+','+(P[1]-h*.5)+' '+ex+','+(ey-he*.5)+'" class="vg-r t"/>';return o;}
+  o+=louv(P[0],P[1],ex,ey,h,he);
+  o+='<polyline points="'+P[0]+','+P[1]+' '+ex+','+ey+'" class="vg-fr"/><polyline points="'+P[0]+','+(P[1]-h)+' '+ex+','+(ey-he)+'" class="vg-fr"/><polyline points="'+ex+','+ey+' '+ex+','+(ey-he)+'" class="vg-fr"/>';return o;}
  ge.querySelector('.vg-l1').innerHTML=leaf(GP1,1);ge.querySelector('.vg-l2').innerHTML=leaf(GP2,-1);
- ge.querySelector('.vg-p').innerHTML=[GP1,GP2].map(function(P){return '<rect x="'+(P[0]-7)+'" y="'+(P[1]-GH*1.22)+'" width="14" height="'+(GH*1.22)+'" class="vg-po"/><rect x="'+(P[0]-10)+'" y="'+(P[1]-GH*1.22-6)+'" width="20" height="7" rx="2" class="vg-po"/>';}).join('')+'<circle cx="'+(GP1[0]+14)+'" cy="'+(GP1[1]-GH*1.1)+'" r="5" class="vg-led'+(gWant||gProg>0?' on':'')+'"/>';}
+ ge.querySelector('.vg-p').innerHTML=[GP1,GP2].map(function(P){return fpost(P[0],P[1],GH*1.22);}).join('')+'<circle cx="'+(GP1[0]+14)+'" cy="'+(GP1[1]-GH*1.1)+'" r="5" class="vg-led'+(gWant||gProg>0?' on':'')+'"/>';}
 function gateTo(open){if(open===gWant&&(gAnim||gProg===(open?1:0)))return;gWant=open;cancelAnimationFrame(gAnim);var st=null,from=gProg,dl=open?700:0,dur=2600*Math.abs((open?1:0)-from)||1;
  function step(t){if(st===null)st=t;var k=Math.min(1,Math.max(0,(t-st-dl)/dur)),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;gProg=from+((open?1:0)-from)*e;gateDraw();if(k<1)gAnim=requestAnimationFrame(step);else gAnim=0;}
  gAnim=requestAnimationFrame(step);}
