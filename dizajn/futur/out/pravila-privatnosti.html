@@ -484,6 +484,26 @@ body.ph-full .ph-in{border-radius:0}body.ph-full .ph-screen{padding-top:52px}
 body.ph-full .ph-close{display:block;position:absolute;right:12px;top:10px;z-index:5;font:500 .9rem Jost,sans-serif;color:#1b1406;background:#f3c66b;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.8)}}
 .ph .ph-fl,#demo .ph-fl{padding:12px 14px!important;align-content:start;overflow:hidden}.ph .ph-fl i,.ph .ph-fl b,.ph .ph-fl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* mobilna aplikacija u stilu klijentskog dashboarda (ljubičasto, Orbitron naslovi, slika kuće u zaglavlju) */
+.ph{--p1:#5b5bf0;--p2:#9a6bff;box-shadow:0 0 0 1.5px rgba(190,205,228,.18),0 50px 100px -40px rgba(0,0,0,.9),0 0 80px -20px rgba(124,92,255,.45)}
+.ph-in{background:radial-gradient(90% 40% at 100% 0%,rgba(120,50,200,.55) 0%,transparent 70%),radial-gradient(90% 40% at 0% 0%,rgba(40,60,180,.55) 0%,transparent 70%),radial-gradient(70% 30% at 100% 80%,rgba(120,30,60,.25) 0%,transparent 70%),radial-gradient(70% 30% at 0% 95%,rgba(30,90,110,.25) 0%,transparent 70%),linear-gradient(180deg,#1a1d4a 0%,#14122e 35%,#0b0c18 100%)}
+.ph-h b,.ph-hero b,.ph-lbl{font-family:Orbitron,Jost,sans-serif!important;font-weight:500}
+.ph-h b{font-size:1.02rem;letter-spacing:.08em}.ph-lbl{font-size:.7rem;letter-spacing:.14em;color:rgba(238,240,255,.75)}
+.ph-hero b{font-size:1.28rem;letter-spacing:.05em;line-height:1.15}
+.ph-photo{margin:-44px -14px 0;padding:150px 18px 14px;min-height:250px;background-size:cover;background-position:center 40%;display:grid;align-content:end}
+.ph-photo .ph-wx{top:auto;bottom:14px;right:18px}
+body.ph-full .ph-photo{margin-top:-52px;padding-top:170px;min-height:290px}
+.ph-card,.ph-fl,.ph-3 button,.ph-scenes button,.ph-tc,.ph-chips button{background:linear-gradient(160deg,rgba(120,100,255,.14),rgba(255,255,255,.04))!important;border:1px solid rgba(170,150,255,.32)!important;border-radius:20px}
+.ph-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.ph-fl.lit{background:linear-gradient(150deg,rgba(110,90,250,.55),rgba(150,80,230,.35))!important}.ph-fl i{color:#ffcf6b}
+.ph-scenes button.on,.ph-chips button.on{background:linear-gradient(135deg,var(--p1),var(--p2))!important;border-color:transparent!important}
+.ph-nav{background:rgba(16,16,36,.92);border-color:rgba(170,150,255,.18)}
+.ph-nav button.on{box-shadow:0 8px 20px -8px rgba(124,92,255,.8)}
+.ph-lr.on .ph-li,.ph-li.lit{background:rgba(255,190,80,.16);color:#ffc24d}
+.ph input[type=range]{accent-color:#f5b041}
+.ph-tiles button{background:linear-gradient(160deg,rgba(110,90,250,.38),rgba(255,255,255,.04))!important}
+.ph-card.armed{background:linear-gradient(135deg,rgba(220,60,90,.35),rgba(255,255,255,.05))!important;border-color:rgba(255,100,130,.45)!important}
+
 #fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .fx main,.fx footer,.fx .top{position:relative;z-index:1}.fx .top{position:sticky;z-index:20}
 .fx section,.fx .hero{background:transparent}.fx .band{background:rgba(14,24,40,.55)}
