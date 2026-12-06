@@ -361,7 +361,7 @@ NAV_CSS = '''
 .md-b{background:none;border:0;cursor:pointer;padding:26px 0;display:inline-flex;align-items:center;gap:8px}.md-b i{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
 .md.open .md-b i{transform:translateY(1px) rotate(-135deg)}
 .md-m{position:fixed;left:0;right:0;top:74px;padding:0 max(20px,3vw);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:40}
-.md-in{max-width:1640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;padding:34px 40px 38px;border-radius:0 0 22px 22px;background:linear-gradient(180deg,#0d1a2c,#0a1422);border:1px solid var(--line2);border-top:0;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.md-in{max-width:1640px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 40px;padding:34px 40px 38px;border-radius:0 0 22px 22px;background:linear-gradient(180deg,#0d1a2c,#0a1422);border:1px solid var(--line2);border-top:0;box-shadow:0 30px 70px rgba(0,0,0,.6)}
 @media (hover:hover) and (min-width:1181px){.md:hover .md-m{opacity:1;visibility:visible;transform:none}.md:hover>.md-b{color:#f3c66b}}
 .md.open .md-m{opacity:1;visibility:visible;transform:none}
 .mg{display:grid;align-content:start;gap:2px}.mg b{font:500 .74rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 12px}
@@ -533,9 +533,10 @@ MEGA = [
    ("Prije ugradnje", [("build", "Novogradnja ili postojeća kuća", "pametna-kuca.html#novogradnja"), ("net", "Lokalno, bez pretplate", "pametna-kuca.html#lokalno"), ("bolt", "Automatizacije", "pametna-kuca.html#automatizacije"), ("q", "Pitanja prije ugradnje", "pametna-kuca.html#pitanja")]),
    ("Podrška", [("play", "Demo aplikacije", "varijanta-3.html#demo-sekcija"), ("steps", "Kako radimo", "kako-radimo.html"), ("tool", "Servis i održavanje", "servis-i-odrzavanje.html")])]),
  ("Sigurnost", "", [
-   ("Video i ulaz", [("cam", "Video nadzor", "video-nadzor-i-portafoni.html#kamere"), ("door", "Portafoni", "video-nadzor-i-portafoni.html#portafon"), ("key", "Pametne brave", "pametne-brave.html")]),
-   ("Alarm Ajax", [("shield", "Bežični alarm", "alarmni-sustav.html"), ("box", "Primjer kompleta za stan", "alarmni-sustav.html#komplet"), ("wave", "Ugradnja bez štemanja", "alarmni-sustav.html#bezicno")]),
-   ("Vaši podaci", [("lock", "Privatnost", "privatnost.html"), ("q", "Što kamera smije snimati", "video-nadzor-i-portafoni.html#pravila")])]),
+   ("Video nadzor", [("cam", "Kamere i snimač", "video-nadzor-i-portafoni.html#kamere"), ("q", "Što kamera smije snimati", "video-nadzor-i-portafoni.html#pravila"), ("lock", "Privatnost", "privatnost.html")]),
+   ("Portafoni", [("door", "IP video portafoni", "video-nadzor-i-portafoni.html#portafon"), ("build", "Portafon za zgradu", "video-nadzor-i-portafoni.html#portafon-vrste")]),
+   ("Pametne brave", [("key", "Pametne brave", "pametne-brave.html"), ("q", "Načini otključavanja", "pametne-brave.html#nacini")]),
+   ("Alarm Ajax", [("shield", "Bežični alarm", "alarmni-sustav.html"), ("box", "Primjer kompleta za stan", "alarmni-sustav.html#komplet"), ("wave", "Ugradnja bez štemanja", "alarmni-sustav.html#bezicno")])]),
  ("Mreža", "mrezna-oprema", [
    ("Ubiquiti oprema", [("wifi", "WiFi u cijeloj kući", "mrezna-oprema.html")])]),
 ]
@@ -639,7 +640,9 @@ def page3():
 <div class="mslot" aria-hidden="true"></div>
 <div class="sol-list">
 <a data-s="villa" class="act" href="pametna-kuca.html"><b>Pametna kuća</b><span>Rasvjeta, rolete, grijanje, vlastiti alarm i brave, na zidnom zaslonu i mobitelu.</span><i class="sol-more">Pametna kuća ↗</i></a>
-<a data-s="cam" href="video-nadzor-i-portafoni.html"><b>Videonadzor i IP portafoni</b><span>Kamere sa snimačem u objektu i portafon s pozivom na mobitel.</span><i class="sol-more">Videonadzor i portafoni ↗</i></a>
+<a data-s="cam" href="video-nadzor-i-portafoni.html#kamere"><b>Video nadzor</b><span>Kamere sa snimačem u objektu, pregled uživo i snimki na mobitelu.</span><i class="sol-more">Video nadzor ↗</i></a>
+<a data-s="eye" href="video-nadzor-i-portafoni.html#portafon"><b>IP portafoni</b><span>Video poziv s ulaza na zaslon u kući i na mobitel.</span><i class="sol-more">Portafoni ↗</i></a>
+<a data-s="door" href="pametne-brave.html"><b>Pametne brave</b><span>Otisak prsta, šifra, kartica ili mobitel, s popisom ulazaka.</span><i class="sol-more">Pametne brave ↗</i></a>
 <a data-s="door" href="alarmni-sustav.html"><b>Samostalni alarm Ajax</b><span>Bežični alarm za objekte bez pametne kuće.</span><i class="sol-more">Alarm Ajax ↗</i></a>
 <a data-s="zgrada" href="mrezna-oprema.html"><b>Mreža i Wi-Fi</b><span>Ubiquiti mreža i Wi-Fi za cijeli objekt i dvorište.</span><i class="sol-more">Mrežna oprema ↗</i></a>
 </div></div></section>"""
