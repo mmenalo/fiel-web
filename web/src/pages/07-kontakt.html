@@ -36,20 +36,20 @@
     </div>
     <form class="form wiz" id="upit-obrazac" novalidate>
       <h2 style="font-size:1.4rem">Pošaljite upit</h2>
-      <ol class="wz-steps" aria-label="Koraci"><li class="on">Prostor</li><li>Potrebe</li><li>Opis i nacrti</li><li>Kontakt</li></ol>
-      <fieldset class="wz" data-wz="0"><legend>O kakvom je prostoru riječ?</legend>
-        <div class="chips"><label class="chip"><input type="radio" name="objekt" value="Stan"><span>Stan</span></label><label class="chip"><input type="radio" name="objekt" value="Kuća ili penthouse"><span>Kuća ili penthouse</span></label><label class="chip"><input type="radio" name="objekt" value="Stambena zgrada (investitor)"><span>Stambena zgrada (investitor)</span></label><label class="chip"><input type="radio" name="objekt" value="Poslovni prostor"><span>Poslovni prostor</span></label><label class="chip"><input type="radio" name="objekt" value="Nešto drugo"><span>Nešto drugo</span></label></div>
+      <ol class="wz-steps" aria-label="Koraci"><li class="on">Objekt</li><li>Sustavi</li><li>Detalji</li><li>Vaši podaci</li></ol>
+      <fieldset class="wz" data-wz="0"><legend>Gdje treba ugradnja?</legend>
+        <div class="chips"><label class="chip"><input type="radio" name="objekt" value="Stan"><span>Stan</span></label><label class="chip"><input type="radio" name="objekt" value="Kuća ili penthouse"><span>Kuća ili penthouse</span></label><label class="chip"><input type="radio" name="objekt" value="Stambena zgrada (investitor)"><span>Stambena zgrada (investitor)</span></label><label class="chip"><input type="radio" name="objekt" value="Poslovni prostor"><span>Poslovni prostor</span></label><label class="chip"><input type="radio" name="objekt" value="Ostalo"><span>Ostalo</span></label></div>
         <label for="c-lokacija">Lokacija objekta<input id="c-lokacija" name="lokacija" placeholder="Grad ili kvart"></label>
       </fieldset>
-      <fieldset class="wz" data-wz="1" hidden><legend>Što vas zanima?</legend>
+      <fieldset class="wz" data-wz="1" hidden><legend>Koji sustavi vas zanimaju?</legend>
         <div class="chips"><label class="chip"><input type="checkbox" name="zanima" value="Pametna kuća"><span>Pametna kuća</span></label><label class="chip"><input type="checkbox" name="zanima" value="Rasvjeta"><span>Rasvjeta</span></label><label class="chip"><input type="checkbox" name="zanima" value="Rolete i grijanje"><span>Rolete i grijanje</span></label><label class="chip"><input type="checkbox" name="zanima" value="Video nadzor"><span>Video nadzor</span></label><label class="chip"><input type="checkbox" name="zanima" value="Portafon"><span>Portafon</span></label><label class="chip"><input type="checkbox" name="zanima" value="Pametna brava"><span>Pametna brava</span></label><label class="chip"><input type="checkbox" name="zanima" value="Alarm Ajax"><span>Alarm Ajax</span></label><label class="chip"><input type="checkbox" name="zanima" value="Mreža i Wi-Fi"><span>Mreža i Wi-Fi</span></label></div>
         <label for="c-razlog">Razlog javljanja<select id="c-razlog" name="razlog"><option>Novi projekt ili ugradnja</option><option>Prikaz sustava</option><option>Već sam vaš klijent (kvar, izmjena)</option><option>Preuzimanje postojećeg sustava</option></select></label>
       </fieldset>
-      <fieldset class="wz" data-wz="2" hidden><legend>Opišite prostor</legend>
+      <fieldset class="wz" data-wz="2" hidden><legend>Nekoliko riječi o projektu</legend>
         <label for="c-poruka">Što biste htjeli?<textarea id="c-poruka" name="poruka" placeholder="Npr. što želite ugraditi i u kakav objekt."></textarea></label>
         <label for="c-nacrti">Tlocrt, nacrt ili fotografije (nije obavezno)<input type="file" id="c-nacrti" name="nacrti" multiple accept="image/*,.pdf,.dwg"></label>
       </fieldset>
-      <fieldset class="wz" data-wz="3" hidden><legend>Kako da vam se javimo?</legend>
+      <fieldset class="wz" data-wz="3" hidden><legend>Na koji broj ili adresu da odgovorimo?</legend>
         <div class="row">
           <label for="c-ime">Ime i prezime<input id="c-ime" name="ime" autocomplete="name" required></label>
           <label for="c-kontakt">Telefon ili e-mail<input id="c-kontakt" name="kontakt" required></label>
