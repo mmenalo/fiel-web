@@ -541,6 +541,33 @@ body.tab-full .tab-open,body.tab-full .tab-hint{display:none}
 
 /* bez krugova na prozorima (Mile 2026-12-06); prozori ostaju klikabilni */
 .vl-h i,.vl-tip{display:none!important}
+/* Kamere kao u aplikaciji: jedna / mreža */
+.ph-kh .kh-t{display:flex;align-items:center;gap:8px}.ph-kh .kh-t>svg{width:22px;height:22px;stroke:var(--p2,#9a6bff)}
+.ph .kh-sw{display:inline-flex!important;align-items:center;gap:7px;padding:6px 11px!important;margin-left:6px;border-radius:10px;background:rgba(255,255,255,.08)!important;font:500 .72rem Orbitron,Jost,sans-serif;color:#fff}
+.kh-sw svg{width:16px;height:16px;stroke:var(--p2,#9a6bff)}
+.kc{position:absolute;inset:0;display:block;overflow:hidden}.kc .kimg{animation:none}.kc.ir{filter:grayscale(1) contrast(1.15) brightness(1.25)}
+.ph-kg.k8 button{border:1px solid rgba(255,255,255,.1)!important;overflow:hidden}.ph-kg.k8 span{font-weight:600;font-size:.7rem}
+.ph-feed.k1{border:1px solid rgba(154,107,255,.35)}
+.ph-feed.k1 .live{background:#e5484d;letter-spacing:.12em}
+.ph-feed .kic{position:absolute;right:8px;top:6px;display:flex;gap:4px;z-index:2}.ph .kic button{width:32px;height:32px;display:grid;place-items:center;padding:0!important;background:none!important}.kic svg{width:20px;height:20px;stroke:#fff}
+.ph .kar{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0!important;background:rgba(10,12,20,.55)!important;border:1px solid rgba(255,255,255,.15)!important;z-index:2}.kar.l{left:8px}.kar.r{right:8px}.kar svg{width:20px;height:20px;stroke:#fff}
+.ph-feed .kn{position:absolute;left:8px;bottom:8px;font:500 .68rem Orbitron,Jost,sans-serif;letter-spacing:.06em;background:rgba(40,40,50,.75);padding:4px 10px;border-radius:8px;z-index:2}
+.ph-feed .kdots{position:absolute;right:10px;bottom:11px;display:flex;gap:4px;z-index:2}.kdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.kdots i.on{background:#fff}
+.kchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 12px;padding:2px}.kchips::-webkit-scrollbar{display:none}
+.ph .kchips button{flex:none;padding:7px 14px!important;border-radius:99px;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.14)!important;font-size:.74rem;color:#dfe3ee;white-space:nowrap}
+.ph .kchips button.on{background:linear-gradient(135deg,var(--p1,#5b5bf0),var(--p2,#9a6bff))!important;border-color:transparent!important;color:#fff;box-shadow:0 4px 14px rgba(120,90,255,.35)}
+.ph-kg.k8{margin-bottom:12px}
+.ph .klink{display:flex!important;align-items:center;gap:12px;width:100%;padding:14px 16px!important;border:1px solid rgba(154,107,255,.4)!important;text-align:left;color:#fff}.klink b{flex:1;font-size:.86rem}.klink svg{width:20px;height:20px;stroke:#cfd3e0}
+.ph-feed:fullscreen{border-radius:0;padding-top:0!important;height:100%!important}
+/* mobitel: kuća na vrhu stranice, od ruba do ruba */
+@media (max-width:700px){
+ .fx .hero{padding-top:0}
+ .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:28px}
+ .hero-house{order:-1;width:100vw;margin-left:calc(50% - 50vw)}
+ .hero-house .house{border-radius:0;box-shadow:none;height:66.7vw;position:relative;top:auto}
+ .hero-house .hero-scenes,.hero-house .hero-quick{padding-left:max(20px,3vw);padding-right:max(20px,3vw)}
+ .house-in-demo .hero-house::before{border-radius:0;height:66.7vw}
+}
 
 #fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .fx main,.fx footer,.fx .top{position:relative;z-index:1}.fx .top{position:sticky;z-index:20}

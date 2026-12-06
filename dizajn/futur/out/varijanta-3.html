@@ -540,6 +540,33 @@ body.tab-full .tab-open,body.tab-full .tab-hint{display:none}
 
 /* bez krugova na prozorima (Mile 2026-12-06); prozori ostaju klikabilni */
 .vl-h i,.vl-tip{display:none!important}
+/* Kamere kao u aplikaciji: jedna / mreža */
+.ph-kh .kh-t{display:flex;align-items:center;gap:8px}.ph-kh .kh-t>svg{width:22px;height:22px;stroke:var(--p2,#9a6bff)}
+.ph .kh-sw{display:inline-flex!important;align-items:center;gap:7px;padding:6px 11px!important;margin-left:6px;border-radius:10px;background:rgba(255,255,255,.08)!important;font:500 .72rem Orbitron,Jost,sans-serif;color:#fff}
+.kh-sw svg{width:16px;height:16px;stroke:var(--p2,#9a6bff)}
+.kc{position:absolute;inset:0;display:block;overflow:hidden}.kc .kimg{animation:none}.kc.ir{filter:grayscale(1) contrast(1.15) brightness(1.25)}
+.ph-kg.k8 button{border:1px solid rgba(255,255,255,.1)!important;overflow:hidden}.ph-kg.k8 span{font-weight:600;font-size:.7rem}
+.ph-feed.k1{border:1px solid rgba(154,107,255,.35)}
+.ph-feed.k1 .live{background:#e5484d;letter-spacing:.12em}
+.ph-feed .kic{position:absolute;right:8px;top:6px;display:flex;gap:4px;z-index:2}.ph .kic button{width:32px;height:32px;display:grid;place-items:center;padding:0!important;background:none!important}.kic svg{width:20px;height:20px;stroke:#fff}
+.ph .kar{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0!important;background:rgba(10,12,20,.55)!important;border:1px solid rgba(255,255,255,.15)!important;z-index:2}.kar.l{left:8px}.kar.r{right:8px}.kar svg{width:20px;height:20px;stroke:#fff}
+.ph-feed .kn{position:absolute;left:8px;bottom:8px;font:500 .68rem Orbitron,Jost,sans-serif;letter-spacing:.06em;background:rgba(40,40,50,.75);padding:4px 10px;border-radius:8px;z-index:2}
+.ph-feed .kdots{position:absolute;right:10px;bottom:11px;display:flex;gap:4px;z-index:2}.kdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.kdots i.on{background:#fff}
+.kchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 12px;padding:2px}.kchips::-webkit-scrollbar{display:none}
+.ph .kchips button{flex:none;padding:7px 14px!important;border-radius:99px;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.14)!important;font-size:.74rem;color:#dfe3ee;white-space:nowrap}
+.ph .kchips button.on{background:linear-gradient(135deg,var(--p1,#5b5bf0),var(--p2,#9a6bff))!important;border-color:transparent!important;color:#fff;box-shadow:0 4px 14px rgba(120,90,255,.35)}
+.ph-kg.k8{margin-bottom:12px}
+.ph .klink{display:flex!important;align-items:center;gap:12px;width:100%;padding:14px 16px!important;border:1px solid rgba(154,107,255,.4)!important;text-align:left;color:#fff}.klink b{flex:1;font-size:.86rem}.klink svg{width:20px;height:20px;stroke:#cfd3e0}
+.ph-feed:fullscreen{border-radius:0;padding-top:0!important;height:100%!important}
+/* mobitel: kuća na vrhu stranice, od ruba do ruba */
+@media (max-width:700px){
+ .fx .hero{padding-top:0}
+ .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:28px}
+ .hero-house{order:-1;width:100vw;margin-left:calc(50% - 50vw)}
+ .hero-house .house{border-radius:0;box-shadow:none;height:66.7vw;position:relative;top:auto}
+ .hero-house .hero-scenes,.hero-house .hero-quick{padding-left:max(20px,3vw);padding-right:max(20px,3vw)}
+ .house-in-demo .hero-house::before{border-radius:0;height:66.7vw}
+}
 
 #fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .fx main,.fx footer,.fx .top{position:relative;z-index:1}.fx .top{position:sticky;z-index:20}
@@ -758,7 +785,7 @@ function push(noRender){if(card&&!cardT)cardT=setTimeout(toCard,Math.max(0,140-(
 /* ---------- ikone ---------- */
 var IP={pool:'M3 16c2 0 2-1.5 4.5-1.5S10 16 12 16s2.5-1.5 4.5-1.5S19 16 21 16M3 20c2 0 2-1.5 4.5-1.5S10 20 12 20s2.5-1.5 4.5-1.5S19 20 21 20M8 13V5a2 2 0 0 1 4 0M14 13V5a2 2 0 0 1 4 0M8 8h6M8 11h6',jet:'M6 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M13 14a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8 9a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15 6a1 1 0 1 0 2 0a1 1 0 1 0-2 0',fall:'M4 5h16M6 5v4c0 3 2 3 2 6s-2 3-2 5M12 5v4c0 3 2 3 2 6s-2 3-2 5M18 5v4c0 3-2 3-2 6s2 3 2 5',gear:'M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',cloud:'M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z',home:'M3 11l9-7 9 7v9h-6v-6H9v6H3z',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',bulb:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z',
  music:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',dots:'M5 5h2v2H5zM11 5h2v2h-2zM17 5h2v2h-2zM5 11h2v2H5zM11 11h2v2h-2zM17 11h2v2h-2zM5 17h2v2H5zM11 17h2v2h-2zM17 17h2v2h-2z',
- blind:'M4 4h16M5 4v4h14V4M5 8v3h14V8M5 11v3h14v-3M12 14v4',therm:'M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z',cam:'M3 7h12v10H3zM15 10l6-3v10l-6-3',
+ blind:'M4 4h16M5 4v4h14V4M5 8v3h14V8M5 11v3h14v-3M12 14v4',therm:'M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z',sq:'M4 4h16v16H4z',mute:'M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6',fs:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',chev:'M9 6l6 6-6 6',cam:'M3 7h12v10H3zM15 10l6-3v10l-6-3',
  shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',drop:'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',
  sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1',
  moon:'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z',film:'M3 5h18v14H3zM7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4',heart:'M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z',
@@ -769,7 +796,7 @@ var IP={pool:'M3 16c2 0 2-1.5 4.5-1.5S10 16 12 16s2.5-1.5 4.5-1.5S19 16 21 16M3 
 function I(n){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+IP[n]+'"/></svg>';}
 function sw(id,state,label){return '<button class="sw'+(state?' on':'')+'" data-act="'+id+'" role="switch" aria-checked="'+state+'" aria-label="'+label+'"><i></i></button>';}
 function hhmm(){var d=new Date();return d.toLocaleTimeString('hr-HR',{hour:'2-digit',minute:'2-digit'});}
-function head(t,sm,back){return '<div class="ph-h">'+(back?'<button class="ph-back" data-go="more" aria-label="Natrag">'+I('back')+'</button>':'')+'<div><b>'+t+'</b><small>'+sm+'</small></div><span class="ph-t">'+hhmm()+'</span></div>';}
+function head(t,sm,back){return '<div class="ph-h">'+(back?'<button class="ph-back" data-go="'+(typeof back==='string'?back:'more')+'" aria-label="Natrag">'+I('back')+'</button>':'')+'<div><b>'+t+'</b><small>'+sm+'</small></div><span class="ph-t">'+hhmm()+'</span></div>';}
 function nOn(f){return LIGHTS.filter(function(l){return (!f||l[2]===f)&&on(l[0]);}).length;}
 function openWins(){return WIN.filter(function(w){return on(w[0]);});}
 function watts(){var w=140;LIGHTS.forEach(function(l){if(on(l[0]))w+=Math.round(6+pct(l[0])*.14);});if(heat)w+=620;if(play)w+=25;if(water>=0)w+=90;return w;}
@@ -831,9 +858,15 @@ V.climate=function(){return head('Klima i grijanje',heat?'Grijanje radi po raspo
 var rec=-1,REC=[[1,'Osoba na prilazu','21:47','0:18'],[0,'Dostava na ulazu','14:05','0:32'],[2,'Pokret kod bazena','11:20','0:12'],[1,'Vozilo na prilazu','08:16','0:24']];
 var KAM=[['ulaz','Ulaz',[905,418]],['prilaz','Prilaz',[372,338]],['bazen','Bazen',[1040,522]],['vrt','Vrt iza kuće',[1032,226]]],CAMS=KAM.map(function(k){return k[1];});
 function feedImg(i,cls){var k=KAM[i];return '<img src="kam/'+k[0]+'-'+(sun==='above_horizon'?'d':'n')+'.jpg" alt="Kamera '+k[1]+', vizualizacija" class="kimg'+(cls?' '+cls:'')+'" loading="lazy">';}
-V.cams=function(){var R=rec>=0?REC[rec]:null;return head('Kamere',KAM.length+' kamere · '+CAMS[cam])+'<div class="ph-feed c'+cam+(R?' rec':'')+'">'+feedImg(cam,R?'play':'')+(R?'<span class="live recb">▶ SNIMKA · '+R[2]+'</span><span class="demo">'+R[1]+'</span><i class="rbar"></i><button class="rlive" data-rec="-1">Uživo</button>':'<span class="live">● SIMULACIJA</span><span class="demo">'+CAMS[cam]+'</span><span class="ts" id="ph-ts"></span>')+'</div>'+
- '<div class="ph-kg">'+KAM.map(function(c,i){return '<button data-cam="'+i+'" class="'+(cam===i?'on':'')+'">'+feedImg(i)+'<span>'+c[1]+'</span></button>';}).join('')+'</div>'+
- '<div class="ph-lbl">Snimke · danas</div><div class="ph-card wide ph-recs">'+REC.map(function(r,i){return '<button data-rec="'+i+'" class="'+(rec===i?'on':'')+'">'+feedImg(r[0])+'<span><b>'+r[1]+'</b><small>'+CAMS[r[0]]+' · '+r[2]+' · '+r[3]+'</small></span>'+I('play')+'</button>';}).join('')+'</div>'+'<div class="ph-card wide"><div class="ph-row"><span class="ph-li big">'+I('lock')+'</span><span class="ph-ln"><b>Ulazna vrata</b><small>'+(on('binary_sensor.vrata_ulaz')?'otključana':'zaključana')+'</small></span><button class="ph-pill" data-act="opendoor">Otključaj</button></div></div>';};
+var cam8=0,camMode='one',C8=[['Kapija',1,1.7,'18% 62%'],['Ulaz',0,1,'50% 50%'],['Prilaz',1,1,'50% 50%'],['Terasa',0,1.6,'85% 35%'],['Bazen',2,1,'50% 50%'],['Vrt',3,1,'50% 50%'],['Dvorište',2,1.6,'15% 30%'],['Iza kuće',3,1.7,'80% 75%']],K2C=[1,2,4,5];
+function c8Img(i){var c=C8[i];return '<i class="kc'+(sun==='above_horizon'?'':' ir')+'" style="transform:scale('+c[2]+');transform-origin:'+c[3]+'">'+feedImg(c[1])+'</i>';}
+function camHead(){var g=camMode==='grid';return '<div class="ph-h ph-kh"><div><div class="kh-t">'+I('cam')+'<b>Kamere</b><button class="kh-sw" data-cmode="'+(g?'one':'grid')+'">'+I(g?'sq':'grid')+(g?'Jedna':'Mreža')+'</button></div><small>'+(g?C8.length+' kamera · uživo svake 3 s':C8[cam8][0])+'</small></div><span class="ph-t">'+hhmm()+'</span></div>';}
+V.cams=function(){var h=camHead();
+ if(camMode==='grid')h+='<div class="ph-kg k8">'+C8.map(function(c,i){return '<button data-c8="'+i+'">'+c8Img(i)+'<span>'+c[0]+'</span></button>';}).join('')+'</div>';
+ else h+='<div class="ph-feed k1">'+c8Img(cam8)+'<span class="live">● LIVE</span><span class="kic"><button data-act="kmute" aria-label="Zvuk">'+I('mute')+'</button><button data-act="kfs" aria-label="Cijeli ekran">'+I('fs')+'</button></span><button class="kar l" data-c8="'+((cam8+C8.length-1)%C8.length)+'" aria-label="Prethodna">'+I('back')+'</button><button class="kar r" data-c8="'+((cam8+1)%C8.length)+'" aria-label="Sljedeća">'+I('chev')+'</button><span class="kn">'+C8[cam8][0]+'</span><span class="kdots">'+C8.map(function(c,i){return '<i class="'+(i===cam8?'on':'')+'"></i>';}).join('')+'</span></div><div class="kchips">'+C8.map(function(c,i){return '<button data-c8="'+i+'" class="'+(i===cam8?'on':'')+'">'+c[0]+'</button>';}).join('')+'</div>';
+ return h+'<button class="ph-card wide klink" data-go="recs">'+I('film')+'<b>Video snimak</b>'+I('chev')+'</button>';};
+V.recs=function(){var R=rec>=0?REC[rec]:null;return head('Video snimak','Snimke · danas','cams')+'<div class="ph-feed c'+cam+(R?' rec':'')+'">'+feedImg(cam,R?'play':'')+(R?'<span class="live recb">▶ SNIMKA · '+R[2]+'</span><span class="demo">'+R[1]+'</span><i class="rbar"></i>':'<span class="live recb">Odaberite snimku</span><span class="demo">'+CAMS[cam]+'</span>')+'</div>'+
+ '<div class="ph-card wide ph-recs">'+REC.map(function(r,i){return '<button data-rec="'+i+'" class="'+(rec===i?'on':'')+'">'+feedImg(r[0])+'<span><b>'+r[1]+'</b><small>'+CAMS[r[0]]+' · '+r[2]+' · '+r[3]+'</small></span>'+I('play')+'</button>';}).join('')+'</div>';};
 V.security=function(){var ow=openWins();return head('Sigurnost',ow.length?ow.length+' otvoreno':'Sve zatvoreno',1)+
  '<div class="ph-seg">'+[['off','Isključen'],['on','Uključen'],['night','Noćni']].map(function(a){return '<button data-alarm="'+a[0]+'" class="'+(alarm===a[0]?'on':'')+'">'+a[1]+'</button>';}).join('')+'</div>'+
  (alarm!=='off'&&ow.length?'<div class="ph-warn static">'+I('shield')+'<span><small>Alarm</small>Zone s otvorenim prozorima su isključene iz zaštite</span></div>':'')+
@@ -876,7 +909,7 @@ function render(){
  if(typeof vilaUpd==='function')vilaUpd();var v=sub||tab,hh=V[v]();if(scr._h!==hh){scr._h=hh;scr.innerHTML=hh;}scr.dataset.v=v;if(typeof renderTab==='function')renderTab();
  [].forEach.call(nav.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.tab===tab);});
 }
-function go(t){if(['home','cams','light','music','more'].indexOf(t)>-1){tab=t;sub='';}else{tab='more';sub=t;}scr.scrollTop=0;render();}
+function go(t){if(['home','cams','light','music','more'].indexOf(t)>-1){tab=t;sub='';}else{tab=t==='recs'?'cams':'more';sub=t;}scr.scrollTop=0;render();}
 
 /* ---------- događaji ---------- */
 nav.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.tab);});
@@ -889,6 +922,8 @@ function handleBtn(b){var d=b.dataset;
  if(d.room){room=d.room;render();return;}
  if(d.zone){zone=+d.zone;render();return;}
  if(d.cam){cam=+d.cam;rec=-1;render();return;}
+ if(d.c8!=null){cam8=+d.c8;camMode='one';render();return;}
+ if(d.cmode){camMode=d.cmode;render();return;}
  if(d.alarm){alarm=d.alarm;render();return;}
  if(d.win){set(d.win,on(d.win)?'off':'on');push();return;}
  if(d.cover){moveCover(d.cover,d.to==='stop'?null:+d.to);scene='';render();return;}
@@ -911,6 +946,8 @@ function handleBtn(b){var d=b.dataset;
  if(a==='auall'){var al=auOn()<AU.length;AU.forEach(function(r){r[1]=al?1:0;});if(al)play=true;render();return;}
  if(a==='pres'){presSet(!pres);render();return;}
  if(a==='next'||a==='prev'){tr=(tr+(a==='next'?1:TR.length-1))%TR.length;render();return;}
+ if(a==='kmute'){toast('Zvuk kamere u demu nije dostupan.');return;}
+ if(a==='kfs'){var f=scr.querySelector('.ph-feed.k1');if(f&&f.requestFullscreen)f.requestFullscreen().catch(function(){toast('Cijeli ekran nije dostupan u pregledu.');});else toast('Cijeli ekran nije dostupan u pregledu.');return;}
  if(a==='opendoor'){set('binary_sensor.vrata_ulaz','on');light('light.holl',true);push();setTimeout(function(){set('binary_sensor.vrata_ulaz','off');push();},5000);return;}
 }
 scr.addEventListener('click',function(e){var b=e.target.closest('button');if(b)handleBtn(b);});
@@ -1105,7 +1142,7 @@ var SPR=[[0,[[1110,440,20],[1250,350,60],[1420,470,120],[1500,600,160],[1330,560
   document.addEventListener('click',chk,true);})();addEventListener('resize',fitVila);
  host.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.vback!=null){unzoom();render();return;}if(sub==='pool'&&b.dataset.vpool==null){unzoom();}
   if(b.dataset.vroom){var r=VR[b.dataset.vroom],v=!r.l.some(on);r.l.forEach(function(id){light(id,v);});scene='';push();return;}
-  if(b.dataset.vcam!=null){cam=+b.dataset.vcam;go('cams');return;}
+  if(b.dataset.vcam!=null){cam=+b.dataset.vcam;cam8=K2C[cam];camMode='one';go('cams');return;}
   if(b.dataset.vpool!=null){PL.light=!PL.light;scene='';render();return;}
   if(b.dataset.vrt!=null){vrt=!vrt;vilaUpd();return;}
   if(b.dataset.vsun!=null){sun=sun==='above_horizon'?'below_horizon':'above_horizon';if(sun==='above_horizon')vrt=true;push();return;}
