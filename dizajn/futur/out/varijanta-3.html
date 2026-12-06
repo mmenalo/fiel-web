@@ -523,6 +523,7 @@ body.tab-full .tab-open,body.tab-full .tab-hint{display:none}
 @keyframes rbar{to{width:100%}}
 .ph-feed .rlive{position:absolute;right:10px;bottom:18px;z-index:2;font:500 .68rem Jost,sans-serif;background:rgba(0,0,0,.55)!important;padding:4px 10px!important;border-radius:99px}
 .ph-screen>.ph-feed{aspect-ratio:auto;height:0;padding-top:62.5%}
+.ph-au .ph-lr input{grid-column:1/-1}
 
 #fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .fx main,.fx footer,.fx .top{position:relative;z-index:1}.fx .top{position:sticky;z-index:20}
@@ -714,6 +715,7 @@ function applyScene(k,quiet){scene=k;unzoom();[].forEach.call(document.querySele
  if(k==='max'){LIGHTS.forEach(function(l){L[l[0]]=100;});}
  if(k==='noc'){sun='below_horizon';COVERS.forEach(function(c){C[c[0]]=0;});alarm='night';}
  if(k==='van'){COVERS.forEach(function(c){C[c[0]]=0;});alarm='on';}
+ presSet(k==='van');
  if(k!=='noc'&&k!=='van'&&k!=='max'&&alarm!=='off'&&k!=='dan'){}
  set('sun.sun',sun);
  LIGHTS.forEach(function(l){var v=L[l[0]];if(v==null){light(l[0],false);return;}var p=v.length?v[0]:v,rgb=v.length?v[1]:null;light(l[0],true,p,rgb);});
@@ -723,7 +725,7 @@ function applyScene(k,quiet){scene=k;unzoom();[].forEach.call(document.querySele
 
 var TOAST={jutro:'Dobro jutro: alarm isključen, sve rolete se dižu, svjetlo u kuhinji i hodniku upaljeno.',dan:'Dan: sve rolete se dižu.',vecer:'Večer: upaljena rasvjeta u prizemlju i hodniku, rolete u spavaćim sobama spuštene.',
  film:'Film: ostala svjetla se gase, TV traka svijetli prigušeno, rolete u dnevnom boravku i kuhinji se spuštaju.',noc:'Laku noć: sva svjetla ugašena, sve rolete dolje, alarm u noćnom načinu.',
- van:'Odlazak: svjetla ugašena, rolete dolje, alarm uključen.',tv:'TV: dnevni boravak prigušen na 25 %, TV traka upaljena.',rom:'Romantika: prigušena topla rasvjeta u dnevnom boravku.',max:'Maks: sva svjetla na 100 %.'};
+ van:'Odlazak: svjetla ugašena, rolete dolje, alarm i simulacija prisutnosti uključeni.',tv:'TV: dnevni boravak prigušen na 25 %, TV traka upaljena.',rom:'Romantika: prigušena topla rasvjeta u dnevnom boravku.',max:'Maks: sva svjetla na 100 %.'};
 var toastT=0;function toast(t){if(!t||!host)return;var r=host.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var el=host.querySelector('.dm-toast');if(!el){el=document.createElement('div');el.className='dm-toast';el.setAttribute('role','status');host.appendChild(el);}
  el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},4200);}
 /* ---------- veza s 3D kućom ---------- */
@@ -781,13 +783,24 @@ V.light=function(){var fl=function(f,n){var c=nOn(f);return '<button class="ph-f
  '<div class="ph-lbl">Prizemlje</div><div class="ph-card wide">'+LIGHTS.filter(function(l){return l[2]==='p';}).map(lightRow).join('')+'</div>'+
  '<div class="ph-lbl">Kat</div><div class="ph-card wide">'+LIGHTS.filter(function(l){return l[2]==='k';}).map(lightRow).join('')+'</div>';};
 var ZONES=[['Dnevni','Miruje'],['Ured','Miruje'],['Konoba','Miruje']],TR=[['Večernji jazz','Playlista · Dnevni'],['Lounge za večeru','Playlista · Blagovaonica'],['Jutarnje vijesti','Radio']],tr=0;
-V.music=function(){return head('Glazba','Odaberite gdje svira')+'<div class="ph-chips">'+ZONES.map(function(z,i){return '<button data-zone="'+i+'" class="'+(zone===i?'on':'')+'">'+z[0]+'<small>'+(zone===i&&play?'svira':'miruje')+'</small></button>';}).join('')+'</div>'+
- '<div class="ph-card wide ph-np"><small>Sada svira · '+ZONES[zone][0]+'</small><div class="ph-disc'+(play?' spin':'')+'"><i></i></div><b>'+TR[tr][0]+'</b><small>'+TR[tr][1]+'</small><div class="ph-prog"><i style="width:'+(play?62:35)+'%"></i></div>'+
- '<div class="ph-mc"><button data-act="prev" aria-label="Prethodna">'+I('prev')+'</button><button class="big" data-act="play" aria-label="'+(play?'Pauza':'Pusti')+'">'+I(play?'pause':'play')+'</button><button data-act="next" aria-label="Sljedeća">'+I('next')+'</button></div>'+
- '<label class="ph-vol"><span>Glasnoća</span><input type="range" min="0" max="100" value="'+vol+'" data-vol aria-label="Glasnoća"><b>'+vol+' %</b></label></div>';};
+var AU=[['Dnevni boravak',1,40],['Kuhinja',1,30],['Blagovaonica',0,30],['Spavaća soba',0,20],['Ured',0,25],['Kupaonica',0,30],['Terasa',0,45]],asrc=0,SRC=[['Radio',['Jazz stanica','Radio · uživo'],['Jutarnje vijesti','Radio · uživo']],['Streaming',['Večernji jazz','Playlista'],['Lounge za večeru','Playlista']],['Linijski ulaz',['Gramofon','Linijski ulaz · dnevni boravak'],['Gramofon','Linijski ulaz · dnevni boravak']]];
+function auOn(){return AU.filter(function(r){return r[1];}).length;}
+V.music=function(){var t=SRC[asrc][1+(tr%2)],all=auOn()===AU.length;return head('Glazba',(play?'Svira u '+auOn()+' prostorije':'Miruje')+' · '+SRC[asrc][0])+
+ '<div class="ph-card wide ph-np"><small>Trenutno svira · '+SRC[asrc][0]+'</small><div class="ph-disc'+(play?' spin':'')+'"><i></i></div><b>'+t[0]+'</b><small>'+t[1]+'</small><div class="ph-prog"><i style="width:'+(play?62:35)+'%"></i></div>'+
+ '<div class="ph-mc"><button data-act="prev" aria-label="Prethodna">'+I('prev')+'</button><button class="big" data-act="play" aria-label="'+(play?'Pauza':'Pusti')+'">'+I(play?'pause':'play')+'</button><button data-act="next" aria-label="Sljedeća">'+I('next')+'</button></div></div>'+
+ '<div class="ph-seg">'+SRC.map(function(x,i){return '<button data-src="'+i+'" class="'+(asrc===i?'on':'')+'">'+x[0]+'</button>';}).join('')+'</div>'+
+ '<div class="ph-lbl">Prostorije · višesobni audio</div><div class="ph-card wide ph-au">'+
+ '<div class="ph-row"><span class="ph-li'+(all?' lit':'')+'">'+I('home')+'</span><span class="ph-ln"><b>Cijela kuća</b><small>ista glazba svugdje</small></span>'+sw('auall',all,'Cijela kuća')+'</div>'+
+ AU.map(function(r,i){return '<div class="ph-lr'+(r[1]?' on':'')+'"><span class="ph-li">'+I('music')+'</span><span class="ph-ln"><b>'+r[0]+'</b><small>'+(r[1]?r[2]+' %':'isključeno')+'</small></span>'+sw('au:'+i,!!r[1],r[0])+(r[1]?'<input type="range" min="0" max="100" value="'+r[2]+'" data-auv="'+i+'" aria-label="Glasnoća '+r[0]+'">':'')+'</div>';}).join('')+'</div>';};
+var pres=false,presT=0,presLog=[];
+function presSet(v){pres=v;clearInterval(presT);if(v){presLog=[];presT=setInterval(function(){var c=LIGHTS.filter(function(l){return l[2]!=='v';}),l=c[Math.floor(Math.random()*c.length)],nv=!on(l[0]);light(l[0],nv);var d=new Date();presLog.unshift([('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2),l[1]+(nv?' · upaljeno':' · ugašeno')]);presLog=presLog.slice(0,5);push();},3500);}}
+V.pres=function(){return head('Simulacija prisutnosti',pres?'Uključena':'Isključena',1)+
+ '<div class="ph-card wide"><div class="ph-row"><span class="ph-li big'+(pres?' lit':'')+'">'+I('moon')+'</span><span class="ph-ln"><b>Simulacija prisutnosti</b><small>'+(pres?'svjetla se pale i gase kao da ste doma':'isključena')+'</small></span>'+sw('pres',pres,'Simulacija prisutnosti')+'</div></div>'+
+ '<div class="ph-card wide"><small>Dok ste odsutni, sustav pali i gasi svjetla po prostorijama u nepravilnim razmacima, pa izvana izgleda kao da je netko kod kuće. Uključuje se sama uz scenu Odlazak.</small></div>'+
+ (pres?'<div class="ph-lbl">Zadnje radnje · uživo</div><div class="ph-card wide">'+(presLog.length?presLog.map(function(x){return '<div class="ph-lr"><span class="ph-li lit">'+I('bulb')+'</span><span class="ph-ln"><b>'+x[1]+'</b><small>'+x[0]+'</small></span><span></span></div>';}).join(''):'<small>Prva promjena za nekoliko sekundi…</small>')+'</div>':'');};
 var TILES=[['blinds','Žaluzine','blind',function(){return COVERS.filter(function(c){return pos(c[0])>0;}).length+' od '+COVERS.length+' otvoreno';}],
  ['climate','Klima i grijanje','therm',function(){return heat?'grijanje radi':'isključeno';}],['rooms','Prostorije','grid',function(){return ROOMS.length+' prostorija';}],
- ['security','Sigurnost','shield',function(){return alarmTxt().toLowerCase()+' · '+(openWins().length?openWins().length+' otvoreno':'sve zatvoreno');}],
+ ['pres','Simulacija prisutnosti','moon',function(){return pres?'uključena':'isključena';}],['security','Sigurnost','shield',function(){return alarmTxt().toLowerCase()+' · '+(openWins().length?openWins().length+' otvoreno':'sve zatvoreno');}],
  ['pool','Bazen','pool',function(){return fmt(PL.t)+' °C · pH '+fmt(PL.ph,1);}],['water','Navodnjavanje','drop',function(){return water>=0?'radi zona '+(water+1):'sve zone miruju';}],['energy','Energija','bolt',function(){return fmt(watts()/1000,2)+' kW sada';}]];
 V.more=function(){return head('Više','Svi sustavi u kući')+'<div class="ph-tiles">'+TILES.map(function(t){return '<button data-go="'+t[0]+'">'+I(t[2])+'<b>'+t[1]+'</b><small>'+t[3]()+'</small></button>';}).join('')+'</div>';};
 V.blinds=function(){return head('Žaluzine',COVERS.filter(function(c){return pos(c[0])>0;}).length+' od '+COVERS.length+' otvoreno',1)+
@@ -851,6 +864,7 @@ function go(t){if(['home','cams','light','music','more'].indexOf(t)>-1){tab=t;su
 nav.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.tab);});
 function handleBtn(b){var d=b.dataset;
  if(d.go){go(d.go);return;}
+ if(d.src!=null){asrc=+d.src;render();return;}
  if(d.rec!=null){rec=+d.rec;if(rec>=0)cam=REC[rec][0];render();return;}
  if(d.scene){applyScene(d.scene);return;}
  if(d.room){room=d.room;render();return;}
@@ -874,6 +888,9 @@ function handleBtn(b){var d=b.dataset;
  if(a==='alarm'){alarm=alarm==='off'?'on':'off';render();return;}
  if(a==='heat'){heat=!heat;render();return;}
  if(a==='play'){play=!play;render();return;}
+ if(a.indexOf('au:')===0){var r=AU[+a.slice(3)];r[1]=r[1]?0:1;if(r[1])play=true;render();return;}
+ if(a==='auall'){var al=auOn()<AU.length;AU.forEach(function(r){r[1]=al?1:0;});if(al)play=true;render();return;}
+ if(a==='pres'){presSet(!pres);render();return;}
  if(a==='next'||a==='prev'){tr=(tr+(a==='next'?1:TR.length-1))%TR.length;render();return;}
  if(a==='opendoor'){set('binary_sensor.vrata_ulaz','on');light('light.holl',true);push();setTimeout(function(){set('binary_sensor.vrata_ulaz','off');push();},5000);return;}
 }
@@ -881,6 +898,7 @@ scr.addEventListener('click',function(e){var b=e.target.closest('button');if(b)h
 scr.addEventListener('input',function(e){var t=e.target;
  if(t.dataset.dim){var id=t.dataset.dim;light(id,true,+t.value,S[id].attributes.rgb_color);var s=t.parentNode.querySelector('.ph-ln small');if(s)s.textContent=t.value+' %';push(true);}
  if(t.hasAttribute('data-orp')){PL.sp=+t.value;var sv=t.parentNode.querySelector('.ph-spv');if(sv)sv.textContent=PL.sp+' mV';}
+ if(t.dataset.auv){var r=AU[+t.dataset.auv];r[2]=+t.value;var sm=t.parentNode.querySelector('.ph-ln small');if(sm)sm.textContent=r[2]+' %';}
  if(t.hasAttribute('data-vol')){vol=+t.value;t.nextElementSibling.textContent=vol+' %';}
  if(t.hasAttribute('data-curtain')){set('cover.zavjesa_dnevni',+t.value>0?'open':'closed',{current_position:+t.value});var s2=t.parentNode.querySelector('small');if(s2)s2.textContent=t.value+' % otvoreno';push(true);}
 });

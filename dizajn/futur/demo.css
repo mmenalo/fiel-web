@@ -447,3 +447,4 @@ body.tab-full .tab-open,body.tab-full .tab-hint{display:none}
 @keyframes rbar{to{width:100%}}
 .ph-feed .rlive{position:absolute;right:10px;bottom:18px;z-index:2;font:500 .68rem Jost,sans-serif;background:rgba(0,0,0,.55)!important;padding:4px 10px!important;border-radius:99px}
 .ph-screen>.ph-feed{aspect-ratio:auto;height:0;padding-top:62.5%}
+.ph-au .ph-lr input{grid-column:1/-1}
