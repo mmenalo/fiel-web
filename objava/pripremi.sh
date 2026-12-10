@@ -14,4 +14,5 @@ rm -rf site/kuca3d/_t
 cp site/varijanta-3.html site/index.html
 cp objava/_headers objava/robots.txt site/
 python3 objava/obrasci.py site
+python3 objava/dovrsi.py site
 echo "site/ spreman: $(find site -type f | wc -l) datoteka, $(du -sh site | cut -f1)"

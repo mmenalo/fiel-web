@@ -24,6 +24,9 @@ HONEYPOT = '<input type="checkbox" name="botcheck" class="hp" style="display:non
 NACRTI = re.compile(r'<label for="c-nacrti">.*?</label>', re.S)
 NACRTI_NOVO = '<p class="hint">Tlocrt, nacrt ili fotografije (nije obavezno) pošaljite nakon upita na <a href="mailto:info@fielnode.hr">info@fielnode.hr</a>.</p>'
 
+PRIVATNOST = ('<p style="font-size:.75rem;opacity:.65;margin:.6rem 0 0">Podatke iz upita koristimo samo za odgovor i ponudu. '
+              '<a href="pravila-privatnosti.html" style="color:inherit">Pravila privatnosti</a></p>')
+
 greske = 0
 for p in sorted(glob.glob(sys.argv[1] + "/*.html")):
     s = open(p).read()
@@ -33,7 +36,7 @@ for p in sorted(glob.glob(sys.argv[1] + "/*.html")):
         print("UPOZORENJE: nije nađen stari handler u", p); greske += 1; continue
     s = s.replace(STARI, NOVI)
     s = re.sub(r'(<form class="form[^"]*" id="[^"]+" novalidate>)', r'\1' + HONEYPOT, s)
-    s = re.sub(r'<p class="sent" hidden>.*?</p>', '<p class="sent" hidden></p>', s, flags=re.S)
+    s = re.sub(r'<p class="sent" hidden>.*?</p>', PRIVATNOST + '<p class="sent" hidden></p>', s, flags=re.S)
     s = NACRTI.sub(NACRTI_NOVO, s)
     open(p, "w").write(s)
     print("obrazac spojen:", p)

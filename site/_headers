@@ -1,4 +1,6 @@
-# Dok stranica nije službeno objavljena, tražilice je ne indeksiraju.
-# Na dan objave obrisati ova dva retka.
+# Službeno objavljeno 2026-12-10: tražilice smiju indeksirati stranicu.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 /*
-  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
