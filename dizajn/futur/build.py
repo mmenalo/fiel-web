@@ -493,7 +493,8 @@ _cfg.update({"transparent": True, "show_labels": True, "show_bar": True, "show_i
 NAVB = [("home", "home", "Početna"), ("cams", "cam", "Kamere"), ("light", "bulb", "Rasvjeta"), ("music", "music", "Glazba"), ("more", "dots", "Više")]
 _IC = {"cam": "M3 7h12v10H3zM15 10l6-3v10l-6-3", "home": "M3 11l9-7 9 7v9h-6v-6H9v6H3z", "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
        "bulb": "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z",
-       "music": "M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+       "mic": "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3M8 21h8",
+ "music": "M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
        "dots": "M5 5h2v2H5zM11 5h2v2h-2zM17 5h2v2h-2zM5 11h2v2H5zM11 11h2v2h-2zM17 11h2v2h-2zM5 17h2v2H5zM11 17h2v2h-2zM17 17h2v2h-2z"}
 DEMO = f"""<section class="demo-sec" id="demo-sekcija" data-shape="dust"><div class="wrap">
 <div class="head"><div><span class="label">Isprobajte</span><h2 style="margin-top:14px">Upravljajte kućom s mobitela</h2></div>
@@ -645,7 +646,7 @@ def page3():
 <p style="color:var(--muted);margin-top:16px;max-width:28em">Gradite stambenu zgradu? <a href="za-investitore.html" style="color:var(--gold)">Pogledajte stranicu za investitore ↗</a></p></div>
 <div class="mslot" aria-hidden="true"></div>
 <div class="sol-list">
-<a data-s="villa" class="act" href="pametna-kuca.html"><b>Pametna kuća</b><span>Rasvjeta, rolete, grijanje, vlastiti alarm i brave, na zidnom zaslonu i mobitelu.</span><i class="sol-more">Pametna kuća ↗</i></a>
+<a data-s="villa" class="act" href="pametna-kuca.html"><b>Pametna kuća</b><span>Rasvjeta, rolete, grijanje, vlastiti alarm i brave, na zidnom zaslonu, mobitelu i glasom na hrvatskom.</span><i class="sol-more">Pametna kuća ↗</i></a>
 <a data-s="cam" href="video-nadzor-i-portafoni.html#kamere"><b>Video nadzor</b><span>Kamere sa snimačem u objektu, pregled uživo i snimki na mobitelu.</span><i class="sol-more">Video nadzor ↗</i></a>
 <a data-s="eye" href="video-nadzor-i-portafoni.html#portafon"><b>IP portafoni</b><span>Video poziv s ulaza na zaslon u kući i na mobitel.</span><i class="sol-more">Portafoni ↗</i></a>
 <a data-s="door" href="pametne-brave.html"><b>Pametne brave</b><span>Otisak prsta, šifra, kartica ili mobitel, s popisom ulazaka.</span><i class="sol-more">Pametne brave ↗</i></a>

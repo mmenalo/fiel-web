@@ -244,7 +244,7 @@ def convert(slug, body, P):
     # zamjene
     rest = rest.replace("%%CONTACT%%", CONTACT).replace("%%PLAN%%", PLAN_DARK).replace("%%PHONE_HOME%%", P.get("phone", ""))
     rest = rest.replace("%%ILL_PRESJEK%%", "").replace("%%GRIJANJE%%", GRIJANJE)
-    rest = re.sub(r"%%IC:(\w+)%%", lambda mm: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{B.NIC[mm.group(1)]}"/></svg>', rest)
+    rest = re.sub(r"%%IC:(\w+)%%", lambda mm: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{ {**B._IC, **B.NIC}[mm.group(1)] }"/></svg>', rest)
     rest = re.sub(r'<figure class="photo">.*?</figure>', '', rest, flags=re.S)
     rest = rest.replace('class="btn btn-solid"', 'class="btn gold"').replace('<section class="contact" id="kontakt">', '<section class="upit" id="kontakt" data-shape="villa" data-x="2.9" data-mshape="dust">')
     rest = rest.replace('class="wrap contact-grid"', 'class="wrap upit-grid"')
