@@ -777,7 +777,7 @@ document.addEventListener('DOMContentLoaded',function(){apply('mjesano');});})()
       <p style="margin-top:16px">Nazovite ili pošaljite upit. Dogovorit ćemo besplatan dolazak na lokaciju, bez obveze.</p>
       <a class="phone" href="tel:+38598802490">+385 98 802 490</a>
     </div>
-    <form class="form" id="upit" novalidate>
+    <form class="form" id="upit" novalidate><input type="checkbox" name="botcheck" class="hp" style="display:none" tabindex="-1" autocomplete="off">
       <div class="row">
         <label for="k-ime">Ime i prezime<input id="k-ime" name="ime" autocomplete="name" required></label>
         <label for="k-kontakt">Telefon ili e-mail<input id="k-kontakt" name="kontakt" required></label>
@@ -785,7 +785,7 @@ document.addEventListener('DOMContentLoaded',function(){apply('mjesano');});})()
       <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option value="" selected disabled>Odaberite vrstu objekta</option><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
       <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. što želite ugraditi i u kakav objekt."></textarea></label>
       <button class="btn gold" type="submit">Pošaljite upit</button>
-      <p class="sent" hidden>Obrazac trenutačno ne šalje upite. Nazovite nas na <a href="tel:+38598802490">+385 98 802 490</a>.</p>
+      <p class="sent" hidden></p>
     </form>
   </div>
 </section>
@@ -1057,7 +1057,7 @@ document.addEventListener('DOMContentLoaded',function(){apply('mjesano');});})()
   var top=document.querySelector('.top');addEventListener('scroll',function(){top.classList.toggle('scrolled',scrollY>40)},{passive:true});
   var clk=document.getElementById('sat');if(clk){(function u(){clk.textContent=new Date().toLocaleTimeString('hr-HR');setTimeout(u,1000)})();}
 })();
-</script><script>[].forEach.call(document.querySelectorAll('form.form'),function(f){f.addEventListener('submit',function(e){e.preventDefault();var s=f.querySelector('.sent');if(s)s.hidden=false;});});
+</script><script>[].forEach.call(document.querySelectorAll('form.form'),function(f){f.addEventListener('submit',function(e){e.preventDefault();var s=f.querySelector('.sent'),b=f.querySelector('[type=submit]');if(!f.checkValidity()){f.reportValidity();return;}var d={access_key:'80a42a11-ff94-4add-90e6-99e82cb795ce',subject:'Novi upit s fielnode.hr',from_name:'fielnode.hr',stranica:location.pathname,botcheck:''};[].forEach.call(f.elements,function(el){if(!el.name||el.type==='file'||el.type==='submit'||el.type==='button')return;if((el.type==='checkbox'||el.type==='radio')&&!el.checked)return;d[el.name]=d[el.name]?d[el.name]+', '+el.value:el.value;});var hp=f.querySelector('[name=botcheck]');if(hp&&hp.checked)return;if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Šaljem...';}fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(j){if(!j.success)throw 0;if(s){s.innerHTML='Hvala, upit je poslan. Javit ćemo vam se u najkraćem roku.';s.hidden=false;}if(b)b.textContent='Poslano';f.querySelectorAll('input,select,textarea').forEach(function(x){if(x.name!=='botcheck')x.disabled=true;});}).catch(function(){if(s){s.innerHTML='Slanje nije uspjelo. Nazovite nas na <a href="tel:+38598802490">+385 98 802 490</a> ili pišite na <a href="mailto:info@fielnode.hr">info@fielnode.hr</a>.';s.hidden=false;}if(b){b.disabled=false;b.textContent=b.dataset.t;}});});});
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});[].forEach.call(document.querySelectorAll('.up'),function(el){io.observe(el);});
 var t=document.querySelector('.top');addEventListener('scroll',function(){t.classList.toggle('scrolled',scrollY>10);},{passive:true});
 var gr=document.querySelector('.gal-row');if(gr){[].forEach.call(document.querySelectorAll('[data-gal]'),function(b){b.addEventListener('click',function(){var sl=gr.querySelector('.slide');gr.scrollBy({left:(+b.dataset.gal)*(sl?sl.offsetWidth+20:600),behavior:'smooth'});});});

@@ -742,7 +742,7 @@ document.addEventListener('DOMContentLoaded',function(){apply('mjesano');});})()
         <div><span class="label">Sustav vam je ugradio netko drugi?</span><strong>Možemo ga preuzeti</strong><p>Pogledamo što je ugrađeno i kažemo što se može zadržati.</p></div>
       </div>
     </div>
-    <form class="form wiz" id="upit-obrazac" novalidate>
+    <form class="form wiz" id="upit-obrazac" novalidate><input type="checkbox" name="botcheck" class="hp" style="display:none" tabindex="-1" autocomplete="off">
       <h2 style="font-size:1.4rem">Pošaljite upit</h2>
       <ol class="wz-steps" aria-label="Koraci"><li class="on">Objekt</li><li>Sustavi</li><li>Detalji</li><li>Vaši podaci</li></ol>
       <fieldset class="wz" data-wz="0"><legend>Gdje treba ugradnja?</legend>
@@ -755,7 +755,7 @@ document.addEventListener('DOMContentLoaded',function(){apply('mjesano');});})()
       </fieldset>
       <fieldset class="wz" data-wz="2" hidden><legend>Nekoliko riječi o projektu</legend>
         <label for="c-poruka">Što biste htjeli?<textarea id="c-poruka" name="poruka" placeholder="Npr. što želite ugraditi i u kakav objekt."></textarea></label>
-        <label for="c-nacrti">Tlocrt, nacrt ili fotografije (nije obavezno)<input type="file" id="c-nacrti" name="nacrti" multiple accept="image/*,.pdf,.dwg"></label>
+        <p class="hint">Tlocrt, nacrt ili fotografije (nije obavezno) pošaljite nakon upita na <a href="mailto:info@fielnode.hr">info@fielnode.hr</a>.</p>
       </fieldset>
       <fieldset class="wz" data-wz="3" hidden><legend>Na koji broj ili adresu da odgovorimo?</legend>
         <div class="row">
@@ -765,7 +765,7 @@ document.addEventListener('DOMContentLoaded',function(){apply('mjesano');});})()
         <label class="consent" for="c-privatnost"><input type="checkbox" id="c-privatnost" required> Pročitao/la sam <a href="pravila-privatnosti.html">pravila privatnosti</a>.</label>
       </fieldset>
       <div class="wz-nav"><button class="btn" type="button" data-wzb="-1" hidden>Natrag</button><button class="btn gold" type="button" data-wzb="1">Dalje</button><button class="btn gold" type="submit" hidden>Pošaljite upit</button></div>
-      <p class="sent" hidden>Obrazac trenutačno ne šalje upite. Nazovite nas na <a href="tel:+38598802490">+385 98 802 490</a>.</p>
+      <p class="sent" hidden></p>
     </form>
     <script>(function(){var f=document.getElementById('upit-obrazac');if(!f)return;var fs=f.querySelectorAll('.wz'),li=f.querySelectorAll('.wz-steps li'),bk=f.querySelector('[data-wzb="-1"]'),nx=f.querySelector('[data-wzb="1"]'),sb=f.querySelector('[type=submit]'),k=0;
 function show(n){k=Math.max(0,Math.min(fs.length-1,n));[].forEach.call(fs,function(x,i){x.hidden=i!==k;});[].forEach.call(li,function(x,i){x.classList.toggle('on',i<=k);});bk.hidden=k===0;nx.hidden=k===fs.length-1;sb.hidden=k!==fs.length-1;}
@@ -1042,7 +1042,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-prik
   var top=document.querySelector('.top');addEventListener('scroll',function(){top.classList.toggle('scrolled',scrollY>40)},{passive:true});
   var clk=document.getElementById('sat');if(clk){(function u(){clk.textContent=new Date().toLocaleTimeString('hr-HR');setTimeout(u,1000)})();}
 })();
-</script><script>[].forEach.call(document.querySelectorAll('form.form'),function(f){f.addEventListener('submit',function(e){e.preventDefault();var s=f.querySelector('.sent');if(s)s.hidden=false;});});
+</script><script>[].forEach.call(document.querySelectorAll('form.form'),function(f){f.addEventListener('submit',function(e){e.preventDefault();var s=f.querySelector('.sent'),b=f.querySelector('[type=submit]');if(!f.checkValidity()){f.reportValidity();return;}var d={access_key:'80a42a11-ff94-4add-90e6-99e82cb795ce',subject:'Novi upit s fielnode.hr',from_name:'fielnode.hr',stranica:location.pathname,botcheck:''};[].forEach.call(f.elements,function(el){if(!el.name||el.type==='file'||el.type==='submit'||el.type==='button')return;if((el.type==='checkbox'||el.type==='radio')&&!el.checked)return;d[el.name]=d[el.name]?d[el.name]+', '+el.value:el.value;});var hp=f.querySelector('[name=botcheck]');if(hp&&hp.checked)return;if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Šaljem...';}fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json();}).then(function(j){if(!j.success)throw 0;if(s){s.innerHTML='Hvala, upit je poslan. Javit ćemo vam se u najkraćem roku.';s.hidden=false;}if(b)b.textContent='Poslano';f.querySelectorAll('input,select,textarea').forEach(function(x){if(x.name!=='botcheck')x.disabled=true;});}).catch(function(){if(s){s.innerHTML='Slanje nije uspjelo. Nazovite nas na <a href="tel:+38598802490">+385 98 802 490</a> ili pišite na <a href="mailto:info@fielnode.hr">info@fielnode.hr</a>.';s.hidden=false;}if(b){b.disabled=false;b.textContent=b.dataset.t;}});});});
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});[].forEach.call(document.querySelectorAll('.up'),function(el){io.observe(el);});
 var t=document.querySelector('.top');addEventListener('scroll',function(){t.classList.toggle('scrolled',scrollY>10);},{passive:true});
 var gr=document.querySelector('.gal-row');if(gr){[].forEach.call(document.querySelectorAll('[data-gal]'),function(b){b.addEventListener('click',function(){var sl=gr.querySelector('.slide');gr.scrollBy({left:(+b.dataset.gal)*(sl?sl.offsetWidth+20:600),behavior:'smooth'});});});
