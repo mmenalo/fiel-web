@@ -56,7 +56,7 @@ FIRMA = {
     "telephone": "+385 98 802 490",
     "email": "info@fielnode.hr",
     "address": {"@type": "PostalAddress", "streetAddress": "Rušiščak 5b",
-                "postalCode": "10000", "addressLocality": "Zagreb", "addressCountry": "HR"},
+                "postalCode": "10090", "addressLocality": "Zagreb", "addressCountry": "HR"},
     "areaServed": [{"@type": "City", "name": "Zagreb"},
                    {"@type": "AdministrativeArea", "name": "Zagrebačka županija"}],
     "knowsAbout": ["pametna kuća", "video nadzor", "IP portafoni", "alarmni sustav Ajax",
@@ -90,6 +90,7 @@ for ime in stranice:
     s = open(p).read()
     s, n = FONT_LINKOVI.subn('<link rel="stylesheet" href="/fonts/fonts.css">', s)
     provjeri(n == 1, f"{ime}: Google fontovi nisu zamijenjeni")
+    s = s.replace("Rušiščak 5b, 10000 Zagreb", "Rušiščak 5b, 10090 Zagreb")  # poštanski broj iz registra (Mile 2026-12-10)
     s = s.replace('href="varijanta-3.html#', 'href="/#').replace('href="varijanta-3.html"', 'href="/"')
     provjeri("fonts.googleapis" not in s and "varijanta-3" not in s, f"{ime}: ostao googleapis ili varijanta-3")
 
