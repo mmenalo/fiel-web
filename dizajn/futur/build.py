@@ -656,7 +656,7 @@ def page3():
 <div class="sol-nav" aria-hidden="true"><button type="button" data-sol="-1" tabindex="-1">‹</button><span class="sol-dots"></span><button type="button" data-sol="1" tabindex="-1">›</button></div></div></section>"""
     html = html.replace('<section class="band">', sol + '\n<section class="band" data-shape="villa" data-x="2.6">')
     html = html.replace('<section class="band" data-shape="villa" data-x="2.6"><div class="wrap"><span class="label">Kako radimo</span><h2 style="margin-top:14px">Od prvog razgovora <em>do predaje</em></h2>','<section class="band" data-shape="villa" data-x="2.6"><div class="wrap"><span class="label">Kako radimo</span><h2 style="margin-top:14px">Od prvog razgovora <em>do predaje</em></h2><div class="mslot band-slot" aria-hidden="true"></div>',1)
-    html = html.replace('<section class="contact" id="kontakt">','<section class="quote" data-shape="dust"><div class="wrap"><span class="label">Iskustvo klijenta</span><blockquote>„Ovdje dolazi izjava stvarnog klijenta ili arhitekta, u dvije do tri rečenice.”</blockquote><p class="q-who">Ime i prezime · mjesto ili vrsta objekta</p><p><span class="check">Čeka stvarnu izjavu: tekst, ime i mjesto, uz dopuštenje osobe</span></p></div></section><section class="contact" id="kontakt" data-shape="villa" data-x="2.9" data-mshape="dust">')
+    html = html.replace('<section class="contact" id="kontakt">','<section class="contact" id="kontakt" data-shape="villa" data-x="2.9" data-mshape="dust">')
     html = html.replace('<script>','<script src="three.min.js"></script><script>', 1)
     html = html.replace('</script></body>', THREE_FX + '</script></body>')
     return html
