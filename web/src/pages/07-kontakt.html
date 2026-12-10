@@ -6,7 +6,7 @@
   <div class="inner">
     <span class="label">Kontakt</span>
     <h1>Javite nam se</h1>
-    <p>Najbrže je nazvati. Ako vam je lakše pisati, pošaljite upit i javit ćemo vam se. <span class="check">Provjeriti: rok odgovora</span></p>
+    <p>Nazovite ili pošaljite upit.</p>
   </div>
   </div>
 </div>
@@ -16,8 +16,8 @@
     <div style="display:grid;gap:28px;align-content:start">
       <div class="info">
         <div><span class="label">Telefon</span><strong><a href="tel:+38598802490">+385 98 802 490</a></strong></div>
-        <div><span class="label">E-mail</span><strong>info@fidelis-automatika.com</strong><span class="check">zamijeniti novom adresom</span></div>
-        <div><span class="label">Adresa</span><strong>Rušiščak 5b, 10000 Zagreb</strong></div>
+        <div><span class="label">E-mail</span><strong><a href="mailto:info@fielnode.hr">info@fielnode.hr</a></strong></div>
+        <div><span class="label">Adresa</span><strong>Rušiščak 5b, 10090 Zagreb</strong></div>
         <div><span class="label">Područje rada</span><strong>Zagreb i okolica</strong></div>
       </div>
       <div style="display:grid;gap:12px">
@@ -29,26 +29,40 @@
         </ol>
       </div>
       <div class="info one" id="prikaz">
-        <div><span class="label">Prikaz sustava</span><strong>Pogledajte kako radi prije odluke</strong><p>Na prvom sastanku pokažemo sustav uživo na tabletu. Ako vam je lakše, može i kratki videopoziv. U obrascu odaberite „Prikaz sustava”. <span class="check">provjeriti</span></p></div>
+        <div><span class="label">Prikaz sustava</span><strong>Pogledajte kako radi prije odluke</strong><p>Na prvom sastanku pokažemo sustav uživo na tabletu. Ako vam je lakše, može i kratki videopoziv. </p><a class="btn gold" href="#prikaz-upit" data-prikaz style="margin-top:10px;display:inline-flex">Dogovorite prikaz</a></div>
         <div><span class="label">Već ste naš klijent?</span><strong>Kvar, izmjena ili novi uređaj</strong><p>Nazovite <a href="tel:+38598802490">+385 98 802 490</a>. Javlja vam se netko tko poznaje vaš sustav.</p></div>
-        <div><span class="label">Sustav vam je ugradio netko drugi?</span><strong>Možemo ga preuzeti</strong><p>Pogledamo što je ugrađeno i kažemo što se može zadržati. <span class="check">Provjeriti: preuzimaš li tuđe sustave</span></p></div>
+        <div><span class="label">Sustav vam je ugradio netko drugi?</span><strong>Možemo ga preuzeti</strong><p>Pogledamo što je ugrađeno i kažemo što se može zadržati.</p></div>
       </div>
     </div>
-    <form class="form" novalidate>
+    <form class="form wiz" id="upit-obrazac" novalidate>
       <h2 style="font-size:1.4rem">Pošaljite upit</h2>
-      <div class="row">
-        <label for="c-ime">Ime i prezime<input id="c-ime" name="ime" autocomplete="name" required></label>
-        <label for="c-kontakt">Telefon ili e-mail<input id="c-kontakt" name="kontakt" required></label>
-      </div>
-      <div class="row">
-        <label for="c-objekt">Vrsta objekta<select id="c-objekt" name="objekt"><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
+      <ol class="wz-steps" aria-label="Koraci"><li class="on">Objekt</li><li>Sustavi</li><li>Detalji</li><li>Vaši podaci</li></ol>
+      <fieldset class="wz" data-wz="0"><legend>Gdje treba ugradnja?</legend>
+        <div class="chips"><label class="chip"><input type="radio" name="objekt" value="Stan"><span>Stan</span></label><label class="chip"><input type="radio" name="objekt" value="Kuća ili penthouse"><span>Kuća ili penthouse</span></label><label class="chip"><input type="radio" name="objekt" value="Stambena zgrada (investitor)"><span>Stambena zgrada (investitor)</span></label><label class="chip"><input type="radio" name="objekt" value="Poslovni prostor"><span>Poslovni prostor</span></label><label class="chip"><input type="radio" name="objekt" value="Ostalo"><span>Ostalo</span></label></div>
         <label for="c-lokacija">Lokacija objekta<input id="c-lokacija" name="lokacija" placeholder="Grad ili kvart"></label>
-      </div>
-      <label for="c-razlog">Razlog javljanja<select id="c-razlog" name="razlog"><option>Novi projekt ili ugradnja</option><option>Alarmni sustav</option><option>Mreža i Wi-Fi</option><option>Prikaz sustava</option><option>Već sam vaš klijent (kvar, izmjena)</option><option>Preuzimanje postojećeg sustava</option></select></label>
-      <label for="c-poruka">Što biste htjeli?<textarea id="c-poruka" name="poruka" placeholder="Npr. rasvjeta i rolete u stanu od 90 m² i video portafon."></textarea></label>
-      <label class="consent" for="c-privatnost"><input type="checkbox" id="c-privatnost" required> Pročitao/la sam <a href="pravila-privatnosti.html">pravila privatnosti</a>.</label>
-      <button class="btn btn-solid" type="submit">Pošalji upit</button>
-      <p class="sent" hidden>Ovo je pregled stranice, upit nije poslan. Na pravoj stranici ovdje piše: „Hvala, upit je poslan. Javit ćemo vam se da dogovorimo konzultacije.”</p>
+      </fieldset>
+      <fieldset class="wz" data-wz="1" hidden><legend>Koji sustavi vas zanimaju?</legend>
+        <div class="chips"><label class="chip"><input type="checkbox" name="zanima" value="Pametna kuća"><span>Pametna kuća</span></label><label class="chip"><input type="checkbox" name="zanima" value="Rasvjeta"><span>Rasvjeta</span></label><label class="chip"><input type="checkbox" name="zanima" value="Rolete i grijanje"><span>Rolete i grijanje</span></label><label class="chip"><input type="checkbox" name="zanima" value="Video nadzor"><span>Video nadzor</span></label><label class="chip"><input type="checkbox" name="zanima" value="Portafon"><span>Portafon</span></label><label class="chip"><input type="checkbox" name="zanima" value="Pametna brava"><span>Pametna brava</span></label><label class="chip"><input type="checkbox" name="zanima" value="Alarm Ajax"><span>Alarm Ajax</span></label><label class="chip"><input type="checkbox" name="zanima" value="Mreža i Wi-Fi"><span>Mreža i Wi-Fi</span></label></div>
+        <label for="c-razlog">Razlog javljanja<select id="c-razlog" name="razlog"><option>Novi projekt ili ugradnja</option><option>Prikaz sustava</option><option>Već sam vaš klijent (kvar, izmjena)</option><option>Preuzimanje postojećeg sustava</option></select></label>
+      </fieldset>
+      <fieldset class="wz" data-wz="2" hidden><legend>Nekoliko riječi o projektu</legend>
+        <label for="c-poruka">Što biste htjeli?<textarea id="c-poruka" name="poruka" placeholder="Npr. što želite ugraditi i u kakav objekt."></textarea></label>
+        <label for="c-nacrti">Tlocrt, nacrt ili fotografije (nije obavezno)<input type="file" id="c-nacrti" name="nacrti" multiple accept="image/*,.pdf,.dwg"></label>
+      </fieldset>
+      <fieldset class="wz" data-wz="3" hidden><legend>Na koji broj ili adresu da odgovorimo?</legend>
+        <div class="row">
+          <label for="c-ime">Ime i prezime<input id="c-ime" name="ime" autocomplete="name" required></label>
+          <label for="c-kontakt">Telefon ili e-mail<input id="c-kontakt" name="kontakt" required></label>
+        </div>
+        <label class="consent" for="c-privatnost"><input type="checkbox" id="c-privatnost" required> Pročitao/la sam <a href="pravila-privatnosti.html">pravila privatnosti</a>.</label>
+      </fieldset>
+      <div class="wz-nav"><button class="btn" type="button" data-wzb="-1" hidden>Natrag</button><button class="btn btn-solid" type="button" data-wzb="1">Dalje</button><button class="btn btn-solid" type="submit" hidden>Pošaljite upit</button></div>
+      <p class="sent" hidden>Obrazac trenutačno ne šalje upite. Nazovite nas na <a href="tel:+38598802490">+385 98 802 490</a>.</p>
     </form>
+    <script>(function(){var f=document.getElementById('upit-obrazac');if(!f)return;var fs=f.querySelectorAll('.wz'),li=f.querySelectorAll('.wz-steps li'),bk=f.querySelector('[data-wzb="-1"]'),nx=f.querySelector('[data-wzb="1"]'),sb=f.querySelector('[type=submit]'),k=0;
+function show(n){k=Math.max(0,Math.min(fs.length-1,n));[].forEach.call(fs,function(x,i){x.hidden=i!==k;});[].forEach.call(li,function(x,i){x.classList.toggle('on',i<=k);});bk.hidden=k===0;nx.hidden=k===fs.length-1;sb.hidden=k!==fs.length-1;}
+f.addEventListener('click',function(e){var b=e.target.closest('[data-wzb]');if(b){show(k+ +b.dataset.wzb);}});window.wzShow=show;})();</script>
+    <script>(function(){function go(){var r=document.getElementById('c-razlog'),f=document.getElementById('upit-obrazac'),i=f&&f.querySelector('input[name=objekt]');if(!r||!f)return;r.value='Prikaz sustava';if(window.wzShow)wzShow(0);f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){i&&i.focus({preventScroll:true});},450);}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-prikaz]');if(a){e.preventDefault();go();}});if(location.hash==='#prikaz-upit')addEventListener('load',go);})();</script>
   </div>
 </section>
