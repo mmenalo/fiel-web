@@ -55,7 +55,7 @@ CONTACT = """<section class="upit" id="kontakt" data-shape="villa" data-x="2.9" 
       <label for="k-objekt">Vrsta objekta<select id="k-objekt" name="objekt"><option value="" selected disabled>Odaberite vrstu objekta</option><option>Stan</option><option>Kuća ili penthouse</option><option>Stambena zgrada (investitor)</option><option>Poslovni prostor</option></select></label>
       <label for="k-poruka">Poruka<textarea id="k-poruka" name="poruka" placeholder="Npr. rasvjeta i rolete u stanu od 90 m² i video portafon."></textarea></label>
       <button class="btn gold" type="submit">Pošaljite upit</button>
-      <p class="sent" hidden>Ovo je pregled stranice, upit nije poslan. Na pravoj stranici upit stiže na vaš e-mail.</p>
+      <p class="sent" hidden>Obrazac trenutačno ne šalje upite. Nazovite nas na <a href="tel:+38598802490">+385 98 802 490</a>.</p>
     </form>
   </div>
 </section>"""
